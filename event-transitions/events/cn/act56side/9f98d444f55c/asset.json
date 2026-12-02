@@ -1,0 +1,3513 @@
+{
+  "schemaVersion": 1,
+  "server": "cn",
+  "activityId": "act56side",
+  "status": "source-recovered",
+  "role": "event",
+  "browserPlayable": false,
+  "source": {
+    "server": "cn",
+    "resVersion": "26-11-27-15-06-12-14016618",
+    "assetBase": "https://ak.hycdn.cn/assetbundle/official",
+    "manifestUrl": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-27-15-06-12-14016618/hot_update_list.json",
+    "bundle": "activity/[uc]act56side.44d806.ab",
+    "bundleMd5": "9f98d444f55c7e9283d015f0a6d7965f",
+    "manifestEntry": {
+      "name": "activity/[uc]act56side.44d806.ab",
+      "hash": "e6f39842ead81412039f600737d091be",
+      "md5": "9f98d444f55c7e9283d015f0a6d7965f",
+      "totalSize": 11851885,
+      "abSize": 13270757,
+      "pid": "lpack_misc6",
+      "cid": 3023
+    },
+    "archiveUrl": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-27-15-06-12-14016618/activity_%5Buc%5Dact56side.44d806.dat",
+    "archiveSha256": "78badf284e842d59adf99611ed88a6bee44f829d97483f516964d8ce6ceee77b",
+    "bundleSha256": "d64bfdd0eb5c5f358b3a2eecf535fa23c4f5eca6bbb1033ba8cc268539fe332e"
+  },
+  "animations": [
+    {
+      "id": "-8699455671486586501",
+      "name": "act56side_loop_cloud",
+      "candidate": false,
+      "durationSeconds": 20.0,
+      "sampleRate": 30.0,
+      "events": []
+    },
+    {
+      "id": "-6843086413784107995",
+      "name": "act56side_map_zone2_loop",
+      "candidate": false,
+      "durationSeconds": 36.66666793823242,
+      "sampleRate": 60.0,
+      "events": []
+    },
+    {
+      "id": "-5883169415015107401",
+      "name": "act56side_bg_loop",
+      "candidate": false,
+      "durationSeconds": 30.0,
+      "sampleRate": 30.0,
+      "events": []
+    },
+    {
+      "id": "-5470751041497507067",
+      "name": "act56side_loop_trail",
+      "candidate": false,
+      "durationSeconds": 1.0,
+      "sampleRate": 30.0,
+      "events": []
+    },
+    {
+      "id": "-2437193058429917199",
+      "name": "act56side_tooth",
+      "candidate": false,
+      "durationSeconds": 4.0,
+      "sampleRate": 30.0,
+      "events": []
+    },
+    {
+      "id": "1105920885635414527",
+      "name": "act56side_map_zone1_anim",
+      "candidate": false,
+      "durationSeconds": 20.0,
+      "sampleRate": 60.0,
+      "events": [
+        {
+          "time": 0.0,
+          "functionName": "_OnAnimStart",
+          "data": "act51side_map_zone1_anim",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        },
+        {
+          "time": 0.0,
+          "functionName": "",
+          "data": "",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        },
+        {
+          "time": 20.0,
+          "functionName": "_OnAnimEnd",
+          "data": "act51side_map_zone1_anim",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        }
+      ]
+    },
+    {
+      "id": "1519897624506702010",
+      "name": "act56side_loop_ball",
+      "candidate": false,
+      "durationSeconds": 20.0,
+      "sampleRate": 30.0,
+      "events": []
+    },
+    {
+      "id": "1643085145506543650",
+      "name": "act56side_entry",
+      "candidate": true,
+      "durationSeconds": 7.400000095367432,
+      "sampleRate": 30.0,
+      "events": [
+        {
+          "time": 0.0,
+          "functionName": "_OnAnimStart",
+          "data": "act56side_entry",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        },
+        {
+          "time": 0.0,
+          "functionName": "EventPlayUI",
+          "data": "ON_ACT56SIDE_LOAD",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        },
+        {
+          "time": 7.400000095367432,
+          "functionName": "_OnAnimEnd",
+          "data": "act56side_entry",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        }
+      ]
+    },
+    {
+      "id": "3217134517007165850",
+      "name": "act56side_map_zone2_once",
+      "candidate": false,
+      "durationSeconds": 2.299999952316284,
+      "sampleRate": 60.0,
+      "events": []
+    }
+  ],
+  "textures": [
+    {
+      "id": "-9136771603737285976",
+      "file": "textures/0.webp",
+      "name": "star_big1",
+      "width": 100,
+      "height": 208,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8973871226351624514",
+      "file": "textures/1.webp",
+      "name": "cloud_other_4",
+      "width": 124,
+      "height": 76,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8967236638508597761",
+      "file": "textures/2.webp",
+      "name": "img_cat03",
+      "width": 112,
+      "height": 172,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8925896702743550093",
+      "file": "textures/3.webp",
+      "name": "bird_3",
+      "width": 68,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8855078389057382673",
+      "file": "textures/4.webp",
+      "name": "star_1",
+      "width": 28,
+      "height": 28,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8805365767550264159",
+      "file": "textures/5.webp",
+      "name": "img_eyeball_01",
+      "width": 44,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8743284302804856193",
+      "file": "textures/6.webp",
+      "name": "img_progress_bg",
+      "width": 120,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8684340982367526113",
+      "file": "textures/7.webp",
+      "name": "cloud_7",
+      "width": 156,
+      "height": 88,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8677859250447210471",
+      "file": "textures/8.webp",
+      "name": "bg_ex_end",
+      "width": 112,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8628449368532664686",
+      "file": "textures/9.webp",
+      "name": "ball_3",
+      "width": 40,
+      "height": 40,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8607104729261268282",
+      "file": "textures/10.webp",
+      "name": "wipe_vine2",
+      "width": 512,
+      "height": 228,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8423301920268384148",
+      "file": "textures/11.webp",
+      "name": "img_cloud",
+      "width": 528,
+      "height": 284,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8407802443539833912",
+      "file": "textures/12.webp",
+      "name": "plant_12",
+      "width": 456,
+      "height": 152,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8389709842405873649",
+      "file": "textures/13.webp",
+      "name": "ball_5",
+      "width": 60,
+      "height": 60,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8327043957874989339",
+      "file": "textures/14.webp",
+      "name": "cloud_3",
+      "width": 140,
+      "height": 88,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8314669371015279040",
+      "file": "textures/15.webp",
+      "name": "star_4",
+      "width": 36,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8232513304394221033",
+      "file": "textures/16.webp",
+      "name": "img_bkg_can_claim",
+      "width": 864,
+      "height": 176,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8175289289004492925",
+      "file": "textures/17.webp",
+      "name": "bg_door_glow",
+      "width": 260,
+      "height": 260,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8157736805310433966",
+      "file": "textures/18.webp",
+      "name": "img_up_star02",
+      "width": 120,
+      "height": 192,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-8022674883859244973",
+      "file": "textures/19.webp",
+      "name": "bg_shop",
+      "width": 140,
+      "height": 140,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7829759252556438497",
+      "file": "textures/20.webp",
+      "name": "cloud5",
+      "width": 88,
+      "height": 200,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7812518545629516373",
+      "file": "textures/21.webp",
+      "name": "img_water",
+      "width": 472,
+      "height": 72,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7789332272159071771",
+      "file": "textures/22.webp",
+      "name": "vine1_glow",
+      "width": 228,
+      "height": 236,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7680920283683846289",
+      "file": "textures/23.webp",
+      "name": "plant_2",
+      "width": 104,
+      "height": 124,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7653324683114781036",
+      "file": "textures/24.webp",
+      "name": "trackpoint",
+      "width": 44,
+      "height": 40,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7651303255679710863",
+      "file": "textures/25.webp",
+      "name": "star_grey",
+      "width": 132,
+      "height": 132,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7630716157615122275",
+      "file": "textures/26.webp",
+      "name": "bg_ex_lock",
+      "width": 112,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7603933383886498119",
+      "file": "textures/27.webp",
+      "name": "star_big2",
+      "width": 128,
+      "height": 136,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7513214945632980358",
+      "file": "textures/28.webp",
+      "name": "plant_10",
+      "width": 132,
+      "height": 192,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7456859201794716511",
+      "file": "textures/29.webp",
+      "name": "img_vein04",
+      "width": 184,
+      "height": 136,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7451982812776192999",
+      "file": "textures/30.webp",
+      "name": "bg_zone_normal",
+      "width": 112,
+      "height": 156,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7247224433828116294",
+      "file": "textures/31.webp",
+      "name": "tex_plant_2",
+      "width": 104,
+      "height": 124,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-7108416550173729012",
+      "file": "textures/32.webp",
+      "name": "title_vine1_front",
+      "width": 76,
+      "height": 56,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6842978693151620890",
+      "file": "textures/33.webp",
+      "name": "img_mask",
+      "width": 440,
+      "height": 272,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6840491452593655115",
+      "file": "textures/34.webp",
+      "name": "star_main_glow",
+      "width": 260,
+      "height": 260,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6815046742799211505",
+      "file": "textures/35.webp",
+      "name": "img_bird_01",
+      "width": 140,
+      "height": 128,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6807253229565067780",
+      "file": "textures/36.webp",
+      "name": "tooth_4",
+      "width": 28,
+      "height": 40,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6724464405539101563",
+      "file": "textures/37.webp",
+      "name": "img_star_bg",
+      "width": 316,
+      "height": 316,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6715126650642621157",
+      "file": "textures/38.webp",
+      "name": "cloud3",
+      "width": 184,
+      "height": 112,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6697965949768540736",
+      "file": "textures/39.webp",
+      "name": "bg_zone_end",
+      "width": 112,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6669950595708403571",
+      "file": "textures/40.webp",
+      "name": "img_eye_up",
+      "width": 120,
+      "height": 108,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6630078485124299122",
+      "file": "textures/41.webp",
+      "name": "bg_door",
+      "width": 136,
+      "height": 208,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6489753971312045154",
+      "file": "textures/42.webp",
+      "name": "icon_medal",
+      "width": 52,
+      "height": 56,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6479862760072625925",
+      "file": "textures/43.webp",
+      "name": "bg_currency",
+      "width": 152,
+      "height": 56,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6361369453001959421",
+      "file": "textures/44.webp",
+      "name": "ball_9",
+      "width": 40,
+      "height": 40,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6252202534281457641",
+      "file": "textures/45.webp",
+      "name": "bg",
+      "width": 1560,
+      "height": 960,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-6136330322685674536",
+      "file": "textures/46.webp",
+      "name": "taril_3",
+      "width": 256,
+      "height": 128,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5861146199970044267",
+      "file": "textures/47.webp",
+      "name": "cloud_1",
+      "width": 136,
+      "height": 84,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5848416687077064633",
+      "file": "textures/48.webp",
+      "name": "parti_star",
+      "width": 64,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5814672665801137191",
+      "file": "textures/49.webp",
+      "name": "ex_select",
+      "width": 108,
+      "height": 168,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5806748783085260811",
+      "file": "textures/50.webp",
+      "name": "mask_vein01",
+      "width": 936,
+      "height": 176,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5797125281375878281",
+      "file": "textures/51.webp",
+      "name": "vine3_glow",
+      "width": 196,
+      "height": 244,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5790264853521058656",
+      "file": "textures/52.webp",
+      "name": "ex_unselect",
+      "width": 108,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5770165864259350314",
+      "file": "textures/53.webp",
+      "name": "bg_down",
+      "width": 1560,
+      "height": 396,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5674235209615584193",
+      "file": "textures/54.webp",
+      "name": "cloud_other_1",
+      "width": 84,
+      "height": 72,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5535058325227694319",
+      "file": "textures/55.webp",
+      "name": "cloud_other_2",
+      "width": 84,
+      "height": 72,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5524108888434370747",
+      "file": "textures/56.webp",
+      "name": "tex_plant_1",
+      "width": 276,
+      "height": 76,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5425191752527052192",
+      "file": "textures/57.webp",
+      "name": "img_ball04",
+      "width": 64,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5168561686001707565",
+      "file": "textures/58.webp",
+      "name": "tooth_3",
+      "width": 28,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-5129082783420906717",
+      "file": "textures/59.webp",
+      "name": "tex_plant_3",
+      "width": 224,
+      "height": 132,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4941680578217427759",
+      "file": "textures/60.webp",
+      "name": "bird",
+      "width": 68,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4911530665875470492",
+      "file": "textures/61.webp",
+      "name": "tex_plant_6",
+      "width": 104,
+      "height": 112,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4852254922453947191",
+      "file": "textures/62.webp",
+      "name": "tex_plant_7",
+      "width": 440,
+      "height": 208,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4750790978588018168",
+      "file": "textures/63.webp",
+      "name": "particle_star4",
+      "width": 68,
+      "height": 68,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4668353785508838537",
+      "file": "textures/64.webp",
+      "name": "img_vein01",
+      "width": 936,
+      "height": 176,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4579247660669825292",
+      "file": "textures/65.webp",
+      "name": "mask_vein02",
+      "width": 276,
+      "height": 432,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4418811514098558433",
+      "file": "textures/66.webp",
+      "name": "img_tree_01",
+      "width": 80,
+      "height": 100,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4339678762381515878",
+      "file": "textures/67.webp",
+      "name": "star_trail",
+      "width": 204,
+      "height": 108,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4068752194111917555",
+      "file": "textures/68.webp",
+      "name": "img_vein05",
+      "width": 492,
+      "height": 268,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-4037133925854345320",
+      "file": "textures/69.webp",
+      "name": "plant_4",
+      "width": 192,
+      "height": 96,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3898624118121123005",
+      "file": "textures/70.webp",
+      "name": "cloud_line",
+      "width": 260,
+      "height": 260,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3841529456482783675",
+      "file": "textures/71.webp",
+      "name": "img_ball_06",
+      "width": 64,
+      "height": 56,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3804107375883496154",
+      "file": "textures/72.webp",
+      "name": "ball_2",
+      "width": 52,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3771766767161725305",
+      "file": "textures/73.webp",
+      "name": "bird_11",
+      "width": 64,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3728554349491512384",
+      "file": "textures/74.webp",
+      "name": "cat_1",
+      "width": 76,
+      "height": 72,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3711793875259910806",
+      "file": "textures/75.webp",
+      "name": "main_bg_2",
+      "width": 1540,
+      "height": 960,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3711197072912009347",
+      "file": "textures/76.webp",
+      "name": "img_paperboat",
+      "width": 56,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3548682839036607813",
+      "file": "textures/77.webp",
+      "name": "title_vine2_back",
+      "width": 136,
+      "height": 136,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3482123995391443662",
+      "file": "textures/78.webp",
+      "name": "mask_vein05",
+      "width": 492,
+      "height": 268,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3480838907072969708",
+      "file": "textures/79.webp",
+      "name": "bird_5",
+      "width": 60,
+      "height": 28,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3447350654031693037",
+      "file": "textures/80.webp",
+      "name": "cloud_other_5",
+      "width": 148,
+      "height": 72,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3230996495857160902",
+      "file": "textures/81.webp",
+      "name": "bird_1",
+      "width": 68,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-3162699966785311417",
+      "file": "textures/82.webp",
+      "name": "bg_wall",
+      "width": 1248,
+      "height": 584,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2941870230643098520",
+      "file": "textures/83.webp",
+      "name": "matte_blue1",
+      "width": 512,
+      "height": 348,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2766051793919261624",
+      "file": "textures/84.webp",
+      "name": "star_middle",
+      "width": 68,
+      "height": 68,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2634085989632917304",
+      "file": "textures/85.webp",
+      "name": "title_decotxt_star",
+      "width": 72,
+      "height": 68,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2584887243279649587",
+      "file": "textures/86.webp",
+      "name": "bird_4",
+      "width": 60,
+      "height": 24,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2501438520161130715",
+      "file": "textures/87.webp",
+      "name": "rabbit_7",
+      "width": 76,
+      "height": 60,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2448800879939236136",
+      "file": "textures/88.webp",
+      "name": "wipe_vine3",
+      "width": 148,
+      "height": 196,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2381781423471187644",
+      "file": "textures/89.webp",
+      "name": "ball_1",
+      "width": 48,
+      "height": 48,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2297206465299441002",
+      "file": "textures/90.webp",
+      "name": "bg_front",
+      "width": 1560,
+      "height": 416,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2270022584996787952",
+      "file": "textures/91.webp",
+      "name": "bg_dust_cut",
+      "width": 1560,
+      "height": 960,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2175315611532548286",
+      "file": "textures/92.webp",
+      "name": "main_bg_1",
+      "width": 2048,
+      "height": 960,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2146131476369888517",
+      "file": "textures/93.webp",
+      "name": "ball_7",
+      "width": 52,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-2141317436245035202",
+      "file": "textures/94.webp",
+      "name": "img_house01",
+      "width": 52,
+      "height": 48,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-1685261157471177524",
+      "file": "textures/95.webp",
+      "name": "matte_down",
+      "width": 20,
+      "height": 348,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-1611383403286611469",
+      "file": "textures/96.webp",
+      "name": "tex_plant_10",
+      "width": 136,
+      "height": 196,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-1595769736510222699",
+      "file": "textures/97.webp",
+      "name": "middle_grassland_down",
+      "width": 1300,
+      "height": 292,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-1474276851347631584",
+      "file": "textures/98.webp",
+      "name": "plant_8",
+      "width": 220,
+      "height": 100,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-1347585142932735680",
+      "file": "textures/99.webp",
+      "name": "img_bg_front_right",
+      "width": 176,
+      "height": 932,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-1204803174173080958",
+      "file": "textures/100.webp",
+      "name": "bird_10",
+      "width": 56,
+      "height": 44,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-1179093833775574220",
+      "file": "textures/101.webp",
+      "name": "img_bkg",
+      "width": 1412,
+      "height": 240,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-989118157333498644",
+      "file": "textures/102.webp",
+      "name": "title_vine2_front",
+      "width": 92,
+      "height": 84,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-980892441496361762",
+      "file": "textures/103.webp",
+      "name": "img_bkg_uncomplete",
+      "width": 864,
+      "height": 176,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-939298922094157938",
+      "file": "textures/104.webp",
+      "name": "matte_pink1",
+      "width": 512,
+      "height": 512,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-845414705523811528",
+      "file": "textures/105.webp",
+      "name": "bg_front_4",
+      "width": 160,
+      "height": 464,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-710964674519352766",
+      "file": "textures/106.webp",
+      "name": "cloud_right_down",
+      "width": 480,
+      "height": 328,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-694491632497163129",
+      "file": "textures/107.webp",
+      "name": "plant_9",
+      "width": 396,
+      "height": 224,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-655545246845028914",
+      "file": "textures/108.webp",
+      "name": "bg_front_1",
+      "width": 832,
+      "height": 512,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-477673350371367356",
+      "file": "textures/109.webp",
+      "name": "bg_front_2",
+      "width": 160,
+      "height": 464,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-296173383645588242",
+      "file": "textures/110.webp",
+      "name": "cloud_4",
+      "width": 128,
+      "height": 84,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-244133084318167202",
+      "file": "textures/111.webp",
+      "name": "toy2",
+      "width": 124,
+      "height": 108,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-224215444407253342",
+      "file": "textures/112.webp",
+      "name": "bg_window",
+      "width": 404,
+      "height": 248,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-97768547362475145",
+      "file": "textures/113.webp",
+      "name": "img_bkg_claim_all",
+      "width": 864,
+      "height": 176,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-78579301138434654",
+      "file": "textures/114.webp",
+      "name": "star_small",
+      "width": 44,
+      "height": 44,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "-20260249602467150",
+      "file": "textures/115.webp",
+      "name": "tooth_2",
+      "width": 28,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "17453926277490671",
+      "file": "textures/116.webp",
+      "name": "cat_2",
+      "width": 80,
+      "height": 76,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "150342653253895729",
+      "file": "textures/117.webp",
+      "name": "img_icon_black",
+      "width": 52,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "304006016624090306",
+      "file": "textures/118.webp",
+      "name": "img_title",
+      "width": 184,
+      "height": 96,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "322486085316174718",
+      "file": "textures/119.webp",
+      "name": "trail_1",
+      "width": 260,
+      "height": 260,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "344867952682293961",
+      "file": "textures/120.webp",
+      "name": "cloud_left_down",
+      "width": 952,
+      "height": 276,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "388590624384382242",
+      "file": "textures/121.webp",
+      "name": "rabbit_2",
+      "width": 72,
+      "height": 76,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "418487677853169013",
+      "file": "textures/122.webp",
+      "name": "black_matte",
+      "width": 512,
+      "height": 512,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "442923305719326339",
+      "file": "textures/123.webp",
+      "name": "img_house_up",
+      "width": 36,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "443491697931516001",
+      "file": "textures/124.webp",
+      "name": "img_eyeball_02",
+      "width": 40,
+      "height": 28,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "472186335982649729",
+      "file": "textures/125.webp",
+      "name": "star_3",
+      "width": 32,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "623190118045028643",
+      "file": "textures/126.webp",
+      "name": "wipe_title_vine2",
+      "width": 92,
+      "height": 84,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "646728322782354890",
+      "file": "textures/127.webp",
+      "name": "img_ball_02",
+      "width": 32,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "683928643415091107",
+      "file": "textures/128.webp",
+      "name": "plant_11",
+      "width": 228,
+      "height": 216,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "771296825645758693",
+      "file": "textures/129.webp",
+      "name": "mask_trail",
+      "width": 512,
+      "height": 128,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "980790294766191270",
+      "file": "textures/130.webp",
+      "name": "img_star_up",
+      "width": 80,
+      "height": 76,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1105922513771214535",
+      "file": "textures/131.webp",
+      "name": "particle_star2",
+      "width": 128,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1127702776929839292",
+      "file": "textures/132.webp",
+      "name": "img_house_bottom",
+      "width": 64,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1159085626198597925",
+      "file": "textures/133.webp",
+      "name": "title_decotxt_2",
+      "width": 272,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1287320802156423408",
+      "file": "textures/134.webp",
+      "name": "cloud_6",
+      "width": 128,
+      "height": 84,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1300680853276874823",
+      "file": "textures/135.webp",
+      "name": "star_small",
+      "width": 312,
+      "height": 160,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1336273702266874024",
+      "file": "textures/136.webp",
+      "name": "cloud_2",
+      "width": 124,
+      "height": 88,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1360435009590112609",
+      "file": "textures/137.webp",
+      "name": "title_eng",
+      "width": 320,
+      "height": 180,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1366371648868655847",
+      "file": "textures/138.webp",
+      "name": "wipe_vine1",
+      "width": 180,
+      "height": 184,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1396968174552807208",
+      "file": "textures/139.webp",
+      "name": "rabbit_3",
+      "width": 196,
+      "height": 68,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1412534934583862452",
+      "file": "textures/140.webp",
+      "name": "cloud_5",
+      "width": 128,
+      "height": 84,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1416344419611544108",
+      "file": "textures/141.webp",
+      "name": "cloud_other_3",
+      "width": 128,
+      "height": 84,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1420971669402776390",
+      "file": "textures/142.webp",
+      "name": "img_cat01",
+      "width": 204,
+      "height": 212,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1830203467908333037",
+      "file": "textures/143.webp",
+      "name": "img_vein03",
+      "width": 248,
+      "height": 260,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1847439093935834752",
+      "file": "textures/144.webp",
+      "name": "star_down",
+      "width": 1560,
+      "height": 396,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "1877505100055032433",
+      "file": "textures/145.webp",
+      "name": "film_text_blur2",
+      "width": 512,
+      "height": 160,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2006861551123260267",
+      "file": "textures/146.webp",
+      "name": "img_ball",
+      "width": 64,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2042938356434336372",
+      "file": "textures/147.webp",
+      "name": "sprite_white",
+      "width": 36,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2110756210765133163",
+      "file": "textures/148.webp",
+      "name": "plant_3",
+      "width": 224,
+      "height": 132,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2117593515941775172",
+      "file": "textures/149.webp",
+      "name": "door_glow",
+      "width": 152,
+      "height": 224,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2127235387672815843",
+      "file": "textures/150.webp",
+      "name": "cloud2",
+      "width": 72,
+      "height": 172,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2179841756648771186",
+      "file": "textures/151.webp",
+      "name": "bg_operator",
+      "width": 156,
+      "height": 80,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2199707928061491168",
+      "file": "textures/152.webp",
+      "name": "stage_act_entry_act56side_tiny",
+      "width": 468,
+      "height": 124,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2264709960977252261",
+      "file": "textures/153.webp",
+      "name": "taril_2",
+      "width": 512,
+      "height": 128,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2267775973777895405",
+      "file": "textures/154.webp",
+      "name": "tooth_6",
+      "width": 28,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2361223654012897065",
+      "file": "textures/155.webp",
+      "name": "mask_vein06",
+      "width": 72,
+      "height": 88,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2363992959462942695",
+      "file": "textures/156.webp",
+      "name": "bg_front_glow2",
+      "width": 1024,
+      "height": 416,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2377079410486241124",
+      "file": "textures/157.webp",
+      "name": "title_decotxt_1",
+      "width": 184,
+      "height": 20,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2388485450404947888",
+      "file": "textures/158.webp",
+      "name": "bg_ex",
+      "width": 108,
+      "height": 152,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2447425137274090900",
+      "file": "textures/159.webp",
+      "name": "bg_cut",
+      "width": 1560,
+      "height": 960,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2574765527747559781",
+      "file": "textures/160.webp",
+      "name": "bg_front_glow",
+      "width": 512,
+      "height": 288,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2640665179636364880",
+      "file": "textures/161.webp",
+      "name": "ball_8",
+      "width": 44,
+      "height": 44,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2676991842796394653",
+      "file": "textures/162.webp",
+      "name": "tex_plant_13",
+      "width": 232,
+      "height": 80,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2711568973351037884",
+      "file": "textures/163.webp",
+      "name": "middle_grassland_up",
+      "width": 1292,
+      "height": 212,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2743592642870813552",
+      "file": "textures/164.webp",
+      "name": "cloud1",
+      "width": 52,
+      "height": 108,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2881940357273582119",
+      "file": "textures/165.webp",
+      "name": "rabbit_6",
+      "width": 88,
+      "height": 76,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2920203080385291273",
+      "file": "textures/166.webp",
+      "name": "img_bg_front_up",
+      "width": 1440,
+      "height": 200,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2970758442030411535",
+      "file": "textures/167.webp",
+      "name": "star_2",
+      "width": 28,
+      "height": 28,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2971914500846626761",
+      "file": "textures/168.webp",
+      "name": "cup1",
+      "width": 64,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "2986976653340556176",
+      "file": "textures/169.webp",
+      "name": "vine2_glow",
+      "width": 516,
+      "height": 260,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3008469557661642281",
+      "file": "textures/170.webp",
+      "name": "bird_9",
+      "width": 24,
+      "height": 28,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3014377652495828463",
+      "file": "textures/171.webp",
+      "name": "bird_8",
+      "width": 112,
+      "height": 56,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3061903058222393583",
+      "file": "textures/172.webp",
+      "name": "vine2",
+      "width": 644,
+      "height": 228,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3198310874689756635",
+      "file": "textures/173.webp",
+      "name": "ex_lock",
+      "width": 108,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3232006052758789618",
+      "file": "textures/174.webp",
+      "name": "rabbit_8",
+      "width": 116,
+      "height": 84,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3278082257925858200",
+      "file": "textures/175.webp",
+      "name": "mask_vein03",
+      "width": 248,
+      "height": 260,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3350826375326987330",
+      "file": "textures/176.webp",
+      "name": "img_vein06",
+      "width": 72,
+      "height": 88,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3405744111827852360",
+      "file": "textures/177.webp",
+      "name": "img_house02",
+      "width": 44,
+      "height": 44,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3428350791625154362",
+      "file": "textures/178.webp",
+      "name": "toy1",
+      "width": 100,
+      "height": 100,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3659328464181954593",
+      "file": "textures/179.webp",
+      "name": "img_icon_white",
+      "width": 64,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3687971189021970839",
+      "file": "textures/180.webp",
+      "name": "tex_plant_8",
+      "width": 224,
+      "height": 104,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3857930128064361634",
+      "file": "textures/181.webp",
+      "name": "bg_middle",
+      "width": 1560,
+      "height": 720,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3900192423991612830",
+      "file": "textures/182.webp",
+      "name": "title_chi",
+      "width": 332,
+      "height": 100,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "3926154656849938067",
+      "file": "textures/183.webp",
+      "name": "tooth_1",
+      "width": 28,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4061947232148373821",
+      "file": "textures/184.webp",
+      "name": "img_chair",
+      "width": 52,
+      "height": 60,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4110443953765995578",
+      "file": "textures/185.webp",
+      "name": "rabbit_5",
+      "width": 96,
+      "height": 68,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4122036066631878800",
+      "file": "textures/186.webp",
+      "name": "ball_4",
+      "width": 44,
+      "height": 44,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4152730949149444393",
+      "file": "textures/187.webp",
+      "name": "img_vein02",
+      "width": 276,
+      "height": 432,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4160041942238155880",
+      "file": "textures/188.webp",
+      "name": "particle_ribbon",
+      "width": 64,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4277837404808433778",
+      "file": "textures/189.webp",
+      "name": "tooth_5",
+      "width": 28,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4306003712902868446",
+      "file": "textures/190.webp",
+      "name": "toy3",
+      "width": 96,
+      "height": 108,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4392965677478691248",
+      "file": "textures/191.webp",
+      "name": "vine1",
+      "width": 180,
+      "height": 184,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4500637190744801825",
+      "file": "textures/192.webp",
+      "name": "stage_act_entry_act56side",
+      "width": 468,
+      "height": 232,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4546940807885399125",
+      "file": "textures/193.webp",
+      "name": "img_progress",
+      "width": 120,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4622042885461270600",
+      "file": "textures/194.webp",
+      "name": "img_bird_02",
+      "width": 92,
+      "height": 248,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4739216568370233837",
+      "file": "textures/195.webp",
+      "name": "img_icon",
+      "width": 40,
+      "height": 40,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "4781715623709417039",
+      "file": "textures/196.webp",
+      "name": "tex_plant_4",
+      "width": 192,
+      "height": 96,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5017246843484914637",
+      "file": "textures/197.webp",
+      "name": "img_eyeball",
+      "width": 32,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5090258918517876296",
+      "file": "textures/198.webp",
+      "name": "img_completed",
+      "width": 864,
+      "height": 176,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5121945159324336656",
+      "file": "textures/199.webp",
+      "name": "parti_tiral",
+      "width": 64,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5157860964933639368",
+      "file": "textures/200.webp",
+      "name": "plant_1",
+      "width": 276,
+      "height": 76,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5187577599459113132",
+      "file": "textures/201.webp",
+      "name": "img_sheep",
+      "width": 68,
+      "height": 68,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5202614621704822614",
+      "file": "textures/202.webp",
+      "name": "taril_4",
+      "width": 256,
+      "height": 128,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5242442839868720932",
+      "file": "textures/203.webp",
+      "name": "particle_star3",
+      "width": 68,
+      "height": 68,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5329269259977598466",
+      "file": "textures/204.webp",
+      "name": "bg_dust_door",
+      "width": 136,
+      "height": 208,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5464600316003581820",
+      "file": "textures/205.webp",
+      "name": "mask_vein04",
+      "width": 184,
+      "height": 136,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5481637935479719715",
+      "file": "textures/206.webp",
+      "name": "plant_7",
+      "width": 436,
+      "height": 204,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5512700894385790966",
+      "file": "textures/207.webp",
+      "name": "plant_6",
+      "width": 100,
+      "height": 108,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5620600453093766105",
+      "file": "textures/208.webp",
+      "name": "img_tree_02",
+      "width": 36,
+      "height": 72,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5668951079753367985",
+      "file": "textures/209.webp",
+      "name": "new",
+      "width": 60,
+      "height": 40,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5706906437591498081",
+      "file": "textures/210.webp",
+      "name": "bird_12",
+      "width": 32,
+      "height": 16,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5757792196401321195",
+      "file": "textures/211.webp",
+      "name": "tex_plant_9",
+      "width": 400,
+      "height": 228,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5851127422688969611",
+      "file": "textures/212.webp",
+      "name": "tex_film_matte",
+      "width": 512,
+      "height": 512,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5957415900590507281",
+      "file": "textures/213.webp",
+      "name": "bird_7",
+      "width": 60,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5981916768644182800",
+      "file": "textures/214.webp",
+      "name": "particle_star1",
+      "width": 24,
+      "height": 24,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "5995068068621010046",
+      "file": "textures/215.webp",
+      "name": "normal_unselect",
+      "width": 108,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6025054148671173367",
+      "file": "textures/216.webp",
+      "name": "vine3",
+      "width": 148,
+      "height": 196,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6079068720010630647",
+      "file": "textures/217.webp",
+      "name": "bg_medal",
+      "width": 188,
+      "height": 60,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6223430149602943184",
+      "file": "textures/218.webp",
+      "name": "star_line",
+      "width": 20,
+      "height": 516,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6434673218380245823",
+      "file": "textures/219.webp",
+      "name": "img_cat02",
+      "width": 220,
+      "height": 280,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6611767064244560292",
+      "file": "textures/220.webp",
+      "name": "bird_2",
+      "width": 68,
+      "height": 36,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6665459609063506617",
+      "file": "textures/221.webp",
+      "name": "img_up_star01",
+      "width": 96,
+      "height": 364,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6687658430252037395",
+      "file": "textures/222.webp",
+      "name": "mask_vein07",
+      "width": 1096,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6767958966975720784",
+      "file": "textures/223.webp",
+      "name": "film_text",
+      "width": 620,
+      "height": 120,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6887149919130870913",
+      "file": "textures/224.webp",
+      "name": "star_glow",
+      "width": 132,
+      "height": 132,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6928292951994112342",
+      "file": "textures/225.webp",
+      "name": "img_bg_front_down",
+      "width": 1440,
+      "height": 288,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6936760591236726894",
+      "file": "textures/226.webp",
+      "name": "cup2",
+      "width": 56,
+      "height": 44,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6974840436282152874",
+      "file": "textures/227.webp",
+      "name": "tex_plant_12",
+      "width": 460,
+      "height": 156,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6975069672483609816",
+      "file": "textures/228.webp",
+      "name": "tex_plant_5",
+      "width": 68,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "6993241874410102048",
+      "file": "textures/229.webp",
+      "name": "taril_1",
+      "width": 128,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7045385100158446650",
+      "file": "textures/230.webp",
+      "name": "tex_plant_11",
+      "width": 232,
+      "height": 220,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7062838343523020904",
+      "file": "textures/231.webp",
+      "name": "bg_mission",
+      "width": 128,
+      "height": 140,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7333934340435202994",
+      "file": "textures/232.webp",
+      "name": "bird_6",
+      "width": 100,
+      "height": 64,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7535270671684563321",
+      "file": "textures/233.webp",
+      "name": "title_vine1_back",
+      "width": 124,
+      "height": 104,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7643553531097062224",
+      "file": "textures/234.webp",
+      "name": "wipe_title_vine1",
+      "width": 76,
+      "height": 56,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7773464402164367685",
+      "file": "textures/235.webp",
+      "name": "img_vein07",
+      "width": 1096,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7798127028718645646",
+      "file": "textures/236.webp",
+      "name": "img_bkg",
+      "width": 300,
+      "height": 300,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7928895309976764315",
+      "file": "textures/237.webp",
+      "name": "img_icon_white",
+      "width": 64,
+      "height": 52,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7930440663711656554",
+      "file": "textures/238.webp",
+      "name": "img_npc_bird",
+      "width": 188,
+      "height": 168,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "7967542213483935577",
+      "file": "textures/239.webp",
+      "name": "normal_select",
+      "width": 108,
+      "height": 168,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8007851191826459445",
+      "file": "textures/240.webp",
+      "name": "bg_front_3",
+      "width": 160,
+      "height": 464,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8086057496814543246",
+      "file": "textures/241.webp",
+      "name": "plant_5",
+      "width": 64,
+      "height": 48,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8105200101875654477",
+      "file": "textures/242.webp",
+      "name": "cloud4",
+      "width": 92,
+      "height": 144,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8185743291894191015",
+      "file": "textures/243.webp",
+      "name": "bg_cg",
+      "width": 160,
+      "height": 80,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8186980384285153031",
+      "file": "textures/244.webp",
+      "name": "img_tab",
+      "width": 324,
+      "height": 56,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8256190561877110681",
+      "file": "textures/245.webp",
+      "name": "wipe_star_trail",
+      "width": 200,
+      "height": 104,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8282347118847534553",
+      "file": "textures/246.webp",
+      "name": "img_bg_front_left",
+      "width": 188,
+      "height": 964,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8284701028393489766",
+      "file": "textures/247.webp",
+      "name": "ball_6",
+      "width": 32,
+      "height": 32,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8485572733331203449",
+      "file": "textures/248.webp",
+      "name": "plant_13",
+      "width": 228,
+      "height": 76,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "8855712636685600881",
+      "file": "textures/249.webp",
+      "name": "rabbit_1",
+      "width": 120,
+      "height": 148,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "9040165092952729344",
+      "file": "textures/250.webp",
+      "name": "particle_star",
+      "width": 28,
+      "height": 28,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "9144870892544087442",
+      "file": "textures/251.webp",
+      "name": "wipe_bg_down",
+      "width": 1024,
+      "height": 396,
+      "alpha": "as-decoded"
+    },
+    {
+      "id": "9174067645463495642",
+      "file": "textures/252.webp",
+      "name": "shop",
+      "width": 300,
+      "height": 112,
+      "alpha": "as-decoded"
+    }
+  ],
+  "objectTypes": {
+    "Animation": 11,
+    "AnimationClip": 9,
+    "AssetBundle": 1,
+    "CanvasGroup": 83,
+    "CanvasRenderer": 520,
+    "GameObject": 867,
+    "Material": 70,
+    "MonoBehaviour": 741,
+    "ParticleSystem": 119,
+    "ParticleSystemRenderer": 119,
+    "RectTransform": 865,
+    "Shader": 1,
+    "Sprite": 210,
+    "Texture2D": 253,
+    "Transform": 2
+  },
+  "externalFiles": {
+    "CAB-3571ec3f42dea27f3ed6fdc74fa7f8a1": [
+      "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+      "archive:/CAB-1b70e77fd118dea4a32415ac87839ac6/CAB-1b70e77fd118dea4a32415ac87839ac6",
+      "archive:/CAB-4069f2380ca9d60b5fb743b320c66956/CAB-4069f2380ca9d60b5fb743b320c66956",
+      "archive:/CAB-73af6f522fece51508a91fccd60c68f6/CAB-73af6f522fece51508a91fccd60c68f6",
+      "archive:/CAB-5c102732c06b4b58997d91e3b7da192b/CAB-5c102732c06b4b58997d91e3b7da192b",
+      "archive:/CAB-559a9830f896916d268cbc808860c0db/CAB-559a9830f896916d268cbc808860c0db",
+      "archive:/CAB-4b090287f6a2bcb0a26cdcb38e4b63b1/CAB-4b090287f6a2bcb0a26cdcb38e4b63b1"
+    ]
+  },
+  "decodeErrors": [],
+  "files": [
+    {
+      "file": "animations.json.gz",
+      "bytes": 1336600,
+      "sha256": "f93eb64987cf61c11fde76d907b0dc2fa8a93e98b611b79b314aeda8e80cd40c"
+    },
+    {
+      "file": "bundle.dat",
+      "bytes": 11851885,
+      "sha256": "78badf284e842d59adf99611ed88a6bee44f829d97483f516964d8ce6ceee77b"
+    },
+    {
+      "file": "scene.json.gz",
+      "bytes": 2275842,
+      "sha256": "5c36d1366bc590067af44127c5a46173b651bebbf781b0a649fe722e74d6ef07"
+    },
+    {
+      "file": "textures/0.webp",
+      "bytes": 6848,
+      "sha256": "96ec5d238aa46e609934737af5dd501124b6f4aeb8d368e439f04362f830d9c3"
+    },
+    {
+      "file": "textures/1.webp",
+      "bytes": 7686,
+      "sha256": "1257f8f8091a058c7af88f305c2a8d4e941596806e114b3f1261b5084b35c02a"
+    },
+    {
+      "file": "textures/10.webp",
+      "bytes": 5918,
+      "sha256": "1cedf254d98c3aad93b74e322985a60a8cdbc3c2440f131bdb956ae077806069"
+    },
+    {
+      "file": "textures/100.webp",
+      "bytes": 814,
+      "sha256": "8c60c5ad62dfd41e87d54c5c152101a098575b010294d2d4f481238cd5882966"
+    },
+    {
+      "file": "textures/101.webp",
+      "bytes": 408004,
+      "sha256": "12dc578c0d4bcc6c4885686feaebcd616cb34ca5fc8e6e5b66b0e9b7529be9a7"
+    },
+    {
+      "file": "textures/102.webp",
+      "bytes": 3964,
+      "sha256": "e2781a6d178aed5e160d68c919230de2498b85f073e2ec4dcfd7ae6d7927817f"
+    },
+    {
+      "file": "textures/103.webp",
+      "bytes": 96448,
+      "sha256": "0c27a7f707a6a766c85a5753d20aa1599f88a56bfa9261b96fb6aa0b7713bf35"
+    },
+    {
+      "file": "textures/104.webp",
+      "bytes": 47200,
+      "sha256": "8fb5622aefdaf6014542d440878a12653a2950b014dd7be488c52279fca76de5"
+    },
+    {
+      "file": "textures/105.webp",
+      "bytes": 49324,
+      "sha256": "bd76f565d8cc64e80b1ff7cebda2d37c29eb1489120fe5c13db9614deaf5aed2"
+    },
+    {
+      "file": "textures/106.webp",
+      "bytes": 88428,
+      "sha256": "edb7de80305aada50af6c610440b6cfbb987c72bd37863b0b49e5ed543ea2fd7"
+    },
+    {
+      "file": "textures/107.webp",
+      "bytes": 40006,
+      "sha256": "a8eeae0bb897453f8277e395f265dfe8ddeca9344d8a6ca3481aebfba7433dcb"
+    },
+    {
+      "file": "textures/108.webp",
+      "bytes": 301808,
+      "sha256": "db71412941aab781dac2836ba566ee7ad7e7fafda37f8fc1ac307a1ba0442efe"
+    },
+    {
+      "file": "textures/109.webp",
+      "bytes": 55124,
+      "sha256": "5a4fa1b0c40ff6de0c1d67399667694d4e62201dfcf42fccf837d1459b1b81de"
+    },
+    {
+      "file": "textures/11.webp",
+      "bytes": 66266,
+      "sha256": "034cacd950a751ae56ef987e40fe0caabbad93e024b11e588fc268b955452671"
+    },
+    {
+      "file": "textures/110.webp",
+      "bytes": 7968,
+      "sha256": "3fac003e045b0c4408433bda09be2baed5b19e3c21a853637fb9fee998d290b8"
+    },
+    {
+      "file": "textures/111.webp",
+      "bytes": 13660,
+      "sha256": "fe139f0a694e5c54b81c31957e0f9b1092f4dab8a649a1d8803aeab57b28184f"
+    },
+    {
+      "file": "textures/112.webp",
+      "bytes": 88244,
+      "sha256": "15c65cdc2a08ac66aa26a862017c411df63db584ddcd8467bd425f22e9024814"
+    },
+    {
+      "file": "textures/113.webp",
+      "bytes": 137818,
+      "sha256": "448ff0b9a721d1c90c52f6d1ea35f927daae06ca21f9b815631b5b15b189d878"
+    },
+    {
+      "file": "textures/114.webp",
+      "bytes": 1832,
+      "sha256": "f345b0c3fc71f30d06910834e5b194eb50dd320ef6e0e25741ecef222725adc8"
+    },
+    {
+      "file": "textures/115.webp",
+      "bytes": 1378,
+      "sha256": "51a1a5f37a03a36dfb3efced6e17388416702eb59a37c169996069540ae05953"
+    },
+    {
+      "file": "textures/116.webp",
+      "bytes": 3730,
+      "sha256": "f06985ea08d746ea95629f4f573d2990f7ea0d3102b707ae15ee67db9b27e4c9"
+    },
+    {
+      "file": "textures/117.webp",
+      "bytes": 828,
+      "sha256": "b3fd0c58b7a8d7b13201c8bb2c667d7466f8bee8e0a4418f6c2766744cbe2b8c"
+    },
+    {
+      "file": "textures/118.webp",
+      "bytes": 17398,
+      "sha256": "72f4bf0d26c897f85c3b9f970a9dabfb5ad32db383636bea41d04e3918220355"
+    },
+    {
+      "file": "textures/119.webp",
+      "bytes": 182,
+      "sha256": "3b9f8c68e2dfd9fdb32cca7802e6eef983834c38f91ae7aa49bf858551f6cb9d"
+    },
+    {
+      "file": "textures/12.webp",
+      "bytes": 35610,
+      "sha256": "6c6e1f1b804d9dde4ff13e4a6693ca9d05da19a9247a42196e378792745266fb"
+    },
+    {
+      "file": "textures/120.webp",
+      "bytes": 149288,
+      "sha256": "76b109e935d73e03ebb682d9d0eba0740d6c93614f1afbe3bf7f437daa4025b3"
+    },
+    {
+      "file": "textures/121.webp",
+      "bytes": 6718,
+      "sha256": "1f8d8d4c15a5e98f55121442b4ea47793b6bbed17b20b5dce5dca7413908a00a"
+    },
+    {
+      "file": "textures/122.webp",
+      "bytes": 62504,
+      "sha256": "2ace36d5c252d0e5f74eb39f2f34053cc232b37fc0aec51c7772a26470c23832"
+    },
+    {
+      "file": "textures/123.webp",
+      "bytes": 1682,
+      "sha256": "4d658ef795f0ecd088042fd6dc45fb7bedfb7188316383462b3cfbc977123596"
+    },
+    {
+      "file": "textures/124.webp",
+      "bytes": 1924,
+      "sha256": "a17b9619a66d8a26bfb451be7f77f5e8c1965582de0b4db06ecae2ac0a4e102a"
+    },
+    {
+      "file": "textures/125.webp",
+      "bytes": 840,
+      "sha256": "4d6bc0c12589ff4aaaf5b9f790cd6f68aea559b4b2e6a39f338af4b22fe0c351"
+    },
+    {
+      "file": "textures/126.webp",
+      "bytes": 2246,
+      "sha256": "39e744d4b6400ec9a4358ea980c6ecb2502a6710173631a1c07b5ffc156cf14a"
+    },
+    {
+      "file": "textures/127.webp",
+      "bytes": 1374,
+      "sha256": "ef44bea6bb36b3a4b72790f255b991251336a13dd91c8c8e3878b309c6628e58"
+    },
+    {
+      "file": "textures/128.webp",
+      "bytes": 30302,
+      "sha256": "52636c9302ab39413f7fd5d78f4fd68aa0351bdb55d3b92087f9ffca570d585c"
+    },
+    {
+      "file": "textures/129.webp",
+      "bytes": 170,
+      "sha256": "9b03377ff38bd91783ff6ef2d0287b16f81add3419d0f226ddbc6dcea88cd968"
+    },
+    {
+      "file": "textures/13.webp",
+      "bytes": 3670,
+      "sha256": "bc5e1861fcb3da65740d6922432b01c9d4210ea4eb10f628790d7b941dbd1f93"
+    },
+    {
+      "file": "textures/130.webp",
+      "bytes": 3686,
+      "sha256": "da8615ed5cf931bedd593a2e8cb8286efac01e2ae017e19aa3218e746724e353"
+    },
+    {
+      "file": "textures/131.webp",
+      "bytes": 1816,
+      "sha256": "230ec802fea59f04e9054f6c59b8febfc24ba63b749768f792fc920323dbd447"
+    },
+    {
+      "file": "textures/132.webp",
+      "bytes": 4716,
+      "sha256": "40657aad158518fda58eca45f434e16932c4077ef6754cde7c537207d993df0a"
+    },
+    {
+      "file": "textures/133.webp",
+      "bytes": 5100,
+      "sha256": "9b68924798e7923df99c993a799fd4c77a7a6161c12c229c4d1e273c3ebc8c7e"
+    },
+    {
+      "file": "textures/134.webp",
+      "bytes": 9324,
+      "sha256": "bd989c8fa8a64eea68b735112b52625c45c741e850c7bc53431f708506f86156"
+    },
+    {
+      "file": "textures/135.webp",
+      "bytes": 3414,
+      "sha256": "d4f7a13d95f92e22e84099cf479e3058584f8e9efa3e6a12dbc757e340084683"
+    },
+    {
+      "file": "textures/136.webp",
+      "bytes": 8454,
+      "sha256": "3a5e2a2653d400d492c24aa279e16ca1573e3f0fe7a3d6432976ea027c0b5ca3"
+    },
+    {
+      "file": "textures/137.webp",
+      "bytes": 39380,
+      "sha256": "79e8874ffa20102f5ca45026e2b297aedc8c273ef5808a785039d2fa10cf348f"
+    },
+    {
+      "file": "textures/138.webp",
+      "bytes": 4014,
+      "sha256": "f89bf22ce2a362c0333fcc15d5e80137390c86de8ae001809c4a87bdbd6592f4"
+    },
+    {
+      "file": "textures/139.webp",
+      "bytes": 17060,
+      "sha256": "aeb4fb8cd54f2e802a508335ca823a656fc542f4f3d8e9e8cbb30534013ccc3d"
+    },
+    {
+      "file": "textures/14.webp",
+      "bytes": 9578,
+      "sha256": "8b9e8930095d2acf50a2dcdea6157f8476d37449466e56bea9a1cb5a86f1e6a3"
+    },
+    {
+      "file": "textures/140.webp",
+      "bytes": 9198,
+      "sha256": "6cb2b632d500ddca5dcfb2e03e2b27a9f69142c5b624eb89fc414d5fa2a06436"
+    },
+    {
+      "file": "textures/141.webp",
+      "bytes": 9430,
+      "sha256": "bd9917a96a84ad582dc74832af9424e782dd5cf6f1f92fd32f1c306faeccc3ba"
+    },
+    {
+      "file": "textures/142.webp",
+      "bytes": 29446,
+      "sha256": "a2a894fb8b352e9f055fb544d50fd3c74a61e92ee7155466b3e794e1a9bd2eeb"
+    },
+    {
+      "file": "textures/143.webp",
+      "bytes": 38758,
+      "sha256": "007945b8509fb51bfb9523fd0dc182565a29ad2e1f1cd2f9f8c748fb3fc73317"
+    },
+    {
+      "file": "textures/144.webp",
+      "bytes": 150072,
+      "sha256": "f4b340baf78ef2d9ba90b60f07b99e3ade2e48a7e80d53ae1c6ce55ed34f0542"
+    },
+    {
+      "file": "textures/145.webp",
+      "bytes": 25976,
+      "sha256": "2a442de5ee9b7e3dc8db5837eb105320e9ffbc03c9b43f5d57532e67cb07bb40"
+    },
+    {
+      "file": "textures/146.webp",
+      "bytes": 4448,
+      "sha256": "3a14c287a2e04053b49779ab4a820f925d134c5ca6b8b3c48123736946a63d7b"
+    },
+    {
+      "file": "textures/147.webp",
+      "bytes": 60,
+      "sha256": "aac3dc6fc53769fe4ddf7a38030e1c06d11ce001769c615f314ea50dec3732ac"
+    },
+    {
+      "file": "textures/148.webp",
+      "bytes": 26250,
+      "sha256": "7979de7c00933ce60ca1fc7d2f83d558ea68d6e257abfc4845242f8fe9e6d67c"
+    },
+    {
+      "file": "textures/149.webp",
+      "bytes": 6878,
+      "sha256": "e76a804a0d777a48a508c217f4c428474e000cd948cc48e661150bba91c2c47e"
+    },
+    {
+      "file": "textures/15.webp",
+      "bytes": 998,
+      "sha256": "534c8bb475138cc554be5fff9fe5d5441c0a7203e1b26769c2e735beecdce2e2"
+    },
+    {
+      "file": "textures/150.webp",
+      "bytes": 5984,
+      "sha256": "af997463c5931656a89cd1c026e2ec6fb0e716283e8e925e76b370daaafec570"
+    },
+    {
+      "file": "textures/151.webp",
+      "bytes": 13838,
+      "sha256": "59ec3eb9a3871d90da0031ff97b6091d2767711b415741789bc721c00a49550e"
+    },
+    {
+      "file": "textures/152.webp",
+      "bytes": 72124,
+      "sha256": "65df13d1c02cfd152ec978480f1b8699e50c1961c513b68862eb03b8825c5268"
+    },
+    {
+      "file": "textures/153.webp",
+      "bytes": 26220,
+      "sha256": "4680b6e566db9c22cc01b1dce8ebb477107c38f5b8246b722dd116117b6d95d5"
+    },
+    {
+      "file": "textures/154.webp",
+      "bytes": 1488,
+      "sha256": "d1ef2abc6355fa7fcc7bc128d6ee9eef073614d8610df80e690dfbb7d6d52b3b"
+    },
+    {
+      "file": "textures/155.webp",
+      "bytes": 2258,
+      "sha256": "e1a56b1d53ee7cc54d5d32c15248b92f9ab56fc088e834b40dbf58006c2bba0a"
+    },
+    {
+      "file": "textures/156.webp",
+      "bytes": 139434,
+      "sha256": "16eff93f5fbedee23db52059077dfb22e349cfa387298d2fe12f5f9d28ba3bc3"
+    },
+    {
+      "file": "textures/157.webp",
+      "bytes": 3652,
+      "sha256": "67b2559810442065892c30b40cb8a57ab7c80a38cef73835db8414e43208c0cb"
+    },
+    {
+      "file": "textures/158.webp",
+      "bytes": 21530,
+      "sha256": "5699471abc17d4591bd7310b99e33bf83ceb566ed7ce5f2aa36e6ac28400dbb7"
+    },
+    {
+      "file": "textures/159.webp",
+      "bytes": 497320,
+      "sha256": "9230818c9dcabd9ad331022e36975e1f196c78ebbff1ba249ca72a48b3b9244f"
+    },
+    {
+      "file": "textures/16.webp",
+      "bytes": 100256,
+      "sha256": "998554132f2278a58a84a1f165e443911d3b8dec5317e30c42d4040bbd91375c"
+    },
+    {
+      "file": "textures/160.webp",
+      "bytes": 27434,
+      "sha256": "36895a3c0bb4c40723ee912a5fa6111da39246200984a7d8dd62a3a44ddfebfb"
+    },
+    {
+      "file": "textures/161.webp",
+      "bytes": 3320,
+      "sha256": "e7c88dfd27bbfc91dac9394b856d9a541f15baa6d1a7a80ec73c32b92e6b62c3"
+    },
+    {
+      "file": "textures/162.webp",
+      "bytes": 2662,
+      "sha256": "313ccd3a2fe0ac54519b7e5fe00dba0e2f2f52f41e07979cfb042b2fabb87ef4"
+    },
+    {
+      "file": "textures/163.webp",
+      "bytes": 193150,
+      "sha256": "9026eb91b30c703dc1d5a441c7fed76a5d5d9eb3c57961af48cdad56da7633d0"
+    },
+    {
+      "file": "textures/164.webp",
+      "bytes": 3316,
+      "sha256": "4542788e813eb03e13a12a9df22dde6cfeb72c344a23d653de9d0da8b25b471e"
+    },
+    {
+      "file": "textures/165.webp",
+      "bytes": 6370,
+      "sha256": "f508769433a3e89e7b543ff1db288492f65796a8786fcb0072e66652f071f204"
+    },
+    {
+      "file": "textures/166.webp",
+      "bytes": 134788,
+      "sha256": "dd7f7a16066ac23028d59866a665c0da2d57e26e6c86bf8f40060274b4e42f3f"
+    },
+    {
+      "file": "textures/167.webp",
+      "bytes": 660,
+      "sha256": "859b23325fef27b13537835d1e24238bb269f04fe1949a2ae9d84a7a553a5616"
+    },
+    {
+      "file": "textures/168.webp",
+      "bytes": 5838,
+      "sha256": "b461ce0e1cfbd33616ae8e9e6f372b9b27d3e8c79c8ab564bd263f596b0f7ac7"
+    },
+    {
+      "file": "textures/169.webp",
+      "bytes": 43454,
+      "sha256": "f4a16bcfaa6fb0475572508e16a3420825bd692997f1ef1dffec9dcbd51d9116"
+    },
+    {
+      "file": "textures/17.webp",
+      "bytes": 5860,
+      "sha256": "c738131d7b736e1486cd8dcf5e208a0cca7864b0a046afa5e7c93195cfab1bf4"
+    },
+    {
+      "file": "textures/170.webp",
+      "bytes": 318,
+      "sha256": "7616cc9ba33fd920001e196e892b25491d3c65373279515c7348d4ff9cf2c09d"
+    },
+    {
+      "file": "textures/171.webp",
+      "bytes": 3412,
+      "sha256": "131124c6600eab404b75b8ca6172467eda1030f3b3d7b1213db35a4765ba6fc5"
+    },
+    {
+      "file": "textures/172.webp",
+      "bytes": 39998,
+      "sha256": "287c870c539121742541e546733ed446d0ff44f130f96383d8f6a696c0cc2218"
+    },
+    {
+      "file": "textures/173.webp",
+      "bytes": 11280,
+      "sha256": "253f9b97456ef0ed56054ea22932cde66322c9521ebe0ea13ed8bbfbf741c3a4"
+    },
+    {
+      "file": "textures/174.webp",
+      "bytes": 8408,
+      "sha256": "bfc844b16cfb0fe83e2d43cc53e019c2570d48f6eaa06adf03827b03d542de8e"
+    },
+    {
+      "file": "textures/175.webp",
+      "bytes": 7770,
+      "sha256": "07cf01c6bb7158a2db0536145fcf46ab571fcc43acc67b7595662eecbcd01917"
+    },
+    {
+      "file": "textures/176.webp",
+      "bytes": 5912,
+      "sha256": "2029bb34a0c6f2194fed066b49df627aa74ff29187841e0be9f0bf80d3f97eea"
+    },
+    {
+      "file": "textures/177.webp",
+      "bytes": 2748,
+      "sha256": "bd1c0e333c81d65c619177f9c1956b130395eeb26ba839c7be3a2082c19c5aef"
+    },
+    {
+      "file": "textures/178.webp",
+      "bytes": 11910,
+      "sha256": "80468a7ae9bff15b24e3fa337acc2a3bf31e764ba2676567f45c1600950b2be7"
+    },
+    {
+      "file": "textures/179.webp",
+      "bytes": 726,
+      "sha256": "3dda8b0edde3c129ac5ef07e744d2f10cf036b601203c56e1b51bd31e58a62c7"
+    },
+    {
+      "file": "textures/18.webp",
+      "bytes": 5252,
+      "sha256": "7028eaf9c0d4f80b73b9c683ea556525be1dc3a9da6ffdfe9802623817f93283"
+    },
+    {
+      "file": "textures/180.webp",
+      "bytes": 4830,
+      "sha256": "3e8eaa43bf1006d898df1f710b57fc27df7808d7ae54a9be6e8910cfb335c19f"
+    },
+    {
+      "file": "textures/181.webp",
+      "bytes": 1351322,
+      "sha256": "1bade3c5bea8cc8338461057bb8584b3d50334826b6cd7c0e26c8cb716a25aff"
+    },
+    {
+      "file": "textures/182.webp",
+      "bytes": 26350,
+      "sha256": "e0e8459d054312bd0c7fc8eb2cbdcee014c4655728288583b8b2ee87b4424f53"
+    },
+    {
+      "file": "textures/183.webp",
+      "bytes": 1458,
+      "sha256": "600cb081bb41de141fd44dc80111b3d68ee3ef8ffa7e9e3bc07d82fb11d7423b"
+    },
+    {
+      "file": "textures/184.webp",
+      "bytes": 4632,
+      "sha256": "18618302e6daedadda7178a0a232c48a0176bfddc51faeb08246e164270926a5"
+    },
+    {
+      "file": "textures/185.webp",
+      "bytes": 7170,
+      "sha256": "f7962671a7704658b4b3ea2903ae67f659202bd58629f533e7b08ec672e626bb"
+    },
+    {
+      "file": "textures/186.webp",
+      "bytes": 2114,
+      "sha256": "6e8f9f934f8ef3d7fcff962f483115dc456f2fbe347d7bfd4f65963106d2ebe5"
+    },
+    {
+      "file": "textures/187.webp",
+      "bytes": 73214,
+      "sha256": "6cd00e23d6f9fab5e001683282f1a2c3919608a96c5008ad004f882008f3a1bd"
+    },
+    {
+      "file": "textures/188.webp",
+      "bytes": 966,
+      "sha256": "0e759088140bcda75db224618df2f0efcc8b11bf85f062dd1f549d52a97d8a43"
+    },
+    {
+      "file": "textures/189.webp",
+      "bytes": 1410,
+      "sha256": "ee4a0539cf7221a6cdea8a341d021b595454dd0a62505b55f61858ac782a2251"
+    },
+    {
+      "file": "textures/19.webp",
+      "bytes": 22326,
+      "sha256": "43706c77b335f298c0fbce222b9ddcc1c4fbbe07792777b8f12c6a4ffdd41780"
+    },
+    {
+      "file": "textures/190.webp",
+      "bytes": 11698,
+      "sha256": "96fc0b59e0432dcb2ea0507cd837f8b2b6a531bfcd552cd220fc90248af25ea2"
+    },
+    {
+      "file": "textures/191.webp",
+      "bytes": 7462,
+      "sha256": "5201cb9dbddc8bb41dfa869d6329c57cfb6d2cfdd6c41b59f3f29f28bb5eddc2"
+    },
+    {
+      "file": "textures/192.webp",
+      "bytes": 133806,
+      "sha256": "a7f2d6801a531211503837938d1c4303c1a4234a37330a05037c0af01746d9f4"
+    },
+    {
+      "file": "textures/193.webp",
+      "bytes": 1530,
+      "sha256": "1c2ef014256b546c31fcfe466199ee0a1ef4f88e02d2afe029aa718eede84b20"
+    },
+    {
+      "file": "textures/194.webp",
+      "bytes": 14170,
+      "sha256": "6c7bf278ec541184e645392499133021bea02f4b5da351bedbe106e2301def40"
+    },
+    {
+      "file": "textures/195.webp",
+      "bytes": 550,
+      "sha256": "be3a7284196c61058b52a9ade64a6332ac4300af8e387b73f7d6412bd9bcfeba"
+    },
+    {
+      "file": "textures/196.webp",
+      "bytes": 7020,
+      "sha256": "10251cbc3a91d2e0f755fd254158d21580999a65130c99046dcff6758c214696"
+    },
+    {
+      "file": "textures/197.webp",
+      "bytes": 1668,
+      "sha256": "2e4a6f7fb861d7a35eebe0a2ebe798f77c9596211d3582582e77703f2d126239"
+    },
+    {
+      "file": "textures/198.webp",
+      "bytes": 104968,
+      "sha256": "c72135c2bb90e0ab47407bd3874f43891e7fbc4874e9f09b6c136344ce196b5c"
+    },
+    {
+      "file": "textures/199.webp",
+      "bytes": 2120,
+      "sha256": "8c3a85af373037735069130861cbad359ac81f400c7f0999a78f794d38423839"
+    },
+    {
+      "file": "textures/2.webp",
+      "bytes": 12216,
+      "sha256": "6d1ec279990320bd00822562251a92d7c56fe33d52b1dad000a922dcab5bb877"
+    },
+    {
+      "file": "textures/20.webp",
+      "bytes": 7206,
+      "sha256": "38b451c772b35758a77331fac11e1a2f706852b61651fe41e25e9e0a93a9100c"
+    },
+    {
+      "file": "textures/200.webp",
+      "bytes": 15098,
+      "sha256": "0c5e82d8402c74101d9c9306e02d20d9a238ef99fcfd4540398df2cd7a98105a"
+    },
+    {
+      "file": "textures/201.webp",
+      "bytes": 4274,
+      "sha256": "509d32d320adde46d1621968fda918ec6e5b2a5a4a3814ce0c0291ab4cf21635"
+    },
+    {
+      "file": "textures/202.webp",
+      "bytes": 11932,
+      "sha256": "dec6654fb280d1ad9133427e8c73bb257f6e80cebdd920b95d6cc70bc2242847"
+    },
+    {
+      "file": "textures/203.webp",
+      "bytes": 866,
+      "sha256": "880b44a6640a563315282163c22c33f803857c13918a4900d28ede0443afaa65"
+    },
+    {
+      "file": "textures/204.webp",
+      "bytes": 35332,
+      "sha256": "831875b0464c019b119c850d1213a4f8b5779a188ab4631403a525d8fc2b0be0"
+    },
+    {
+      "file": "textures/205.webp",
+      "bytes": 5560,
+      "sha256": "b4b1424f51eb5bee271e806327d4d148a0700f7d8bda004c5e2aa62ddae5ff1c"
+    },
+    {
+      "file": "textures/206.webp",
+      "bytes": 65746,
+      "sha256": "128d7c4d8c08a8293a9649021d4efbb89677b924e442cc7b8d220b31ca024535"
+    },
+    {
+      "file": "textures/207.webp",
+      "bytes": 10470,
+      "sha256": "bad2bfad3fb884531b3fe2967f51a268e8b35d397a55a7f95045645864cd2bbd"
+    },
+    {
+      "file": "textures/208.webp",
+      "bytes": 3566,
+      "sha256": "256a53542444123fa92f2aa2d12a36fbcb7073d0ef179a1fcc93e9093367ab30"
+    },
+    {
+      "file": "textures/209.webp",
+      "bytes": 2978,
+      "sha256": "c2477b2804ac2d60eafce534255da39b05b4a099fa11911f01c0d7c071f4c73c"
+    },
+    {
+      "file": "textures/21.webp",
+      "bytes": 25814,
+      "sha256": "d00c90c672f6cec77de368b77b6218218c8532db9dc9c7f2e804f397d84d77a9"
+    },
+    {
+      "file": "textures/210.webp",
+      "bytes": 458,
+      "sha256": "7aeec36539e8900c3c7af97aba8b9c684ae2a2a9da3fc6540d968f79c6b9c744"
+    },
+    {
+      "file": "textures/211.webp",
+      "bytes": 5948,
+      "sha256": "30e1d2b491c0df407454f124af030b2b67269d2133887c2cb2210a2df3fab2a3"
+    },
+    {
+      "file": "textures/212.webp",
+      "bytes": 16418,
+      "sha256": "a88eb45bf237ab08dfeb2d70ec5e26d69ad3101f9400fda10f0e949e29b36112"
+    },
+    {
+      "file": "textures/213.webp",
+      "bytes": 572,
+      "sha256": "ca796d64d12e669d7cfd9653f467f21a01f7e8b36bd7e162abeba840d0b70c32"
+    },
+    {
+      "file": "textures/214.webp",
+      "bytes": 230,
+      "sha256": "fac52a6140c57a46c6887a44ed31e29f1ed6388cf39fd61381ac4b499a7c8e0f"
+    },
+    {
+      "file": "textures/215.webp",
+      "bytes": 13328,
+      "sha256": "770ae45dc13a74581034b325884dc277474d2cdae46def4494331a31e24a3135"
+    },
+    {
+      "file": "textures/216.webp",
+      "bytes": 17614,
+      "sha256": "cc74caa5529f6db4def8e473c1e8305b706fa6a980b65d10637ffc384b2ea094"
+    },
+    {
+      "file": "textures/217.webp",
+      "bytes": 10252,
+      "sha256": "e60d5f9b6cf4ab0e6ee49c69b845137dc87d80631414887338c002b8baf7fcf1"
+    },
+    {
+      "file": "textures/218.webp",
+      "bytes": 1976,
+      "sha256": "86b16bddcd03f6cfa1e02df940c2349430575cab10a00b5cef774aa686bd9aa3"
+    },
+    {
+      "file": "textures/219.webp",
+      "bytes": 46792,
+      "sha256": "8b10e65cfa32797bee0e34bd3cee525316b9461020e95b3be0e46c95fda7db40"
+    },
+    {
+      "file": "textures/22.webp",
+      "bytes": 20586,
+      "sha256": "7e6d3a00c9fed2d94667a029b5d1ba92e9fb93f67827da16ae632745495e742c"
+    },
+    {
+      "file": "textures/220.webp",
+      "bytes": 420,
+      "sha256": "bf5358ab041a2d479c824b08470d276c19eed29c50e61c77d882ec7fd38f68e1"
+    },
+    {
+      "file": "textures/221.webp",
+      "bytes": 8658,
+      "sha256": "9fa9d9221e6f76b3d43e8db030c090ce102baff3d4614bd5956721b8fdc565b7"
+    },
+    {
+      "file": "textures/222.webp",
+      "bytes": 16618,
+      "sha256": "7c6888cc4dc8d466644630af108a98359fa58e61a1b883797dbad1fe23820f4f"
+    },
+    {
+      "file": "textures/223.webp",
+      "bytes": 12194,
+      "sha256": "70ed578b3fa03453bdb34217c1acbc62c4a724118118bef0eaffbf9bffadcebe"
+    },
+    {
+      "file": "textures/224.webp",
+      "bytes": 15112,
+      "sha256": "d0e0f24549cfd75f7e7888393418a530114223577ed686a35bdcb0bdd82c593a"
+    },
+    {
+      "file": "textures/225.webp",
+      "bytes": 207966,
+      "sha256": "dda21c9b97fbccfc7db60795f8d50a681dd7c8f6b459cbe86e73c1459cbe36ba"
+    },
+    {
+      "file": "textures/226.webp",
+      "bytes": 3598,
+      "sha256": "aee6f33f5f8ecd46b837ae81bce80bca574796cac302a419f60c2d504beb58db"
+    },
+    {
+      "file": "textures/227.webp",
+      "bytes": 5918,
+      "sha256": "400bc0dc085a1fed5e080fb5cdefbed19023988f8bcd23b8c5fe743e9a78de8a"
+    },
+    {
+      "file": "textures/228.webp",
+      "bytes": 1180,
+      "sha256": "fab95fc0599f4ef3c556a084f7f610e7941424caf9d04d7e0dc24d7430bd851f"
+    },
+    {
+      "file": "textures/229.webp",
+      "bytes": 1562,
+      "sha256": "23157852316cc92bac78d07586619d9ee4ed7af5efdf7d8c49d2133002c55e0d"
+    },
+    {
+      "file": "textures/23.webp",
+      "bytes": 12708,
+      "sha256": "e932c49ddae6396f27012b47962b3941e4df7469ad3f376b3c7d106ce3e43e96"
+    },
+    {
+      "file": "textures/230.webp",
+      "bytes": 8870,
+      "sha256": "53654489e4e0876efd60da117c5afe10c99f55e8a1e91fbac2c4c2f3521d3de5"
+    },
+    {
+      "file": "textures/231.webp",
+      "bytes": 21486,
+      "sha256": "8ac25f9a8522acfcc3f1883937280fa3c4ddffd225d18c9c34a4295dab8df43a"
+    },
+    {
+      "file": "textures/232.webp",
+      "bytes": 4138,
+      "sha256": "2efc31fd7304fb034e685e6bedccca49beb0240e9d66ea56959e27e81ab0c282"
+    },
+    {
+      "file": "textures/233.webp",
+      "bytes": 8956,
+      "sha256": "859cad38004b3997c7e46a8b3e13808ed2b8a606f6b76af7654bb310a6cffc96"
+    },
+    {
+      "file": "textures/234.webp",
+      "bytes": 1478,
+      "sha256": "b630d6c2c6b071d051c24fabd1b9c5f9f04f9334790e053d2853967ca56cd1a6"
+    },
+    {
+      "file": "textures/235.webp",
+      "bytes": 67672,
+      "sha256": "6169514ec21b8b901bf0bb3fac9e769cedc0acd55987fda3754833e57dd9e90e"
+    },
+    {
+      "file": "textures/236.webp",
+      "bytes": 71572,
+      "sha256": "408452444d72cc5d1a84b7d847b469750ee3422400a5d59e3101f5c8a60cdf46"
+    },
+    {
+      "file": "textures/237.webp",
+      "bytes": 726,
+      "sha256": "3dda8b0edde3c129ac5ef07e744d2f10cf036b601203c56e1b51bd31e58a62c7"
+    },
+    {
+      "file": "textures/238.webp",
+      "bytes": 38070,
+      "sha256": "255608285e3675ba5d1b6b04d81aaccf7ffa4c1d0757442ad75f5f0e36cde44b"
+    },
+    {
+      "file": "textures/239.webp",
+      "bytes": 18470,
+      "sha256": "6861da2e7ed440a954b511ca913401a8d51dc1d625e541be8102544793e5465e"
+    },
+    {
+      "file": "textures/24.webp",
+      "bytes": 2104,
+      "sha256": "e01de52356c4526128e8504a1809e6088efd53b9db28d3f69b803d05caae4185"
+    },
+    {
+      "file": "textures/240.webp",
+      "bytes": 51170,
+      "sha256": "9b91f152ebc99db864d55b25ddb51a10b49054867f78780bfe7d80c29c0611cb"
+    },
+    {
+      "file": "textures/241.webp",
+      "bytes": 3868,
+      "sha256": "5aa7e0467c9497261175147968a23443b1124f8dd7925bf2fa4227a1a840f28f"
+    },
+    {
+      "file": "textures/242.webp",
+      "bytes": 6906,
+      "sha256": "c42921b63c61cc59982be276016463315a575da14c05e5900ed478edb24ec819"
+    },
+    {
+      "file": "textures/243.webp",
+      "bytes": 13746,
+      "sha256": "d5e5005c271726fb9e58e9cfcb33433c13c9d4d17c4cfab2f5f4d7568c5ce4bc"
+    },
+    {
+      "file": "textures/244.webp",
+      "bytes": 294,
+      "sha256": "c543080dc6b3a94886326589d48199b4b630fb1b7cb91ce9add4b70f681332dc"
+    },
+    {
+      "file": "textures/245.webp",
+      "bytes": 8198,
+      "sha256": "00fa0027312d5ece10a505e7de8b4a785b85b9507ee20a77ab4b4b06a67af78c"
+    },
+    {
+      "file": "textures/246.webp",
+      "bytes": 120896,
+      "sha256": "1bc3830e67cb9b9232e57e9772b6c14d3539cfde8ba15190e021a0b40d83e937"
+    },
+    {
+      "file": "textures/247.webp",
+      "bytes": 1682,
+      "sha256": "6c91e6dfffce1bbc6b91f9062070b28fc26e4d8904f457d78d23840512bbeedf"
+    },
+    {
+      "file": "textures/248.webp",
+      "bytes": 13398,
+      "sha256": "baa23fd75790a247e0ff000e8788219961a56a385629a204d8c47374b8fb9ee6"
+    },
+    {
+      "file": "textures/249.webp",
+      "bytes": 18956,
+      "sha256": "393744316ba13457d57b5e95f304ed7d39a0fee80df2b9826b3cbe0fa074b33e"
+    },
+    {
+      "file": "textures/25.webp",
+      "bytes": 12396,
+      "sha256": "c8ff11d1e9090d77e7b8ceb2c697a492eabc4bf6734d3058998723074f8b8c51"
+    },
+    {
+      "file": "textures/250.webp",
+      "bytes": 200,
+      "sha256": "70e75eb7b1a8f328a76216fddcd8cb8ab24df1cfb3ea48f780a65c2cfd7d8572"
+    },
+    {
+      "file": "textures/251.webp",
+      "bytes": 156502,
+      "sha256": "d60f0dd8f0b894c5d40d30d07d7f9cc046779f6b64de4aedc2dc05f29b535318"
+    },
+    {
+      "file": "textures/252.webp",
+      "bytes": 31862,
+      "sha256": "0afc9532b1324fede78e243196af10a16a77a6821509de388efc55ac2caeb971"
+    },
+    {
+      "file": "textures/26.webp",
+      "bytes": 15248,
+      "sha256": "fe7a98f0a5e99cf3a148994e05641283a297dd1b050fdcb9192f0e40347b7bb2"
+    },
+    {
+      "file": "textures/27.webp",
+      "bytes": 5104,
+      "sha256": "ba7a52cd4e4cd8c815b0e8f121d78215e31fe8c6291d366f53208218963f372e"
+    },
+    {
+      "file": "textures/28.webp",
+      "bytes": 18364,
+      "sha256": "9c1383a604bafb63405ea827c3c8408b77e32106e02c1731f3f3168839e58c82"
+    },
+    {
+      "file": "textures/29.webp",
+      "bytes": 15260,
+      "sha256": "c8a0ac893de5874b5a56fb10ddbcf82b414253f53de1517957d0a2c312bcea2f"
+    },
+    {
+      "file": "textures/3.webp",
+      "bytes": 434,
+      "sha256": "82e79205f00765bd7f43b7a7af00eb1742b26b927afcf45491b97318e8cc420a"
+    },
+    {
+      "file": "textures/30.webp",
+      "bytes": 18410,
+      "sha256": "2876c9cc2c25b3a6bc7fdd4c341c5a7a0ea0e0f2785cb534a77822ee1fd34121"
+    },
+    {
+      "file": "textures/31.webp",
+      "bytes": 3998,
+      "sha256": "747a2538f95d9df909ab1b9a5f1979c667ebf5f85a677788d6314f4c40f0d306"
+    },
+    {
+      "file": "textures/32.webp",
+      "bytes": 3948,
+      "sha256": "81adf2ea49e1e7e423119e9772200b06a97e29d20ede9a630b81e18f4b75c052"
+    },
+    {
+      "file": "textures/33.webp",
+      "bytes": 33978,
+      "sha256": "65db1165a3e5afd0ff70e5af23ffd90b44350b2e31be7b63de4d809c07d45d99"
+    },
+    {
+      "file": "textures/34.webp",
+      "bytes": 15030,
+      "sha256": "ff820a6ab226daef5a5a8d4366f7cc7e383c7c7bff69c4e7fd5a0900929e493d"
+    },
+    {
+      "file": "textures/35.webp",
+      "bytes": 11900,
+      "sha256": "bc712ce59f23ed40b1097fed7ab43189a9de234bd0aa9588cacb628e3c04e480"
+    },
+    {
+      "file": "textures/36.webp",
+      "bytes": 1664,
+      "sha256": "0c2f6c38c13f8e6a3a9277f0c63d2c9b3b6895e122fbb702c78f318c4422bfba"
+    },
+    {
+      "file": "textures/37.webp",
+      "bytes": 100430,
+      "sha256": "625def8684692abb58ed5b215c0f27a7414cc3202a60f4b34b37b7ae7fa1ffb8"
+    },
+    {
+      "file": "textures/38.webp",
+      "bytes": 20542,
+      "sha256": "10750379a85529dba2b3c4bb77337b49c94c1bafee05e3267354d2e34d195e80"
+    },
+    {
+      "file": "textures/39.webp",
+      "bytes": 12426,
+      "sha256": "fb95989e10c1042703f7f5f5337ab4e8731a8b33a559302401ef58640c9db4c9"
+    },
+    {
+      "file": "textures/4.webp",
+      "bytes": 698,
+      "sha256": "6ab67d5691788d17c7fade5c0088ae6f2c3e11c277d4dd3367df71bbfc54444e"
+    },
+    {
+      "file": "textures/40.webp",
+      "bytes": 11746,
+      "sha256": "6a10a676b434db8a053ba478c07d0562801bfcd8904869206f92d13a7019c5e0"
+    },
+    {
+      "file": "textures/41.webp",
+      "bytes": 10696,
+      "sha256": "e4a847aee264a948db4ff50d6781a21bd5764fa1b0e4dac64185c5a75b244960"
+    },
+    {
+      "file": "textures/42.webp",
+      "bytes": 2576,
+      "sha256": "b9aa7eb638fe3b6d766f84d28861dcce624df40f22e30c0455595b8481091a84"
+    },
+    {
+      "file": "textures/43.webp",
+      "bytes": 13764,
+      "sha256": "f2759f847830bd323e241c18df162fbd0d4f4623462c7005f27b0218c0ff1dbe"
+    },
+    {
+      "file": "textures/44.webp",
+      "bytes": 2348,
+      "sha256": "469ef7d4d70f2ba8fd07ab672f588418420b5786d460861ecb7ce5c7bdd3b03e"
+    },
+    {
+      "file": "textures/45.webp",
+      "bytes": 1516662,
+      "sha256": "6efd223342008beb261b1b87af40b1055e6e88e2e7c4e315ca5c6c4957a5178d"
+    },
+    {
+      "file": "textures/46.webp",
+      "bytes": 22896,
+      "sha256": "be4d54fcefaefb272320608a4d742975af46e5ac1a0ef7cd5b93c053d9539beb"
+    },
+    {
+      "file": "textures/47.webp",
+      "bytes": 9138,
+      "sha256": "a7b11730b7ffe4d325bb91f9623547aa572cb7927d2394572bbbaef6f98b817e"
+    },
+    {
+      "file": "textures/48.webp",
+      "bytes": 1416,
+      "sha256": "f18fe8295c42807b87f63e837a504649152d06293258ea4c7ed512feb9afed14"
+    },
+    {
+      "file": "textures/49.webp",
+      "bytes": 22048,
+      "sha256": "1d5374da4ba67faf68026427e8af14afe9cae03eb3b28fe45403ef911df0aa28"
+    },
+    {
+      "file": "textures/5.webp",
+      "bytes": 3032,
+      "sha256": "edadafc96790220ac4b46e36556129176c5206473d245e4a2441c744e32491d4"
+    },
+    {
+      "file": "textures/50.webp",
+      "bytes": 27080,
+      "sha256": "84c8e79871dd3cfbb943df55180040fe088b4743a372b394f821500133aeccd3"
+    },
+    {
+      "file": "textures/51.webp",
+      "bytes": 21866,
+      "sha256": "034987ac5378e391951294361d478fe6c482d8d23ff112512c799b51cee6cc19"
+    },
+    {
+      "file": "textures/52.webp",
+      "bytes": 15148,
+      "sha256": "c758ae8bc2fa0aae644c8973ff01857cc39f178875f32968656ff007dfb2f138"
+    },
+    {
+      "file": "textures/53.webp",
+      "bytes": 212784,
+      "sha256": "0c17128ec452801ab06dd3f0790b9ecd4c94ca340e73e4aeac6980f4ea3217ec"
+    },
+    {
+      "file": "textures/54.webp",
+      "bytes": 5480,
+      "sha256": "d0a62826c468a46cad641df12fb5f854b2e5324fae39bcfa43a4e834263cef22"
+    },
+    {
+      "file": "textures/55.webp",
+      "bytes": 5456,
+      "sha256": "8f5c684567202f6ee46ad72a362a3254bc5e446ac6f72039a7f7fac72928f4f0"
+    },
+    {
+      "file": "textures/56.webp",
+      "bytes": 2408,
+      "sha256": "1b77debca18b990dae5b2c0a0227b6b8a17587e12e1dbf1556d5b06735233e8e"
+    },
+    {
+      "file": "textures/57.webp",
+      "bytes": 3720,
+      "sha256": "f10a9aee56391ec3f384d4a8d558f9f108ec859bf179c3b27c29e59502c0db61"
+    },
+    {
+      "file": "textures/58.webp",
+      "bytes": 1408,
+      "sha256": "78f6fb7fd95771248c7e62da2378c7cbf74283cba5e1e427fea0301d08937c76"
+    },
+    {
+      "file": "textures/59.webp",
+      "bytes": 6182,
+      "sha256": "17d7c22522d7b6de864c3a03ca2acae9b98eb8bb42f6445d6831ef0785ff23f3"
+    },
+    {
+      "file": "textures/6.webp",
+      "bytes": 1764,
+      "sha256": "627c840676708da44948d9ea0ebdb6310c9fc0ef878defb2bd90a49620512b3c"
+    },
+    {
+      "file": "textures/60.webp",
+      "bytes": 2954,
+      "sha256": "c1fb893184fa19c87c618eaeca1abda72aefb27e4781d04c8a88d97ed3cfca45"
+    },
+    {
+      "file": "textures/61.webp",
+      "bytes": 3416,
+      "sha256": "e5381541a9c1658790ad422d48bee80e4730522a9902eb335104b3a821a17d1c"
+    },
+    {
+      "file": "textures/62.webp",
+      "bytes": 10728,
+      "sha256": "6f660885f6093064a1650c616fb9e7c51554916315f7b212a0a7f69f9bf34c60"
+    },
+    {
+      "file": "textures/63.webp",
+      "bytes": 1068,
+      "sha256": "c99503cda472778fd7933cc3c6a1b65480c11796af5dd5e336fbd95145c22c67"
+    },
+    {
+      "file": "textures/64.webp",
+      "bytes": 90094,
+      "sha256": "ff6e4a5cf00f53014a303947977fb7d47d0d3279565033a181ff9ec868d82b13"
+    },
+    {
+      "file": "textures/65.webp",
+      "bytes": 19360,
+      "sha256": "2d3d0a287b50d76ef2322cb525ca4e8276f5942e5af213d77bb0fa81472ea194"
+    },
+    {
+      "file": "textures/66.webp",
+      "bytes": 9234,
+      "sha256": "e711614da1159b01e6f91ba0842ff4560e4605a31b60c127e7df5b2ef243cbc8"
+    },
+    {
+      "file": "textures/67.webp",
+      "bytes": 14338,
+      "sha256": "e1b1138131cceac7a5fe93e7efd091e591d75c8c47fd51052d0e2f1365199b58"
+    },
+    {
+      "file": "textures/68.webp",
+      "bytes": 59754,
+      "sha256": "91c852253c9b8ad48d7a9a1b3c6966a3a1c539530136173efdbcd26c5e16381c"
+    },
+    {
+      "file": "textures/69.webp",
+      "bytes": 18466,
+      "sha256": "4131065de39000fff988d0b26b86143bea297bdb8c6fb385f2b689a673009c5f"
+    },
+    {
+      "file": "textures/7.webp",
+      "bytes": 11252,
+      "sha256": "148ca7110e6ec8387674324ae1797d3780d63ebc8d81ab6a43624a9a70a3b5e1"
+    },
+    {
+      "file": "textures/70.webp",
+      "bytes": 4592,
+      "sha256": "8868af05e121090a407fcc7477dd999ab2af1178ff80c730fe16f09d3f6bffaa"
+    },
+    {
+      "file": "textures/71.webp",
+      "bytes": 3618,
+      "sha256": "fd5a3e1e09028cd58e5b254ba24939fbe4f4ee30ff99f16e4a3f9cc2170d56b1"
+    },
+    {
+      "file": "textures/72.webp",
+      "bytes": 3426,
+      "sha256": "5ef2f2c2dbcbcbdaaaa05091c55b1bad944bb499fcb513142940aa89db026841"
+    },
+    {
+      "file": "textures/73.webp",
+      "bytes": 772,
+      "sha256": "676cb8febbb23bde9eddd30d3330498e5cbb8696e1ae2575ccde3b4a3219260d"
+    },
+    {
+      "file": "textures/74.webp",
+      "bytes": 3824,
+      "sha256": "36719f3936a36f0e1c684bb4f93b820ebba3b1eaba560fa27466e0024937c7b3"
+    },
+    {
+      "file": "textures/75.webp",
+      "bytes": 1233070,
+      "sha256": "562071e4a88fbc67d5523d783cb1ea951fc79e1bf77ef2a3d00b3e42f4828c52"
+    },
+    {
+      "file": "textures/76.webp",
+      "bytes": 2292,
+      "sha256": "266e9d2df25165ce662a8e5a688795ebee19077521201247c930106c69491332"
+    },
+    {
+      "file": "textures/77.webp",
+      "bytes": 9506,
+      "sha256": "49c5b5bcfc6f8dd7163f58ae6a604fede858639087e0005ef653ed3d1722a66a"
+    },
+    {
+      "file": "textures/78.webp",
+      "bytes": 15774,
+      "sha256": "78c5798611bae8e9f76aefd0b0365e4ffc86197172dd7601a018777274e59549"
+    },
+    {
+      "file": "textures/79.webp",
+      "bytes": 758,
+      "sha256": "5c128fefc6fe7ca9363c13c7a1e878daa059c73190068d2dd4242449461d11c8"
+    },
+    {
+      "file": "textures/8.webp",
+      "bytes": 12636,
+      "sha256": "1cacb20add73b81a3bb83abb9d99d48fe7154ac98611be5ed15e4832066b8c76"
+    },
+    {
+      "file": "textures/80.webp",
+      "bytes": 11080,
+      "sha256": "c2c13657511bceb6ed24fbaabae2821a25d7fad6c7e16ed61b05c19830a6f688"
+    },
+    {
+      "file": "textures/81.webp",
+      "bytes": 442,
+      "sha256": "449d77ae449781d6b79f83645cb6fde06f57d7aa2f92db031b47f377ec3cbe1d"
+    },
+    {
+      "file": "textures/82.webp",
+      "bytes": 609548,
+      "sha256": "8f128c6b17d0747b74164d4ee89a31de1bc772e3ee7416f2892380764e90e434"
+    },
+    {
+      "file": "textures/83.webp",
+      "bytes": 85298,
+      "sha256": "fbf4082d0919365f6370923f4498349911eddfa19f43fc1939e0dad137275856"
+    },
+    {
+      "file": "textures/84.webp",
+      "bytes": 3676,
+      "sha256": "21a39e16d7dad9b439b271af4b4cb327fce1a275778b25103e54c9b03197f4f9"
+    },
+    {
+      "file": "textures/85.webp",
+      "bytes": 2246,
+      "sha256": "519d2126a40618bafca97d9135bdc56bd0b83b73ade11c43f0799ae706abfe9a"
+    },
+    {
+      "file": "textures/86.webp",
+      "bytes": 498,
+      "sha256": "1cd4ba1fcc73aec96660374cf15d52b7e0c42b17664834a0474af38180435ffa"
+    },
+    {
+      "file": "textures/87.webp",
+      "bytes": 5092,
+      "sha256": "8d6ea08b6c92bc038aaf5126e3934e5b3e042e291da6f607bc048677d7b4418d"
+    },
+    {
+      "file": "textures/88.webp",
+      "bytes": 3922,
+      "sha256": "bf3003c76cba0dda2a830b67f675dfaac2d317f8829706c8099bca72ebf3ac9a"
+    },
+    {
+      "file": "textures/89.webp",
+      "bytes": 2422,
+      "sha256": "8618c4dbfb01bb4dd2075a01605476a09280f0209642c0828b85949226e2d011"
+    },
+    {
+      "file": "textures/9.webp",
+      "bytes": 1734,
+      "sha256": "10a5a661ced19271fb3ad917c115a78f90c15a5e2c233031b8fd52ded0f18fc9"
+    },
+    {
+      "file": "textures/90.webp",
+      "bytes": 288940,
+      "sha256": "07191460558c0dfc3d74215b1c1ce77a03390f83fec1b24bb538115d1bbc71d3"
+    },
+    {
+      "file": "textures/91.webp",
+      "bytes": 1600312,
+      "sha256": "07559b389f53397099e8032ff402c0ae128960912fa8be6525f7b62bd6876031"
+    },
+    {
+      "file": "textures/92.webp",
+      "bytes": 1397794,
+      "sha256": "5c2b765800294cce9542db842e5f93419900f37550a74eef0063a71b774e61b7"
+    },
+    {
+      "file": "textures/93.webp",
+      "bytes": 2826,
+      "sha256": "8a2aee44bdb7dd430ae8f615b42f881355a323efb2855ef8b1b5e0c4a08cc852"
+    },
+    {
+      "file": "textures/94.webp",
+      "bytes": 3220,
+      "sha256": "a3da22fd8adcd7a0401f27a49de80bead1226ffb04b0bb29e1b0240ffe5edbec"
+    },
+    {
+      "file": "textures/95.webp",
+      "bytes": 836,
+      "sha256": "d04ac9a684f5c11c39d7571fb580239d21964d806014a22f905bb28bba2a3f5d"
+    },
+    {
+      "file": "textures/96.webp",
+      "bytes": 3036,
+      "sha256": "ac959b644473c8b9ee371b08519ddac3352812163afed3739e09de5ec60277b4"
+    },
+    {
+      "file": "textures/97.webp",
+      "bytes": 317934,
+      "sha256": "0b1b45b422df3a5776bb1b9a7bc25d19fe77acddcd06ca5c22cd9ab7038470d5"
+    },
+    {
+      "file": "textures/98.webp",
+      "bytes": 17544,
+      "sha256": "9380ec1e0e4aa2fd8bc6047d2880e9ebc888d6fcd6cef16ddf9c1e60a8c3c756"
+    },
+    {
+      "file": "textures/99.webp",
+      "bytes": 84106,
+      "sha256": "5510fa733ddd67e20ba4ddc6754c2abc19492d5a1dad5507899b8a6ca2bba30e"
+    }
+  ]
+}

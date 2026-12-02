@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "server": "cn",
+  "activityId": "shaders",
+  "status": "source-recovered",
+  "role": "shared",
+  "browserPlayable": false,
+  "source": {
+    "server": "cn",
+    "resVersion": "26-11-27-15-06-12-14016618",
+    "assetBase": "https://ak.hycdn.cn/assetbundle/official",
+    "manifestUrl": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-27-15-06-12-14016618/hot_update_list.json",
+    "bundle": "[uc]shaders.e9507f.ab",
+    "bundleMd5": "72c1d12680865806ef3367cc7ae8ba64",
+    "manifestEntry": {
+      "name": "[uc]shaders.e9507f.ab",
+      "hash": "7759446943e00c1b0a72da6afd3df3a8",
+      "md5": "72c1d12680865806ef3367cc7ae8ba64",
+      "totalSize": 1010519,
+      "abSize": 1286301,
+      "cid": 3019
+    },
+    "archiveUrl": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-27-15-06-12-14016618/%5Buc%5Dshaders.e9507f.dat",
+    "archiveSha256": "d72d3e36b9f5ae69db59b31195911c12a070f7fec7d57bea4bb22fbb0f0d3b56",
+    "bundleSha256": "02214a8633819ffdb26909b99a68555fbcc4bc5e7da2253b65a951cf54457b85"
+  },
+  "animations": [],
+  "textures": [],
+  "objectTypes": {
+    "AssetBundle": 1,
+    "Shader": 200
+  },
+  "externalFiles": {
+    "CAB-1b70e77fd118dea4a32415ac87839ac6": [
+      "archive:/CAB-967586173c51ac60f86de17c3e4b1a32/CAB-967586173c51ac60f86de17c3e4b1a32"
+    ]
+  },
+  "decodeErrors": [],
+  "files": [
+    {
+      "file": "animations.json.gz",
+      "bytes": 56,
+      "sha256": "be8a5e99dbe5dc66d73af090f64ef37e02d7e5b5966bb02af95fbe8a0da77b01"
+    },
+    {
+      "file": "bundle.dat",
+      "bytes": 1010519,
+      "sha256": "d72d3e36b9f5ae69db59b31195911c12a070f7fec7d57bea4bb22fbb0f0d3b56"
+    },
+    {
+      "file": "scene.json.gz",
+      "bytes": 1441014,
+      "sha256": "5b4aa2a550a21ab54880486d7a58fc37faa9a0100f1fa47e4ad3c43c551b7217"
+    }
+  ]
+}

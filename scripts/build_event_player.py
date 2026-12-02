@@ -72,7 +72,7 @@ class Builder:
                 self.scenes[dep['external'].split('/')[-1].lower()] = Scene((ARCHIVE / pack).parent)
         # Known shared UI bundles: recover the exact bytes named by this event's
         # archived manifest, never a substitute from today's client.
-        available = {entry['name'] for entry in recovery.load_manifest(self.home.asset['source'])['abInfos']}
+        available = {recovery.logical_bundle_name(entry['name']) for entry in recovery.load_manifest(self.home.asset['source'])['abInfos']}
         for name in ('arts/ui/[uc]fxcommon.ab', 'arts/ui/[uc]common.ab'):
             if name in available:
                 self.shared(name)
@@ -80,7 +80,10 @@ class Builder:
     def shared(self, name):
         source = self.home.asset['source']
         manifest = recovery.load_manifest(source)
-        info = next(x for x in manifest['abInfos'] if x['name'] == name)
+        matches = [entry for entry in manifest['abInfos'] if recovery.logical_bundle_name(entry['name']) == name]
+        if len(matches) != 1:
+            raise ValueError(f'Expected one native bundle for {name}, found {len(matches)}')
+        info = matches[0]
         plan = {'info': info, 'source': {k: source[k] for k in ('server', 'resVersion', 'assetBase', 'manifestUrl')}, 'role': 'shared'}
         result = recovery.recover_bundle(plan)
         if result['status'] != 'recovered':
@@ -91,7 +94,7 @@ class Builder:
         index = read(ARCHIVE / 'shared-manifest.json')
         if not any(a['asset'] == result['asset'] for a in index['assets']):
             a = scene.asset
-            index['assets'].append({'server': a['server'], 'activityId': a['activityId'], 'bundle': name,
+            index['assets'].append({'server': a['server'], 'activityId': a['activityId'], 'bundle': info['name'],
                                     'asset': result['asset'], 'externalFiles': list(a['externalFiles'])})
             index['assets'].sort(key=lambda a: a['asset'])
             index['coverage'].append(result)
@@ -199,7 +202,7 @@ class Builder:
             self.material_ids[cache_key] = index
         return self.material_ids[cache_key]
 
-    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=()):
+    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=()):
         home = self.home
         clip_id, clip = next((k, d) for k, (kind, d) in home.objects.items() if kind == 'AnimationClip' and d['m_Name'] == clip_name)
         if clip['m_Legacy']:
@@ -213,6 +216,7 @@ class Builder:
         root_id = str(component['m_GameObject']['m_PathID'])
         transforms = {str(d['m_GameObject']['m_PathID']): d for kind, d in home.objects.values() if kind == 'RectTransform'}
         nodes, paths, bindings, local_positions = [], {}, {}, {}
+        autoplay = {}
         def visit(go_id, parent, path):
             go = home.objects[go_id][1]
             if path:
@@ -237,6 +241,10 @@ class Builder:
             paths[path] = index
             for c in go['m_Component']:
                 kind, data = home.objects[str(c['component']['m_PathID'])]
+                if path in loop_paths and kind == 'Animation' and data['m_PlayAutomatically'] and data['m_Enabled']:
+                    if path in autoplay or data['m_Animation']['m_FileID']:
+                        raise ValueError(f'Ambiguous native autoplay animation at {path}')
+                    autoplay[path] = str(data['m_Animation']['m_PathID'])
                 if kind == 'MonoBehaviour':
                     for field, prop in data.items():
                         if not field.startswith(('_textureProperty', '_floatProperty', '_colorProperty')) or not isinstance(prop, dict):
@@ -375,31 +383,63 @@ class Builder:
                     curves.append({'node': node, 'property': prop, 'keys': keys})
             if offset != len(channels):
                 raise ValueError('Unbound Mecanim channels')
-        for c in clip['m_FloatCurves']:
-            if c['path'] not in paths or c['attribute'] in ('m_BlocksRaycasts', 'm_Interactable', 'm_RaycastTarget'):
-                continue
-            prop = bindings.get((c['path'], c['attribute']), fields.get(c['attribute']))
-            if prop is None:
-                raise ValueError(f'Unknown curve property {c["attribute"]}')
-            # Disabled Graphics and game-only text components have no rendered
-            # image. Their colour curves must not create a phantom drawable.
-            if prop.startswith('image.') and 'image' not in nodes[paths[c['path']]]:
-                continue
-            if prop.startswith('maskPadding.') and not nodes[paths[c['path']]].get('rectMask'):
-                continue
-            keys = self.keys(c['curve']['m_Curve'])
-            if prop in ('active', 'image.origin', 'image.fillMethod', 'image.clockwise'):
-                keys = [[k[0], k[1], None, None, *k[4:]] for k in keys]
-            curves.append({'node': paths[c['path']], 'property': prop, 'keys': keys})
-        if any(c['path'] in paths for c in clip.get('m_EulerCurves', [])):
-            raise ValueError('Legacy Euler rotation conversion needs separate verification')
-        for field, prop, channels in [('m_PositionCurves', 'localPosition', 'xyz'), ('m_ScaleCurves', 'scale', 'xyz'), ('m_RotationCurves', 'rotation', 'xyzw')]:
-            for c in clip[field]:
-                if c['path'] in paths:
-                    if prop == 'localPosition':
-                        nodes[paths[c['path']]][prop] = local_positions[paths[c['path']]]
-                    for i, channel in enumerate(channels):
-                        curves.append({'node': paths[c['path']], 'property': f'{prop}.{i}', 'keys': self.keys(c['curve']['m_Curve'], channel)})
+        def append_legacy(legacy_clip, root_path='', period=None):
+            def scene_path(path):
+                return '/'.join(filter(None, (root_path, path)))
+
+            def append(node, prop, keys):
+                curve = {'node': node, 'property': prop, 'keys': keys}
+                if period is not None:
+                    curve['duration'] = period
+                curves.append(curve)
+
+            for c in legacy_clip['m_FloatCurves']:
+                path, attribute = scene_path(c['path']), c['attribute']
+                if path not in paths or attribute in ('m_BlocksRaycasts', 'm_Interactable', 'm_RaycastTarget'):
+                    continue
+                prop = bindings.get((path, attribute), fields.get(attribute))
+                if prop is None:
+                    raise ValueError(f'Unknown curve property {attribute}')
+                node = paths[path]
+                # Disabled Graphics and game-only text components have no rendered
+                # image. Their colour curves must not create a phantom drawable.
+                if prop.startswith('image.') and 'image' not in nodes[node]:
+                    continue
+                if prop.startswith('maskPadding.') and not nodes[node].get('rectMask'):
+                    continue
+                keys = self.keys(c['curve']['m_Curve'])
+                if prop in ('active', 'image.origin', 'image.fillMethod', 'image.clockwise'):
+                    keys = [[k[0], k[1], None, None, *k[4:]] for k in keys]
+                append(node, prop, keys)
+            if any(scene_path(c['path']) in paths for c in legacy_clip.get('m_EulerCurves', [])):
+                raise ValueError('Legacy Euler rotation conversion needs separate verification')
+            for field, prop, channels in [('m_PositionCurves', 'localPosition', 'xyz'), ('m_ScaleCurves', 'scale', 'xyz'), ('m_RotationCurves', 'rotation', 'xyzw')]:
+                for c in legacy_clip[field]:
+                    path = scene_path(c['path'])
+                    if path in paths:
+                        node = paths[path]
+                        if prop == 'localPosition':
+                            nodes[node][prop] = local_positions[node]
+                        for i, channel in enumerate(channels):
+                            append(node, f'{prop}.{i}', self.keys(c['curve']['m_Curve'], channel))
+
+        append_legacy(clip)
+        for path in loop_paths:
+            node = paths.get(path)
+            existing = {(c['node'], c['property']) for c in curves}
+            loop_id = autoplay.get(path)
+            loop_type, loop_clip = home.objects.get(loop_id, (None, {}))
+            if loop_type != 'AnimationClip' or not loop_clip['m_Legacy'] or loop_clip['m_WrapMode'] != 2 or loop_clip['m_Events']:
+                raise ValueError(f'No event-free native autoplay loop at {path}')
+            while node is not None:
+                if not nodes[node]['active'] or (node, 'active') in existing:
+                    raise ValueError(f'Native autoplay start depends on activation at {path}')
+                node = nodes[node]['parent']
+            period = next(a['durationSeconds'] for a in home.asset['animations'] if a['id'] == loop_id)
+            before = len(curves)
+            append_legacy(loop_clip, path, period)
+            if not period or before == len(curves) or any((c['node'], c['property']) in existing for c in curves[before:]):
+                raise ValueError(f'Unsupported autoplay loop channels at {path}')
         result = {'schemaVersion': 1, 'source': str((home.folder / 'asset.json').relative_to(ARCHIVE)),
                 'omittedPaths': sorted(omit_paths),
                 'clip': clip_name, 'duration': home.asset['animations'][next(i for i, a in enumerate(home.asset['animations']) if a['id'] == clip_id)]['durationSeconds'],
@@ -447,11 +487,12 @@ def main():
     p.add_argument('--sound-name')
     p.add_argument('--sound-bank')
     p.add_argument('--omit-path', action='append', default=[])
+    p.add_argument('--loop-path', action='append', default=[], help='Review an always-active native legacy Animation autoplay loop at this path.')
     args = p.parse_args()
     output = Path(args.out)
     output.mkdir(parents=True, exist_ok=True)
     b = Builder((ARCHIVE / args.asset).parent, output)
-    pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path)
+    pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path, args.loop_path)
     write(output / 'scene.json', pack)
     recovery.dependency_report()
     print(len(pack['nodes']), 'nodes;', len(pack['textures']), 'textures;', len(pack['shaders']), 'original shaders')

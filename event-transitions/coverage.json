@@ -1686,6 +1686,17 @@
     },
     {
       "server": "cn",
+      "activityId": "act56side",
+      "bundle": "activity/[uc]act56side.44d806.ab",
+      "md5": "9f98d444f55c7e9283d015f0a6d7965f",
+      "status": "recovered",
+      "asset": "events/cn/act56side/9f98d444f55c/asset.json",
+      "candidates": [
+        "act56side_entry"
+      ]
+    },
+    {
+      "server": "cn",
       "activityId": "act56sign",
       "bundle": "activity/[uc]act56sign.ab",
       "md5": "63cf4ccb039bed00f2a51c5251622c88",

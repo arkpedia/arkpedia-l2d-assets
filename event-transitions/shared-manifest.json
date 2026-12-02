@@ -39,6 +39,15 @@
     },
     {
       "server": "cn",
+      "activityId": "common",
+      "bundle": "arts/ui/[uc]common.970fee.ab",
+      "asset": "shared/0bfa9a03710a61c61dfc57f49a776866/asset.json",
+      "externalFiles": [
+        "CAB-4b090287f6a2bcb0a26cdcb38e4b63b1"
+      ]
+    },
+    {
+      "server": "cn",
       "activityId": "uishaders",
       "bundle": "[uc]uishaders.ab",
       "asset": "shared/0e3842fede67317726565f94f07320db/asset.json",
@@ -327,6 +336,15 @@
     },
     {
       "server": "cn",
+      "activityId": "uishaders",
+      "bundle": "[uc]uishaders.c701a8.ab",
+      "asset": "shared/3f3419579cade55718c7adc677498978/asset.json",
+      "externalFiles": [
+        "CAB-86b4d6de723dc8e66275ab5fa8a60b3a"
+      ]
+    },
+    {
+      "server": "cn",
       "activityId": "shaders",
       "bundle": "[uc]shaders.ab",
       "asset": "shared/3f7c54196f54f8fb0e390a1ef03e0e74/asset.json",
@@ -422,6 +440,15 @@
       "asset": "shared/54b72d349cf1dbb5c02ac59fc95451e9/asset.json",
       "externalFiles": [
         "CAB-86442215f63c67fce7d4fc44c47fedf3"
+      ]
+    },
+    {
+      "server": "cn",
+      "activityId": "act56side",
+      "bundle": "audio/custom_se/act56side.9884a9.ab",
+      "asset": "shared/56e40ce5745111dc3ce798e67ec21862/asset.json",
+      "externalFiles": [
+        "CAB-9152faef642d886c27b3401776bfa70f"
       ]
     },
     {
@@ -584,6 +611,15 @@
       "asset": "shared/7223c5a52debf27cb087c5fbb49d798c/asset.json",
       "externalFiles": [
         "CAB-47c9a9ff6538bcd3e786ee841e2ec484"
+      ]
+    },
+    {
+      "server": "cn",
+      "activityId": "shaders",
+      "bundle": "[uc]shaders.e9507f.ab",
+      "asset": "shared/72c1d12680865806ef3367cc7ae8ba64/asset.json",
+      "externalFiles": [
+        "CAB-1b70e77fd118dea4a32415ac87839ac6"
       ]
     },
     {
@@ -2936,6 +2972,42 @@
       "md5": "fdc762264f56984a4c89e39094908b96",
       "status": "recovered",
       "asset": "shared/fdc762264f56984a4c89e39094908b96/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "cn",
+      "activityId": "uishaders",
+      "bundle": "[uc]uishaders.c701a8.ab",
+      "md5": "3f3419579cade55718c7adc677498978",
+      "status": "recovered",
+      "asset": "shared/3f3419579cade55718c7adc677498978/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "cn",
+      "activityId": "shaders",
+      "bundle": "[uc]shaders.e9507f.ab",
+      "md5": "72c1d12680865806ef3367cc7ae8ba64",
+      "status": "recovered",
+      "asset": "shared/72c1d12680865806ef3367cc7ae8ba64/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "cn",
+      "activityId": "common",
+      "bundle": "arts/ui/[uc]common.970fee.ab",
+      "md5": "0bfa9a03710a61c61dfc57f49a776866",
+      "status": "recovered",
+      "asset": "shared/0bfa9a03710a61c61dfc57f49a776866/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "cn",
+      "activityId": "act56side",
+      "bundle": "audio/custom_se/act56side.9884a9.ab",
+      "md5": "56e40ce5745111dc3ce798e67ec21862",
+      "status": "recovered",
+      "asset": "shared/56e40ce5745111dc3ce798e67ec21862/asset.json",
       "candidates": []
     }
   ]
