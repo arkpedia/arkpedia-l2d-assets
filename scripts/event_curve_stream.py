@@ -36,17 +36,25 @@ def stream_channels(data, start=0.0):
             raise ValueError('Empty streamed animation channel')
         points = sorted(points.items())
         keys = [[time - start, c[3], 0, c[2], 0, 1/3, 1/3] for time, c in points]
+        left_limits = {}
         for i, ((time, (a, b, c, d)), (following, next_coeff)) in enumerate(zip(points, points[1:])):
             dt = following - time
             predicted = ((a * dt + b) * dt + c) * dt + d
-            if not math.isclose(predicted, next_coeff[3], rel_tol=1e-4, abs_tol=1e-4):
-                # A discontinuity holds the outgoing value until the next key.
-                if a or b or c:
-                    raise ValueError('Nonconstant discontinuous streamed polynomial')
-                keys[i][3] = keys[i + 1][2] = None
+            slope = (3 * a * dt + 2 * b) * dt + c
+            if math.isclose(predicted, next_coeff[3], rel_tol=1e-4, abs_tol=1e-4):
+                keys[i + 1][2] = slope
+            elif a or b or c:
+                # The outgoing polynomial has its own limit. The renderer uses
+                # the first key at this time from below and the last on arrival.
+                left_limits[i + 1] = [following - start, predicted, slope, 0, 0, 1/3, 1/3]
             else:
-                keys[i + 1][2] = (3 * a * dt + 2 * b) * dt + c
-        output.append(keys)
+                keys[i][3] = keys[i + 1][2] = None
+        channel_keys = []
+        for i, key in enumerate(keys):
+            if i in left_limits:
+                channel_keys.append(left_limits[i])
+            channel_keys.append(key)
+        output.append(channel_keys)
     for value in data['m_ConstantClip']['data']:
         output.append([[0, value, 0, 0, 0, 1/3, 1/3]])
     return output

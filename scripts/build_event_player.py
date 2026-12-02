@@ -44,6 +44,34 @@ def untag(v):
     return v
 
 
+def local_path_id(pointer):
+    path_id = str(pointer['m_PathID'])
+    return path_id if not pointer['m_FileID'] and path_id != '0' else None
+
+
+def animator_clip_owner(objects, clip_id):
+    controllers = {key: {local_path_id(clip) for clip in controller['m_AnimationClips']}
+                   for key, (kind, controller) in objects.items() if kind == 'AnimatorController'}
+    overrides = {}
+    for key, (kind, controller) in objects.items():
+        if kind != 'AnimatorOverrideController':
+            continue
+        base = controllers.get(local_path_id(controller['m_Controller']))
+        if base is None:
+            continue
+        # A null replacement keeps the clip from the base controller. An
+        # external replacement cannot select this bundle's candidate clip.
+        replacements = {local_path_id(clip['m_OriginalClip']): local_path_id(clip['m_OverrideClip'])
+                        for clip in controller['m_Clips'] if str(clip['m_OverrideClip']['m_PathID']) != '0'}
+        overrides[key] = {replacements.get(clip, clip) for clip in base if clip is not None}
+    controllers.update(overrides)
+    owners = [animator for kind, animator in objects.values() if kind == 'Animator'
+              and clip_id in controllers.get(local_path_id(animator['m_Controller']), ())]
+    if len(owners) != 1:
+        raise ValueError('Mecanim clip needs one unambiguous original Animator owner')
+    return owners[0]
+
+
 class Scene:
     def __init__(self, folder):
         self.folder = folder
@@ -208,11 +236,7 @@ class Builder:
         if clip['m_Legacy']:
             component = next(d for kind, d in home.objects.values() if kind == 'Animation' and any(str(r['m_PathID']) == clip_id for r in d['m_Animations']))
         else:
-            controllers = {key for key, (kind, d) in home.objects.items() if kind == 'AnimatorController' and any(str(r['m_PathID']) == clip_id for r in d['m_AnimationClips'])}
-            owners = [d for kind, d in home.objects.values() if kind == 'Animator' and str(d['m_Controller']['m_PathID']) in controllers]
-            if len(owners) != 1:
-                raise ValueError('Mecanim clip needs one unambiguous original Animator owner')
-            component = owners[0]
+            component = animator_clip_owner(home.objects, clip_id)
         root_id = str(component['m_GameObject']['m_PathID'])
         transforms = {str(d['m_GameObject']['m_PathID']): d for kind, d in home.objects.values() if kind == 'RectTransform'}
         nodes, paths, bindings, local_positions = [], {}, {}, {}

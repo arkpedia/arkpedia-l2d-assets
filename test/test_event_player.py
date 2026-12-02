@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from event_player_manifest import mp3_duration
-from build_event_player import ARCHIVE, Builder
+from build_event_player import ARCHIVE, Builder, animator_clip_owner
 
 
 class EventPlayerTest(unittest.TestCase):
@@ -25,6 +25,30 @@ class EventPlayerTest(unittest.TestCase):
         self.assertEqual(Builder.keys(keys), [[.25, 7, None, None, 3, .15, .7]])
         self.assertEqual(Builder.keys([{'time': 0, 'value': {'x': 2}, 'inSlope': {'x': 3},
                                        'outSlope': {'x': 4}}], 'x'), [[0, 2, 3, 4, 0, 1/3, 1/3]])
+
+    def test_animator_override_uses_the_effective_local_clip(self):
+        def pointer(path_id, file_id=0):
+            return {'m_FileID': file_id, 'm_PathID': path_id}
+
+        animator = {'m_Controller': pointer(3)}
+        pair = {'m_OriginalClip': pointer(1), 'm_OverrideClip': pointer(7)}
+        objects = {
+            '2': ('AnimatorController', {'m_AnimationClips': [pointer(1)]}),
+            '3': ('AnimatorOverrideController', {'m_Controller': pointer(2), 'm_Clips': [pair]}),
+            '4': ('Animator', animator),
+        }
+        self.assertIs(animator_clip_owner(objects, '7'), animator)
+        with self.assertRaisesRegex(ValueError, 'unambiguous'):
+            animator_clip_owner(objects, '1')
+        pair['m_OverrideClip'] = pointer(0)
+        self.assertIs(animator_clip_owner(objects, '1'), animator)
+        pair['m_OverrideClip'] = pointer(7, file_id=1)
+        with self.assertRaisesRegex(ValueError, 'unambiguous'):
+            animator_clip_owner(objects, '7')
+        pair['m_OverrideClip'] = pointer(7)
+        objects['5'] = ('Animator', animator)
+        with self.assertRaisesRegex(ValueError, 'unambiguous'):
+            animator_clip_owner(objects, '7')
 
     def test_autoplay_loop_uses_child_relative_paths_and_authored_period(self):
         def pointer(path_id):

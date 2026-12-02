@@ -68,6 +68,30 @@ class StreamTests(unittest.TestCase):
         self.assertEqual(sample(*keys, .999), 1)
         self.assertEqual(keys[1][1], 3)
 
+    def test_a_polynomial_can_jump_at_the_next_native_key(self):
+        keys = stream_channels(clip([(0, [(0, 2, -3, 0, 1)]),
+                                     (1, [(0, 0, 0, 2, 4)]),
+                                     (2, [(0, 0, 0, 0, 6)])]))[0]
+        self.assertEqual([k[:2] for k in keys], [[0, 1], [1, 0], [1, 4], [2, 6]])
+        for time in (.2, .5, .8, .99999):
+            self.assertAlmostEqual(sample(keys[0], keys[1], time), 2*time**3 - 3*time*time + 1)
+        self.assertAlmostEqual(sample(keys[2], keys[3], 1.5), 5)
+
+    def test_babel_preserves_the_native_left_limit_and_zero_at_the_join(self):
+        root = Path(__file__).resolve().parents[1] / 'event-transitions/events'
+        variants = [('cn/act33side/bd1241191e6e', 'act33side_stage_entry', .00014728333678704075),
+                    ('en/act33sre/167ffcd04f3d', 'act33sre_stage_entry', .0002377058164029222)]
+        for folder, name, left_limit in variants:
+            with self.subTest(folder=folder):
+                archive = json.loads(gzip.decompress((root / folder / 'animations.json.gz').read_bytes()))
+                source = next(clip['data'] for clip in archive['clips'] if clip['data']['m_Name'] == name)
+                muscle = source['m_MuscleClip']
+                keys = stream_channels(muscle['m_Clip']['data'], muscle['m_StartTime'])[84]
+                at_join = [key[1] for key in keys if key[0] == 2]
+                self.assertEqual(len(at_join), 2)
+                self.assertAlmostEqual(at_join[0], left_limit)
+                self.assertEqual(at_join[1], 0)
+
     def test_a_nonzero_clip_origin_preserves_the_source_polynomial(self):
         keys = stream_channels(clip([(0, [(0, 0, 1, 0, 0)]), (1, [(0, 0, 0, 0, 1)])]), start=.5)[0]
         self.assertAlmostEqual(keys[0][1], .25)
