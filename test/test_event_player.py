@@ -50,6 +50,39 @@ class EventPlayerTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unambiguous'):
             animator_clip_owner(objects, '7')
 
+    def test_animating_arc_start_preserves_the_native_angle(self):
+        def pointer(path_id):
+            return {'m_FileID': 0, 'm_PathID': path_id}
+
+        def axis(value=0):
+            return dict.fromkeys('xy', value)
+
+        shape = {'m_Enabled': True, 'm_Sprite': pointer(0), 'm_Material': pointer(0),
+                 'm_Color': dict.fromkeys('rgba', 1), '_startAngle': 30, '_angleSpan': 90}
+        go = {'m_Name': 'dot', 'm_IsActive': True,
+              'm_Component': [{'component': pointer(oid)} for oid in (2, 3, 4)]}
+        tr = {'m_GameObject': pointer(1), 'm_Children': [],
+              **{name: axis() for name in ('m_AnchoredPosition', 'm_SizeDelta', 'm_Pivot', 'm_AnchorMin', 'm_AnchorMax')},
+              'm_LocalPosition': {**axis(), 'z': 0}, 'm_LocalScale': dict.fromkeys('xyz', 1),
+              'm_LocalRotation': {**axis(), 'z': 0, 'w': 1}}
+        animation = {'m_GameObject': pointer(1), 'm_Animations': [pointer(5)]}
+        curve = {'path': '', 'attribute': '_startAngle',
+                 'curve': {'m_Curve': [{'time': 0, 'value': 30, 'inSlope': 0, 'outSlope': 0},
+                                       {'time': 1, 'value': -20, 'inSlope': 0, 'outSlope': 0}]}}
+        clip = {'m_Name': 'entrance', 'm_Legacy': True, 'm_Events': [], 'm_FloatCurves': [curve],
+                'm_PositionCurves': [], 'm_ScaleCurves': [], 'm_RotationCurves': []}
+        builder = Builder.__new__(Builder)
+        builder.home = SimpleNamespace(folder=ARCHIVE / 'test', asset={'animations': [{'id': '5', 'durationSeconds': 1}]},
+                                       objects={'1': ('GameObject', go), '2': ('RectTransform', tr),
+                                                '3': ('MonoBehaviour', shape), '4': ('Animation', animation),
+                                                '5': ('AnimationClip', clip)})
+        builder.textures, builder.materials, builder.shaders = [], [], []
+
+        exported = builder.build('entrance')
+        self.assertEqual(exported['nodes'][0]['image']['arc'], [30, 90])
+        self.assertEqual(exported['curves'][0]['property'], 'image.arc.0')
+        self.assertEqual([key[:2] for key in exported['curves'][0]['keys']], [[0, 30], [1, -20]])
+
     def test_autoplay_loop_uses_child_relative_paths_and_authored_period(self):
         def pointer(path_id):
             return {'m_FileID': 0, 'm_PathID': path_id}
