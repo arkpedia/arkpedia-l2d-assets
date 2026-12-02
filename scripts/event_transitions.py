@@ -29,6 +29,26 @@ CACHE = ROOT / '.cache' / 'event-transitions'
 SCHEMA = 1
 # A candidate is evidence for inspection, never a claim that a sequence plays.
 ENTRANCE = re.compile(r'(entry|enter|entrance|transition|(?:^|_)trans(?:_|$)|(?:^|_)(?:start|open|in)(?:_|$))', re.I)
+BUNDLE_HASH_SUFFIX = re.compile(r'\.[0-9a-f]{6,32}(?=\.ab$)', re.I)
+ACTIVITY_BUNDLE = re.compile(r'activity/(?:\[uc\])?([a-z0-9_-]+)\.ab', re.I)
+
+
+def logical_bundle_name(bundle):
+    """Strip the client filename hash for lookup only, never for a download."""
+    return BUNDLE_HASH_SUFFIX.sub('', bundle)
+
+
+def activity_id(bundle):
+    """The logical activity ID, independent of the client's physical bundle name."""
+    match = ACTIVITY_BUNDLE.fullmatch(logical_bundle_name(bundle))
+    return match[1] if match and match[1] != 'commonassets' else None
+
+
+def activity_plans(source, manifest):
+    for info in manifest['abInfos']:
+        if activity_id(info['name']):
+            yield {'info': info, 'source': source}
+
 
 
 def read_json(path):
@@ -108,10 +128,10 @@ def load_manifest(source):
     return data
 
 
-def discover():
+def discover(sources=None, *, all_versions=False):
     latest = {}
     errors = []
-    sources = manifest_sources()
+    sources = manifest_sources() if sources is None else sources
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         futures = {pool.submit(load_manifest, s): s for s in sources}
         for future in concurrent.futures.as_completed(futures):
@@ -121,13 +141,12 @@ def discover():
                 # An upstream test upload is retained as evidence, not a release.
                 if not re.match(r'^\d{2}-\d{2}-\d{2}-', s['resVersion']):
                     continue
-                for info in data['abInfos']:
-                    if (not info['name'].startswith('activity/') or not info['name'].endswith('.ab')
-                            or info['name'] == 'activity/commonassets.ab'):
-                        continue
-                    key = s['server'], info['name']
-                    if key not in latest or s['resVersion'] > latest[key]['source']['resVersion']:
-                        latest[key] = {'info': info, 'source': s}
+                for plan in activity_plans(s, data):
+                    info = plan['info']
+                    key = (s['server'], activity_id(info['name']), info['md5'] if all_versions else '')
+                    if key not in latest or (s['resVersion'], s.get('manifestUrl', '')) > (
+                            latest[key]['source']['resVersion'], latest[key]['source'].get('manifestUrl', '')):
+                        latest[key] = plan
             except Exception as error:
                 errors.append({'source': s, 'error': str(error)})
     print(f'Discovered {len(latest)} activity bundles from {len(sources)} manifests; {len(errors)} manifest errors', flush=True)
@@ -154,7 +173,7 @@ def download(plan):
 def recover_bundle(plan):
     """A worker owns its UnityPy environment and atomically publishes one folder."""
     info, source = plan['info'], plan['source']
-    activity = info['name'].split('/')[-1].removeprefix('[uc]').removesuffix('.ab')
+    activity = activity_id(info['name']) or logical_bundle_name(info['name']).split('/')[-1].removeprefix('[uc]').removesuffix('.ab')
     shared = plan.get('role') == 'shared'
     result = {'server': source['server'], 'activityId': activity, 'bundle': info['name'], 'md5': info['md5']}
     folder = OUT / 'shared' / info['md5'] if shared else OUT / 'events' / source['server'] / activity / info['md5'][:12]
@@ -375,7 +394,7 @@ def recover_shared(args):
         for files in asset['externalFiles'].values():
             wanted.update(cab_bundles[cab] for ext in files if (cab := ext.split('/')[-1].lower()) in cab_bundles)
         for info in data['abInfos']:
-            if info['name'] not in wanted:
+            if logical_bundle_name(info['name']) not in wanted:
                 continue
             plans.setdefault(info['md5'], {'info': info, 'source': source, 'role': 'shared'})
     results = []
