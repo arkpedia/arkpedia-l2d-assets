@@ -178,8 +178,8 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 46 browser packs, including twelve Global menus
-and 34 CN menus. The reviewed set includes Thunder in the Azure
+`players/manifest.json` now seals 47 browser packs, including twelve Global menus
+and 35 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
 rerun, Such Is the Joy of Our Reunion's rerun, both When Elegies Are Ashes versions,
@@ -204,6 +204,10 @@ Both Adventure That Cannot Wait for the Sun variants retain the native menu
 background from the serialized `EnvelopeParent` layout. Their review records
 identify `--envelope-path panel_bg/bg_static` and the drawing-mode button group
 omission. Both retain their original SFX cue at 0.083333 seconds.
+
+Absolved Will Be the Seekers adds the original CN Chapter 14 entrance and title
+art. The export excludes the native gameplay button groups. The exact
+serialized entrance clip has no SFX cue.
 
 Twenty-three packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
