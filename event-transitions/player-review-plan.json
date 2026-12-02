@@ -937,6 +937,20 @@
       "envelopePaths": [
         "panel_bg/bg_static"
       ]
+    },
+    {
+      "folder": "cn/act1mainss/bfefa9abcbc7",
+      "source": "events/cn/act1mainss/bfefa9abcbc7/asset.json",
+      "clip": "mainline14_act_entry",
+      "omitPaths": [
+        "canvas_ui_front/panel_btn/btn_act_desc",
+        "canvas_ui_front/panel_btn/group_left",
+        "canvas_ui_front/panel_btn/group_right",
+        "canvas_ui_front/panel_btn/topmenu"
+      ],
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.3333332538604736
     }
   ],
   "deferred": [
