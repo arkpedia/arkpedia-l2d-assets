@@ -435,6 +435,35 @@
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "durationSeconds": 3.866666555404663,
       "reviewNote": "Native Euler transform channels use Unity ZXY order; game navigation controls are excluded."
+    },
+    {
+      "folder": "cn/act56side/9f98d444f55c",
+      "source": "events/cn/act56side/9f98d444f55c/asset.json",
+      "clip": "act56side_entry",
+      "omitPaths": [
+        "panel_ui/group_ui/group_btn",
+        "panel_ui_front"
+      ],
+      "autoplayLoops": [
+        {
+          "path": "panel_ui/group_bg/bg_detail",
+          "clip": "act56side_bg_loop",
+          "durationSeconds": 30
+        }
+      ],
+      "sound": {
+        "file": "entrance.mp3",
+        "encoding": "mp3-192k",
+        "sourceDecodedSha256": "f0486068d80d98d154322e4432c716e42345db0bcd75be732bf8147a240a1b47",
+        "offset": 0.0,
+        "duration": 6.649104118347168,
+        "originalName": "act56side_g_ui_load",
+        "originalCue": "ON_ACT56SIDE_LOAD",
+        "source": "shared/56e40ce5745111dc3ce798e67ec21862/asset.json"
+      },
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-cue",
+      "durationSeconds": 7.400000095367432
     }
   ],
   "deferred": [

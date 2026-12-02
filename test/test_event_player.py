@@ -3,9 +3,10 @@ import math
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from event_player_manifest import mp3_duration
-from build_event_player import Builder
+from build_event_player import ARCHIVE, Builder
 
 
 class EventPlayerTest(unittest.TestCase):
@@ -24,6 +25,55 @@ class EventPlayerTest(unittest.TestCase):
         self.assertEqual(Builder.keys(keys), [[.25, 7, None, None, 3, .15, .7]])
         self.assertEqual(Builder.keys([{'time': 0, 'value': {'x': 2}, 'inSlope': {'x': 3},
                                        'outSlope': {'x': 4}}], 'x'), [[0, 2, 3, 4, 0, 1/3, 1/3]])
+
+    def test_autoplay_loop_uses_child_relative_paths_and_authored_period(self):
+        def pointer(path_id):
+            return {'m_FileID': 0, 'm_PathID': path_id}
+
+        def node(name, transform, animation):
+            return {'m_Name': name, 'm_IsActive': True, 'm_Component': [
+                {'component': pointer(transform)}, {'component': pointer(animation)}]}
+
+        def transform(owner, children=()):
+            xy = {'x': 0, 'y': 0}
+            return {'m_GameObject': pointer(owner), 'm_Children': [pointer(child) for child in children],
+                    **{name: xy for name in ('m_AnchoredPosition', 'm_SizeDelta', 'm_Pivot', 'm_AnchorMin', 'm_AnchorMax')},
+                    'm_LocalPosition': {**xy, 'z': 0}, 'm_LocalScale': dict.fromkeys('xyz', 1),
+                    'm_LocalRotation': {**xy, 'z': 0, 'w': 1}}
+
+        def animation(owner, clip, autoplay):
+            return {'m_GameObject': pointer(owner), 'm_Animation': pointer(clip), 'm_Animations': [pointer(clip)],
+                    'm_PlayAutomatically': autoplay, 'm_Enabled': True}
+
+        def clip(name, wrap, curves=()):
+            return {'m_Name': name, 'm_Legacy': True, 'm_WrapMode': wrap, 'm_Events': [], 'm_FloatCurves': curves,
+                    'm_PositionCurves': [], 'm_ScaleCurves': [], 'm_RotationCurves': []}
+
+        bob = {'path': '', 'attribute': 'm_AnchoredPosition.y',
+               'curve': {'m_Curve': [{'time': 0, 'value': 2, 'inSlope': 0, 'outSlope': 0}]}}
+        loop = animation(3, 8, True)
+        builder = Builder.__new__(Builder)
+        builder.home = SimpleNamespace(folder=ARCHIVE / 'test', asset={'animations': [
+            {'id': '7', 'durationSeconds': 7}, {'id': '8', 'durationSeconds': 30}]}, objects={
+                '1': ('GameObject', node('root', 4, 6)),
+                '3': ('GameObject', node('backdrop', 5, 9)),
+                '4': ('RectTransform', transform(1, (5,))),
+                '5': ('RectTransform', transform(3)),
+                '6': ('Animation', animation(1, 7, False)),
+                '7': ('AnimationClip', clip('entrance', 0)),
+                '8': ('AnimationClip', clip('loop', 2, [bob])),
+                '9': ('Animation', loop),
+            })
+        builder.textures, builder.materials, builder.shaders = [], [], []
+
+        self.assertEqual(builder.build('entrance')['curves'], [])
+        exported = builder.build('entrance', loop_paths=['backdrop'])
+        self.assertEqual(exported['duration'], 7)
+        self.assertEqual(exported['curves'], [
+            {'node': 1, 'property': 'position.1', 'keys': [[0, 2, 0, 0, 0, 1/3, 1/3]], 'duration': 30}])
+        loop['m_PlayAutomatically'] = False
+        with self.assertRaisesRegex(ValueError, 'No event-free native autoplay loop'):
+            builder.build('entrance', loop_paths=['backdrop'])
 
 
 if __name__ == '__main__':

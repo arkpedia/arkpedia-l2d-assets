@@ -1062,6 +1062,18 @@
     },
     {
       "server": "cn",
+      "activityId": "act56side",
+      "name": "星星不愿入睡",
+      "activityType": "TYPE_ACT9D0",
+      "isReplicate": false,
+      "asset": "events/cn/act56side/9f98d444f55c/asset.json",
+      "status": "source-recovered",
+      "candidates": [
+        "act56side_entry"
+      ]
+    },
+    {
+      "server": "cn",
       "activityId": "act5bossrush",
       "name": "引航者试炼",
       "activityType": "BOSS_RUSH",

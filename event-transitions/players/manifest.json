@@ -5505,6 +5505,437 @@
       ]
     },
     {
+      "folder": "cn/act56side/9f98d444f55c",
+      "reviewed": true,
+      "source": "events/cn/act56side/9f98d444f55c/asset.json",
+      "clip": "act56side_entry",
+      "rendererSchemaVersion": 1,
+      "rendererSourceSha256": "0cf3e7dabf0cff3c7ce78224d5a67260918ed37307757cd414dea939eb5e61ef",
+      "poster": {
+        "file": "menu.webp",
+        "time": 7.400000095367432,
+        "width": 1280,
+        "height": 720
+      },
+      "notRendered": [
+        "Game-only interaction/text controls",
+        "ParticleSystem emitters",
+        "Non-UI mesh effects"
+      ],
+      "files": [
+        {
+          "file": "entrance.mp3",
+          "bytes": 161324,
+          "sha256": "6077c9ae75ab4537479f4472a8a325ef370c424403e4585ec1b376c1ef116e57"
+        },
+        {
+          "file": "menu.webp",
+          "bytes": 1037620,
+          "sha256": "4e1434afa63639c3b5f61ed802cb20f3d8e99ea3e3dbc34fc46a1e23ef1b260d"
+        },
+        {
+          "file": "scene.json",
+          "bytes": 2593616,
+          "sha256": "9175ef2760134aaabc42f3c4f012bd2be2ccb7392dd718d327c0282af9222d5d"
+        },
+        {
+          "file": "texture-0.webp",
+          "bytes": 353834,
+          "sha256": "0a1f888e2af28e3d17d49d17a557ddcbca4b9cd4ede52ee264c6832bba5cd091"
+        },
+        {
+          "file": "texture-1.webp",
+          "bytes": 4150,
+          "sha256": "1efa4992b45a142ae26cc261d6f7eeb845f3ff9024636d498e6db535da56855c"
+        },
+        {
+          "file": "texture-10.webp",
+          "bytes": 2786,
+          "sha256": "96e79b3d7d519d50e21d5e9ae8af9aab528d471cb954a062071cc286e5de3e03"
+        },
+        {
+          "file": "texture-11.webp",
+          "bytes": 106416,
+          "sha256": "9e00fd23bba0865f437aa5fb14167c6aef38b936d498bfe26dfd7a1562e9e03b"
+        },
+        {
+          "file": "texture-12.webp",
+          "bytes": 156502,
+          "sha256": "d60f0dd8f0b894c5d40d30d07d7f9cc046779f6b64de4aedc2dc05f29b535318"
+        },
+        {
+          "file": "texture-13.webp",
+          "bytes": 33692,
+          "sha256": "ed5264ad3e5fad5a17f616117fbf13c0b4db5700db93cf5b1deeda43b8ce652c"
+        },
+        {
+          "file": "texture-14.webp",
+          "bytes": 896,
+          "sha256": "eac1f162c9e10483e7cd7840f4f9b336d2de891acc14783b6d751158c531cfe6"
+        },
+        {
+          "file": "texture-15.webp",
+          "bytes": 180260,
+          "sha256": "50247b7537efbb36343a4401bb9cc73a95bc49f8815927a1419da4ab9218f9b6"
+        },
+        {
+          "file": "texture-16.webp",
+          "bytes": 14360,
+          "sha256": "fa07b48e070e9b73903ea5851ac78cefc03751485cfcb2da6fbfe0b554ef04d4"
+        },
+        {
+          "file": "texture-17.webp",
+          "bytes": 28852,
+          "sha256": "fb45e52972f5cc54f527d0adb70432973ce98fbfdfa48879b7358e81099fdab5"
+        },
+        {
+          "file": "texture-18.webp",
+          "bytes": 11186,
+          "sha256": "50e9267671c9fa1ce131e5403ffd4c38d28f524a64f58094ddb5c4090d3f6e8d"
+        },
+        {
+          "file": "texture-19.webp",
+          "bytes": 6308,
+          "sha256": "acc9139893c841448417f61c1ac75c37b9b1f1e49025a40fb40a404992096beb"
+        },
+        {
+          "file": "texture-2.webp",
+          "bytes": 3676,
+          "sha256": "6a19b9be9b2f663ef8b2a9b6f533191ad007425b1b63cd2a9bca06b5b9eef92a"
+        },
+        {
+          "file": "texture-20.webp",
+          "bytes": 3922,
+          "sha256": "bf3003c76cba0dda2a830b67f675dfaac2d317f8829706c8099bca72ebf3ac9a"
+        },
+        {
+          "file": "texture-21.webp",
+          "bytes": 45172,
+          "sha256": "0737493f071854f3b7ba2ac691e0e7418c761aceeb1a1ad5377a6cbfc12793d5"
+        },
+        {
+          "file": "texture-22.webp",
+          "bytes": 21032,
+          "sha256": "764297709f30d5690a9920d42bc47e612910cd6cd444f82a7b297c28af0a5b7b"
+        },
+        {
+          "file": "texture-23.webp",
+          "bytes": 5918,
+          "sha256": "1cedf254d98c3aad93b74e322985a60a8cdbc3c2440f131bdb956ae077806069"
+        },
+        {
+          "file": "texture-24.webp",
+          "bytes": 10558,
+          "sha256": "d864fc8496b97c4699f2779b0be8dfe16910b9349e913be03db59672b002008d"
+        },
+        {
+          "file": "texture-25.webp",
+          "bytes": 3214,
+          "sha256": "1d60543a8ab46df8b8fe564c8f52e793a5969f6a4609eaf617e4603dab0adf1e"
+        },
+        {
+          "file": "texture-26.webp",
+          "bytes": 4014,
+          "sha256": "f89bf22ce2a362c0333fcc15d5e80137390c86de8ae001809c4a87bdbd6592f4"
+        },
+        {
+          "file": "texture-27.webp",
+          "bytes": 10466,
+          "sha256": "b0efb98b1d22e1ce1da63433912aff778a1a726a5ad619c7c8ce86b945995624"
+        },
+        {
+          "file": "texture-28.webp",
+          "bytes": 790,
+          "sha256": "6c0e6c69c8b89fcbd533f720c5a9615d3eeaebf240ad01db5ea02cbc2101e76f"
+        },
+        {
+          "file": "texture-29.webp",
+          "bytes": 5322,
+          "sha256": "d63cb8c70c107edc6b3bce3c1c916d964740bddd5fedc26cdf5a665859bfdb29"
+        },
+        {
+          "file": "texture-3.webp",
+          "bytes": 8112,
+          "sha256": "75dda944f97f378b2c95c1d5c6eee87d69d496dec0168da19b2793f984c5505b"
+        },
+        {
+          "file": "texture-30.webp",
+          "bytes": 1822,
+          "sha256": "f0f81240ad8a4d2d4822e9269b4a7809e2add5650e137f8a4c469c31446682e8"
+        },
+        {
+          "file": "texture-31.webp",
+          "bytes": 2246,
+          "sha256": "39e744d4b6400ec9a4358ea980c6ecb2502a6710173631a1c07b5ffc156cf14a"
+        },
+        {
+          "file": "texture-32.webp",
+          "bytes": 4758,
+          "sha256": "3c792ffaa04f0842914b6920809a4f8687aefd8f84f34ddfcd8700e1caa33cca"
+        },
+        {
+          "file": "texture-33.webp",
+          "bytes": 1720,
+          "sha256": "f74243ceb64b314e952d4e94e724303c1aaaee51f3f641cbdccdd4fcb47d4e84"
+        },
+        {
+          "file": "texture-34.webp",
+          "bytes": 1478,
+          "sha256": "b630d6c2c6b071d051c24fabd1b9c5f9f04f9334790e053d2853967ca56cd1a6"
+        },
+        {
+          "file": "texture-35.webp",
+          "bytes": 24932,
+          "sha256": "d217c30616ef38a7a8a4df23f67b14724381b846876cb87872d33c546c28c0e6"
+        },
+        {
+          "file": "texture-36.webp",
+          "bytes": 16676,
+          "sha256": "8f921a6b888664cef68d28c452d3f14e35b48b8f63c24f0edee785301a0bbcbf"
+        },
+        {
+          "file": "texture-37.webp",
+          "bytes": 2902,
+          "sha256": "0a685521f75aef73cb476d537b085914ffdb63de7eb374723113b74fb60439b5"
+        },
+        {
+          "file": "texture-38.webp",
+          "bytes": 35048,
+          "sha256": "88be9c5d85a30ebf25dc0a8dadca83a090c8ee4fff19e03b8f27c3b7d88097ee"
+        },
+        {
+          "file": "texture-39.webp",
+          "bytes": 8922,
+          "sha256": "6e4a21c23d147447726927807637eb712e4156945d5f0368fa8d1c933a74ee2c"
+        },
+        {
+          "file": "texture-4.webp",
+          "bytes": 3202,
+          "sha256": "8b6e6ac35d10916e74ceb3b78ebfe61dc5818800c16d4547f248e3b72692dd93"
+        },
+        {
+          "file": "texture-40.webp",
+          "bytes": 8198,
+          "sha256": "00fa0027312d5ece10a505e7de8b4a785b85b9507ee20a77ab4b4b06a67af78c"
+        },
+        {
+          "file": "texture-41.webp",
+          "bytes": 4168,
+          "sha256": "47ba9cddfd986b6f9d780d81550397f75709bf2ea979d592795ea6b62e74172f"
+        },
+        {
+          "file": "texture-42.webp",
+          "bytes": 19306,
+          "sha256": "575449754b0e2ac91cd06657732fba219286990dffcc0e98eed0844365fd1df3"
+        },
+        {
+          "file": "texture-43.webp",
+          "bytes": 682,
+          "sha256": "2a128b6768bf2b03e2afaf397e12f16631375d799484856e08bd83c5f99efae3"
+        },
+        {
+          "file": "texture-44.webp",
+          "bytes": 552,
+          "sha256": "683421d97582300140738aba66709a8b36d5306a07e70c8e7ad4dc34471eb889"
+        },
+        {
+          "file": "texture-45.webp",
+          "bytes": 460,
+          "sha256": "5c7e5f9179ebb12043abead510fb6fb78ad6bc440bfa3adbb92dc372961358d5"
+        },
+        {
+          "file": "texture-46.webp",
+          "bytes": 470,
+          "sha256": "675086a0028ff778e41a6435c4b33d7ccf2a801fc628a36cbd34ccafcfab86af"
+        },
+        {
+          "file": "texture-47.webp",
+          "bytes": 2630,
+          "sha256": "0963ea0a978d2a3c83d2a74143c79a3ebf5fb0a729fd97af005e19968e4dffab"
+        },
+        {
+          "file": "texture-48.webp",
+          "bytes": 2050,
+          "sha256": "af1d6427673e5ac95deb2815528e1eab87dcdd39aca906728e20c6a6d2fb4a0c"
+        },
+        {
+          "file": "texture-49.webp",
+          "bytes": 2620,
+          "sha256": "373e7403fb3a70c4b02c8b829a725fb5e3008a3c6c6e8fb3bd37fd486195c74d"
+        },
+        {
+          "file": "texture-5.webp",
+          "bytes": 1894,
+          "sha256": "99dcda4594c73354d1de99d9adbc2b79c43d3e121c45ab8317ea23942379b32a"
+        },
+        {
+          "file": "texture-50.webp",
+          "bytes": 5236,
+          "sha256": "e62c3571f8d20d4a035fe3155bc3607cac9980cce05c61cf3a5c85b47f51df6f"
+        },
+        {
+          "file": "texture-51.webp",
+          "bytes": 3552,
+          "sha256": "6392ae34a08740ca973b4681f1370a7ead5d585c2eb08b2b974c1c3aae20951d"
+        },
+        {
+          "file": "texture-52.webp",
+          "bytes": 1612,
+          "sha256": "5cdb19457700dfd9853110753f35044689de258ca4472f532da5b4a6146af835"
+        },
+        {
+          "file": "texture-53.webp",
+          "bytes": 19768,
+          "sha256": "ce1acfa9addd1b2514c197229f8850619ae4ddfcefd20e27726be0d27da2a769"
+        },
+        {
+          "file": "texture-54.webp",
+          "bytes": 981376,
+          "sha256": "b76d520be2c6c3a054bf012604c2df0533d09c59e1474001d0badb280b62e226"
+        },
+        {
+          "file": "texture-55.webp",
+          "bytes": 948,
+          "sha256": "04480f40169c24b6c7564118911dbc72e1c21eef585c64df93d7c5b38a899ad6"
+        },
+        {
+          "file": "texture-56.webp",
+          "bytes": 22140,
+          "sha256": "44f7bd6c84647d2ea4f657ec272deedc1d9bd2fdd0c14632d2cda5969e57b838"
+        },
+        {
+          "file": "texture-57.webp",
+          "bytes": 6778,
+          "sha256": "ddbb521b7a999a572fd7cc5a8903b7e359dfcbe1265b446f692e9e7f29c0d9a4"
+        },
+        {
+          "file": "texture-58.webp",
+          "bytes": 658168,
+          "sha256": "fd271a8c485ca29c3de135f93eaeac2e9544b2e6365dbf59efff4f79c3525185"
+        },
+        {
+          "file": "texture-59.webp",
+          "bytes": 10466,
+          "sha256": "b0efb98b1d22e1ce1da63433912aff778a1a726a5ad619c7c8ce86b945995624"
+        },
+        {
+          "file": "texture-6.webp",
+          "bytes": 4200,
+          "sha256": "b5b5c0a4bfd5c720c3235620853991ee84cfbb2993b1262d74b6207a3a60d0d2"
+        },
+        {
+          "file": "texture-60.webp",
+          "bytes": 1990,
+          "sha256": "263b798df07563ad37d9ee891fe481650bea83a318c818484aa75d9512ea8e2f"
+        },
+        {
+          "file": "texture-61.webp",
+          "bytes": 830,
+          "sha256": "f64d3007d7a9b3ee1c3c6cec3e18052b6695e5130bf5d3ffb43c2ba8f3e2d554"
+        },
+        {
+          "file": "texture-62.webp",
+          "bytes": 1614,
+          "sha256": "e2e9a6007dd176abee6d1f5d0e475fb8d2a36ab77523a6232061e1e66425b95a"
+        },
+        {
+          "file": "texture-63.webp",
+          "bytes": 92,
+          "sha256": "482a1939ed81bb0c99bfa1cc33399aa869c04cedafbe7c5ab60a123f2acb0631"
+        },
+        {
+          "file": "texture-64.webp",
+          "bytes": 17170,
+          "sha256": "893329b155ee0419aae6f204936300cb7e442595de795d36a30780df375d7217"
+        },
+        {
+          "file": "texture-65.webp",
+          "bytes": 4606,
+          "sha256": "04c5230b5ff3e48087e5223b5aa140cd902d36c155f76fb886f7bf0b823f9a57"
+        },
+        {
+          "file": "texture-66.webp",
+          "bytes": 33968,
+          "sha256": "c1aa3439b68030a99f26f1bcb83e69a14bbff7947b7107b3dd2e80010e506e91"
+        },
+        {
+          "file": "texture-67.webp",
+          "bytes": 4794,
+          "sha256": "2dff591036b4fbe305a919ad19d6e7bc72d5088d574c3ca98495a01f2c6dfb8d"
+        },
+        {
+          "file": "texture-68.webp",
+          "bytes": 6278,
+          "sha256": "b758fd396dadf0b30e03c245646749bfb49e3c85f8b941e53c18098d66052a21"
+        },
+        {
+          "file": "texture-69.webp",
+          "bytes": 17250,
+          "sha256": "edcdc5cadd01541e666e89e38e35b1e734aff497f958568b6b48d15832a9c82c"
+        },
+        {
+          "file": "texture-7.webp",
+          "bytes": 4998,
+          "sha256": "4665aa08de86a6525ba92b486f2df9c43b3a55ac2ee408ca2d7b0e5e7b5e9d94"
+        },
+        {
+          "file": "texture-70.webp",
+          "bytes": 88516,
+          "sha256": "53e808426a19b28f3021124a9fc1bdc0834663823b47621138e41f80ff144533"
+        },
+        {
+          "file": "texture-71.webp",
+          "bytes": 46484,
+          "sha256": "fee5326e87c2ce32b29f0e04084603a1829007c3b4675bbdb794fb0a67248476"
+        },
+        {
+          "file": "texture-72.webp",
+          "bytes": 154020,
+          "sha256": "40f4821a19d3c6f1d398bf63941b99c8b99ea0e8915c532bb43de8851c202497"
+        },
+        {
+          "file": "texture-73.webp",
+          "bytes": 41394,
+          "sha256": "50ae64de6a252cc1741648723746b0e07a391c5ec81f8670bfb7933780cd0b11"
+        },
+        {
+          "file": "texture-74.webp",
+          "bytes": 16418,
+          "sha256": "a88eb45bf237ab08dfeb2d70ec5e26d69ad3101f9400fda10f0e949e29b36112"
+        },
+        {
+          "file": "texture-75.webp",
+          "bytes": 24656,
+          "sha256": "65a108ac5f3b65badc47ba011d0a2205217cf46791988eae76a4a6d4a403b21e"
+        },
+        {
+          "file": "texture-76.webp",
+          "bytes": 31094,
+          "sha256": "3f90ec871d77da25420538cf5f92aba1303df0ab332b9b2acdbe6677ef5da1ed"
+        },
+        {
+          "file": "texture-77.webp",
+          "bytes": 12194,
+          "sha256": "70ed578b3fa03453bdb34217c1acbc62c4a724118118bef0eaffbf9bffadcebe"
+        },
+        {
+          "file": "texture-78.webp",
+          "bytes": 22258,
+          "sha256": "298a06f9ddeae5d07ac29d4f446ed9db2dd86a4df43e20ea8f7bbd0cf55cd1d9"
+        },
+        {
+          "file": "texture-8.webp",
+          "bytes": 5676,
+          "sha256": "89222a1667d5be1584f22fef4a35c67e4e5549d7e22a6b21ab1e79b192ae31a0"
+        },
+        {
+          "file": "texture-9.webp",
+          "bytes": 1748,
+          "sha256": "dc44dc1cd202a20e74ead8cb9e40adc8bcb8d41faf266b12a6eb4e374f44ff1a"
+        }
+      ]
+    },
+    {
       "folder": "en/act42side/d5558b1bd102",
       "reviewed": true,
       "source": "events/en/act42side/d5558b1bd102/asset.json",

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "server": "cn",
+  "activityId": "act56side",
+  "status": "source-recovered",
+  "role": "shared",
+  "browserPlayable": false,
+  "source": {
+    "server": "cn",
+    "resVersion": "26-11-27-15-06-12-14016618",
+    "assetBase": "https://ak.hycdn.cn/assetbundle/official",
+    "manifestUrl": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-27-15-06-12-14016618/hot_update_list.json",
+    "bundle": "audio/custom_se/act56side.9884a9.ab",
+    "bundleMd5": "56e40ce5745111dc3ce798e67ec21862",
+    "manifestEntry": {
+      "name": "audio/custom_se/act56side.9884a9.ab",
+      "hash": "98891c335d4a3e6fd157d3e6b1f05a07",
+      "md5": "56e40ce5745111dc3ce798e67ec21862",
+      "totalSize": 372356,
+      "abSize": 373344,
+      "cid": 7236
+    },
+    "archiveUrl": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-27-15-06-12-14016618/audio_custom_se_act56side.9884a9.dat",
+    "archiveSha256": "3d94951776ce5be9930ceabace3dc64dd55b50e4ce37117fdf77e794a506e25a",
+    "bundleSha256": "d9ee08b1f16d19460419166b6a1f42c7078bd96c4bbab4dc60f6e73f26cd7773"
+  },
+  "animations": [],
+  "textures": [],
+  "objectTypes": {
+    "AssetBundle": 1,
+    "AudioClip": 1
+  },
+  "externalFiles": {
+    "CAB-9152faef642d886c27b3401776bfa70f": []
+  },
+  "decodeErrors": [],
+  "files": [
+    {
+      "file": "animations.json.gz",
+      "bytes": 56,
+      "sha256": "be8a5e99dbe5dc66d73af090f64ef37e02d7e5b5966bb02af95fbe8a0da77b01"
+    },
+    {
+      "file": "audio/-4487494462914794087-0.wav",
+      "bytes": 1276672,
+      "sha256": "f0486068d80d98d154322e4432c716e42345db0bcd75be732bf8147a240a1b47"
+    },
+    {
+      "file": "bundle.dat",
+      "bytes": 372356,
+      "sha256": "3d94951776ce5be9930ceabace3dc64dd55b50e4ce37117fdf77e794a506e25a"
+    },
+    {
+      "file": "scene.json.gz",
+      "bytes": 633,
+      "sha256": "36450a120523777986aada22b4d71ddd4cc0fa244203a435e6490f7fc01d7b45"
+    }
+  ]
+}

@@ -3666,6 +3666,61 @@
       ]
     },
     {
+      "asset": "events/cn/act56side/9f98d444f55c/asset.json",
+      "dependencies": [
+        {
+          "fromFile": "CAB-3571ec3f42dea27f3ed6fdc74fa7f8a1",
+          "fileId": 1,
+          "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+          "recoveredSharedPacks": []
+        },
+        {
+          "fromFile": "CAB-3571ec3f42dea27f3ed6fdc74fa7f8a1",
+          "fileId": 2,
+          "external": "archive:/CAB-1b70e77fd118dea4a32415ac87839ac6/CAB-1b70e77fd118dea4a32415ac87839ac6",
+          "recoveredSharedPacks": [
+            "shared/72c1d12680865806ef3367cc7ae8ba64/asset.json"
+          ]
+        },
+        {
+          "fromFile": "CAB-3571ec3f42dea27f3ed6fdc74fa7f8a1",
+          "fileId": 3,
+          "external": "archive:/CAB-4069f2380ca9d60b5fb743b320c66956/CAB-4069f2380ca9d60b5fb743b320c66956",
+          "recoveredSharedPacks": [
+            "shared/0ee9e1952c4af270d55c7c18b4321577/asset.json"
+          ]
+        },
+        {
+          "fromFile": "CAB-3571ec3f42dea27f3ed6fdc74fa7f8a1",
+          "fileId": 4,
+          "external": "archive:/CAB-73af6f522fece51508a91fccd60c68f6/CAB-73af6f522fece51508a91fccd60c68f6",
+          "recoveredSharedPacks": [
+            "shared/9b5b31a5f738ffb0f5ebb0831386ca38/asset.json"
+          ]
+        },
+        {
+          "fromFile": "CAB-3571ec3f42dea27f3ed6fdc74fa7f8a1",
+          "fileId": 5,
+          "external": "archive:/CAB-5c102732c06b4b58997d91e3b7da192b/CAB-5c102732c06b4b58997d91e3b7da192b",
+          "recoveredSharedPacks": []
+        },
+        {
+          "fromFile": "CAB-3571ec3f42dea27f3ed6fdc74fa7f8a1",
+          "fileId": 6,
+          "external": "archive:/CAB-559a9830f896916d268cbc808860c0db/CAB-559a9830f896916d268cbc808860c0db",
+          "recoveredSharedPacks": []
+        },
+        {
+          "fromFile": "CAB-3571ec3f42dea27f3ed6fdc74fa7f8a1",
+          "fileId": 7,
+          "external": "archive:/CAB-4b090287f6a2bcb0a26cdcb38e4b63b1/CAB-4b090287f6a2bcb0a26cdcb38e4b63b1",
+          "recoveredSharedPacks": [
+            "shared/0bfa9a03710a61c61dfc57f49a776866/asset.json"
+          ]
+        }
+      ]
+    },
+    {
       "asset": "events/cn/act5bossrush/f51331f91df6/asset.json",
       "dependencies": [
         {
