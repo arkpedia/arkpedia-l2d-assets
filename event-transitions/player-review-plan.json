@@ -464,6 +464,81 @@
       "status": "reviewed",
       "soundCueStatus": "verified-serialized-cue",
       "durationSeconds": 7.400000095367432
+    },
+    {
+      "folder": "cn/act46sre/25076536690d",
+      "source": "events/cn/act46sre/25076536690d/asset.json",
+      "clip": "act46sre_entry",
+      "omitPaths": [
+        "panel_front_ui",
+        "panel_top_menu"
+      ],
+      "sound": {
+        "file": "entrance.mp3",
+        "encoding": "mp3-192k",
+        "sourceDecodedSha256": "5fcf275c753d75a6ba0b196697e2ee23e9f65215472e1c2a6c923f79c29119a6",
+        "offset": 0.01666666753590107,
+        "duration": 3.6584792137145996,
+        "originalName": "act46side_g_ui_load",
+        "originalCue": "ON_ACT46SIDE_LOAD",
+        "source": "shared/8c64aef4ea67ab09690c1bc2531cb960/asset.json"
+      },
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-cue",
+      "durationSeconds": 3.8333332538604736
+    },
+    {
+      "folder": "en/act48side/2f1e75b69d3c",
+      "source": "events/en/act48side/2f1e75b69d3c/asset.json",
+      "clip": "act48side_stage_entry_anim",
+      "omitPaths": [
+        "panel_front/panel_btn"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 3.5999999046325684,
+      "autoplayLoops": [
+        {
+          "path": "light_change",
+          "clip": "act48side_entry_light_change_loop",
+          "durationSeconds": 2
+        }
+      ]
+    },
+    {
+      "folder": "en/act43side/a23d4f221875",
+      "source": "events/en/act43side/a23d4f221875/asset.json",
+      "clip": "act43side_entry",
+      "omitPaths": [
+        "canvas_ui/panel_ui",
+        "canvas_ui/top_menu_container"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 4.900000095367432,
+      "additionalOmission": "Three non-UI eye meshes in canvas_entry/root_front"
+    },
+    {
+      "folder": "en/act51side/6fb9679707d2",
+      "source": "events/en/act51side/6fb9679707d2/asset.json",
+      "clip": "act51side_stage_entry_anim",
+      "omitPaths": [
+        "panel_front_ui",
+        "panel_ui"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.549999952316284,
+      "autoplayLoops": [
+        {
+          "path": "group_entry/part_title_over/part_title/doc",
+          "clip": "title_doc_loop",
+          "durationSeconds": 1.3333333730697632
+        }
+      ]
     }
   ],
   "deferred": [
