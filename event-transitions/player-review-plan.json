@@ -539,6 +539,176 @@
           "durationSeconds": 1.3333333730697632
         }
       ]
+    },
+    {
+      "folder": "cn/act30side/71be48dc4eea",
+      "source": "events/cn/act30side/71be48dc4eea/asset.json",
+      "clip": "act30side_entry_anim",
+      "omitPaths": [
+        "group_time",
+        "panel_left",
+        "panel_right",
+        "top_menu"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 1.8333333730697632
+    },
+    {
+      "folder": "cn/act30sre/5b3ed699f027",
+      "source": "events/cn/act30sre/5b3ed699f027/asset.json",
+      "clip": "act30side_entry_anim",
+      "omitPaths": [
+        "group_time",
+        "panel_left",
+        "panel_right",
+        "top_menu"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 1.8333333730697632
+    },
+    {
+      "folder": "cn/act28sre/ddf89c5e0fe0",
+      "source": "events/cn/act28sre/ddf89c5e0fe0/asset.json",
+      "clip": "act28sre_enter_intro",
+      "omitPaths": [
+        "group_title_time/title_offset/group_time",
+        "panel_left/btn_mission",
+        "panel_left/btn_shop",
+        "panel_right/btn_fav",
+        "panel_right/btn_medal",
+        "panel_right/btn_rep",
+        "panel_right/btn_zone",
+        "panel_right/btn_zone_ex",
+        "top_menu"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.116666555404663
+    },
+    {
+      "folder": "en/act40side/e8ca4689643d",
+      "source": "events/en/act40side/e8ca4689643d/asset.json",
+      "clip": "panel_act40side_entry_in",
+      "omitPaths": [
+        "panel_front_ui",
+        "panel_top_menu"
+      ],
+      "sound": {
+        "file": "entrance.mp3",
+        "encoding": "mp3-192k",
+        "sourceDecodedSha256": "b5e61bc7e190b049ed8d44b41737df9a1b482bd86d6495d65306b390207add84",
+        "offset": 0.01666666753590107,
+        "duration": 2.5980417728424072,
+        "originalName": "act40side_g_ui_springfestivalload",
+        "originalCue": "ON_ACT40SIDE_SPRINGFESTIVALLOAD",
+        "source": "shared/36c31ef0639b6d97e9a395d55506da23/asset.json"
+      },
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-cue",
+      "durationSeconds": 2.3333332538604736
+    },
+    {
+      "folder": "cn/act33side/bd1241191e6e",
+      "source": "events/cn/act33side/bd1241191e6e/asset.json",
+      "clip": "act33side_stage_entry",
+      "omitPaths": [
+        "canvas_ui_front/panel_btn/btn_fav",
+        "canvas_ui_front/panel_btn/btn_medal",
+        "canvas_ui_front/panel_btn/btn_mission",
+        "canvas_ui_front/panel_btn/btn_shop",
+        "canvas_ui_front/panel_btn/btn_zone",
+        "canvas_ui_front/panel_btn/btn_zone_ex",
+        "canvas_ui_front/panel_btn/btn_zone_h",
+        "canvas_ui_front/panel_btn/group_time",
+        "canvas_ui_front/panel_top_menu"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 3.0833332538604736
+    },
+    {
+      "folder": "en/act33sre/167ffcd04f3d",
+      "source": "events/en/act33sre/167ffcd04f3d/asset.json",
+      "clip": "act33sre_stage_entry",
+      "omitPaths": [
+        "canvas_ui_front/panel_btn/btn_fav",
+        "canvas_ui_front/panel_btn/btn_medal",
+        "canvas_ui_front/panel_btn/btn_mission",
+        "canvas_ui_front/panel_btn/btn_rep",
+        "canvas_ui_front/panel_btn/btn_shop",
+        "canvas_ui_front/panel_btn/btn_zone",
+        "canvas_ui_front/panel_btn/btn_zone_ex",
+        "canvas_ui_front/panel_btn/btn_zone_h",
+        "canvas_ui_front/panel_btn/group_time",
+        "canvas_ui_front/panel_top_menu"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 3.0833332538604736
+    },
+    {
+      "folder": "cn/act31side/58b8f590831d",
+      "source": "events/cn/act31side/58b8f590831d/asset.json",
+      "clip": "act31side_stage_entry",
+      "omitPaths": [
+        "canvas_ui/btn_medal",
+        "canvas_ui/group_time",
+        "canvas_ui/panel_left",
+        "canvas_ui/panel_right",
+        "canvas_ui/panel_top_menu"
+      ],
+      "sound": {
+        "file": "entrance.mp3",
+        "encoding": "mp3-192k",
+        "sourceDecodedSha256": "1a016c55246d382a82e73a48b259151f751383a5bc0b5bb23ddc3aa5a089a9eb",
+        "offset": 0.01666666753590107,
+        "duration": 2.3447084426879883,
+        "originalName": "act31side_g_ui_loadns",
+        "originalCue": "ON_ACT31SIDE_LOADNS",
+        "source": "shared/7e01a2fb6062597bc39f0e354eb72d8a/asset.json"
+      },
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-cue",
+      "durationSeconds": 2.616666555404663
+    },
+    {
+      "folder": "en/act19mini/f470c24f1ea6",
+      "source": "events/en/act19mini/f470c24f1ea6/asset.json",
+      "clip": "act19mini_anim_entry",
+      "omitPaths": [
+        "panel_entry/root_ui/btn_shop",
+        "panel_entry/root_ui/btn_story",
+        "panel_entry/root_ui/btn_zone",
+        "panel_top_menu",
+        "panel_ui_front"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 3.3499999046325684
+    },
+    {
+      "folder": "en/act20mini/17edffab492e",
+      "source": "events/en/act20mini/17edffab492e/asset.json",
+      "clip": "act20mini_anim_entry",
+      "omitPaths": [
+        "panel_top_menu",
+        "panel_ui_front",
+        "root_ui/btn_shop",
+        "root_ui/btn_story",
+        "root_ui/btn_zone"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 3.7666666507720947
     }
   ],
   "deferred": [
