@@ -899,6 +899,19 @@
     },
     {
       "server": "cn",
+      "activityId": "act46sre",
+      "name": "雪山降临1101",
+      "activityType": "TYPE_ACT46SIDE",
+      "isReplicate": true,
+      "asset": "events/cn/act46sre/25076536690d/asset.json",
+      "status": "source-recovered",
+      "candidates": [
+        "entry_token",
+        "act46sre_entry"
+      ]
+    },
+    {
+      "server": "cn",
       "activityId": "act47side",
       "name": "未许之地",
       "activityType": "TYPE_ACT9D0",
@@ -1623,6 +1636,18 @@
         "act4mainss_entry_kv_04",
         "act4mainss_entry_04",
         "act4mainss_entry_03"
+      ]
+    },
+    {
+      "server": "en",
+      "activityId": "act51side",
+      "name": "People, A People",
+      "activityType": "TYPE_ACT9D0",
+      "isReplicate": false,
+      "asset": "events/en/act51side/6fb9679707d2/asset.json",
+      "status": "source-recovered",
+      "candidates": [
+        "act51side_stage_entry_anim"
       ]
     },
     {

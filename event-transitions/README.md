@@ -178,15 +178,15 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 21 browser packs, including the two Global Masses'
-Travels versions and 19 reviewed CN menus. The new set prioritizes Thunder in the Azure
+`players/manifest.json` now seals 25 browser packs, including five Global menus
+and 20 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
 rerun, Such Is the Joy of Our Reunion's rerun, both When Elegies Are Ashes versions,
 the original Ato, Somniloquium Serenum, Retracing Our Steps, Unrealized Realities,
 First of A Thousand Autumns, Bolívar Diagnosed, Sur le lac lune vivante, and 时间啊，向前！ (Время, в Путь! / Vremya, v Put'!).
 
-Eighteen packs include original MP3 SFX at serialized animation cues.
+Nineteen packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
 sound association or timing is invented for them. `player-review-plan.json` records
 source clips, explicit game-control exclusions, reviewed coverage and deferred
@@ -200,6 +200,13 @@ client's event SFX bank and starts at the serialized `ON_ACT56SIDE_LOAD` cue.
 The artwork-only poster uses the final browser-rendered frame with the gameplay
 buttons and HUD branches omitted. Unity particle emitters remain in the source
 archive.
+
+Retracing Our Steps Rerun uses its current CN rerun prefab and the original
+`ON_ACT46SIDE_LOAD` cue at 0.016667 seconds. People, A People uses the Global
+event-period bundle, which preserves the English title artwork. Medjehtiqedti Bound
+and the original Act or Die use their own Global prefabs. Those three entry clips
+have no serialized sound cue. The Act or Die pack omits three non-UI eye meshes
+alongside the Unity particle effects.
 
 The exporter supports reviewed legacy curves and unambiguous Mecanim streamed/
 constant UI channels, including authored ZXY Euler rotations. Reviewed native channel

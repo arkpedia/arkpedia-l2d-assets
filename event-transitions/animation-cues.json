@@ -3151,6 +3151,50 @@
       ]
     },
     {
+      "asset": "events/cn/act46sre/25076536690d/asset.json",
+      "clipId": "2128256013374878059",
+      "clipName": "act46sre_entry",
+      "entranceCandidate": true,
+      "events": [
+        {
+          "time": 0.0,
+          "functionName": "_OnAnimStart",
+          "data": "act46side_entry",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        },
+        {
+          "time": 0.01666666753590107,
+          "functionName": "EventPlayUI",
+          "data": "ON_ACT46SIDE_LOAD",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        },
+        {
+          "time": 3.8333332538604736,
+          "functionName": "_OnAnimEnd",
+          "data": "act46side_entry",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        }
+      ]
+    },
+    {
       "asset": "events/cn/act47side/3e7919746fe5/asset.json",
       "clipId": "4947546263951085968",
       "clipName": "act47side_entry",
@@ -6828,6 +6872,38 @@
           "time": 8.666666984558105,
           "functionName": "_OnAnimEnd",
           "data": "act4mainss_zone1_map_text_anim",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        }
+      ]
+    },
+    {
+      "asset": "events/en/act51side/6fb9679707d2/asset.json",
+      "clipId": "-5554913664703398490",
+      "clipName": "act51side_map_zone1_anim",
+      "entranceCandidate": false,
+      "events": [
+        {
+          "time": 0.0,
+          "functionName": "_OnAnimStart",
+          "data": "act51side_map_zone1_anim",
+          "objectReferenceParameter": {
+            "m_FileID": 0,
+            "m_PathID": "0"
+          },
+          "floatParameter": 0.0,
+          "intParameter": 0,
+          "messageOptions": 0
+        },
+        {
+          "time": 12.0,
+          "functionName": "_OnAnimEnd",
+          "data": "act51side_map_zone1_anim",
           "objectReferenceParameter": {
             "m_FileID": 0,
             "m_PathID": "0"
