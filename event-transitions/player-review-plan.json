@@ -872,6 +872,71 @@
       "status": "reviewed",
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "durationSeconds": 3.5999999046325684
+    },
+    {
+      "folder": "cn/act35side/6a7f4f5170c6",
+      "source": "events/cn/act35side/6a7f4f5170c6/asset.json",
+      "clip": "act35side_stage_entry",
+      "omitPaths": [
+        "panel_front_ui/btn_fav",
+        "panel_front_ui/btn_medal",
+        "panel_front_ui/btn_mission",
+        "panel_front_ui/btn_play",
+        "panel_front_ui/btn_shop",
+        "panel_front_ui/group_carving",
+        "panel_front_ui/group_title_time/group_time",
+        "panel_front_ui/group_zone",
+        "top_menu"
+      ],
+      "sound": {
+        "file": "entrance.mp3",
+        "encoding": "mp3-192k",
+        "sourceDecodedSha256": "efbdc8b9dfcd91a10bbb06be5ff4ef271827f4a0abb186572855e371009c61f9",
+        "offset": 0.0833333358168602,
+        "duration": 2.5353124141693115,
+        "originalName": "act35side_g_ui_loadsf",
+        "originalCue": "ON_ACT35SIDE_LOADSF",
+        "source": "shared/83c6e0ca626d1a77b4f9f9ab025342dc/asset.json"
+      },
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-cue",
+      "durationSeconds": 3.0333333015441895,
+      "envelopePaths": [
+        "panel_bg/bg_static"
+      ]
+    },
+    {
+      "folder": "en/act35sre/6a31de2e1c15",
+      "source": "events/en/act35sre/6a31de2e1c15/asset.json",
+      "clip": "act35sre_stage_entry",
+      "omitPaths": [
+        "panel_front_ui/btn_fav",
+        "panel_front_ui/btn_medal",
+        "panel_front_ui/btn_mission",
+        "panel_front_ui/btn_play",
+        "panel_front_ui/btn_rep",
+        "panel_front_ui/btn_shop",
+        "panel_front_ui/group_carving",
+        "panel_front_ui/group_title_time/group_time",
+        "panel_front_ui/group_zone",
+        "top_menu"
+      ],
+      "sound": {
+        "file": "entrance.mp3",
+        "encoding": "mp3-192k",
+        "sourceDecodedSha256": "cc9c3322cb1afc0007095b1f8d42de60ee65179cee62a174563272c3aa638b48",
+        "offset": 0.0833333358168602,
+        "duration": 2.5353124141693115,
+        "originalName": "act35side_g_ui_loadsf",
+        "originalCue": "ON_ACT35SIDE_LOADSF",
+        "source": "shared/12c437ba7848dda67f392e842f77c704/asset.json"
+      },
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-cue",
+      "durationSeconds": 3.0333333015441895,
+      "envelopePaths": [
+        "panel_bg/bg_static"
+      ]
     }
   ],
   "deferred": [
