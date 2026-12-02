@@ -110,9 +110,57 @@ python scripts/event_transitions.py validate
 `recover --only act42side` limits a run without removing earlier packs or coverage.
 The ignored `.cache/event-transitions/` holds fetched manifests/bundles and logs.
 Existing immutable folders are preserved. Add reviewed archived manifest URLs to
-`recovery-sources.json` to expand the search. The recovery is manual; it does not add
-a scheduled job. `npm run validate:events` validates archive hashes, original bundle
-MD5/SHA-256, exported files, clip IDs and decoded texture dimensions.
+`recovery-sources.json` to expand the search. Recovery remains manual.
+`npm run validate:events` validates archive hashes, original bundle MD5/SHA-256,
+exported files, clip IDs and decoded texture dimensions.
+
+### Review queue
+
+The **Event intro discovery** workflow checks the current official Android Global
+and CN manifests daily at 05:47 UTC. It also checks the pinned historical manifests and
+reuses their normalized metadata when the pinned list is unchanged. Current
+bundle versions remain in the queue after they leave the live manifest. The
+workflow inspects at most 12 previously unchecked or retryable bundles per run.
+It verifies the exact physical bundle and checks original AnimationClip names.
+New work goes ahead of retries. Hashed physical filenames retain their checksum
+and download name while the event retains its logical activity ID.
+
+Read the workflow's summary and download the **event-intro-review-queue**
+artifact for complete evidence. Artifacts expire after 30 days. Actions can
+evict the cache, so download reports you want to keep and add inspected,
+reviewed manifest sources to `recovery-sources.json` when they need durable
+historical coverage. A row is a regional activity and bundle checksum, so
+versions and regional variants of one event may have several rows. Use these
+statuses when planning review:
+
+- **Reviewed** is a sealed browser pack. An optional app catalogue comparison
+  marks exact configured player folders **enabled**. The workflow itself only
+  reads this archive and therefore cannot establish app enablement.
+- **Recovered needs review** means original source is already archived. Check
+  that the suggested clip is the actual event entrance, resolve its dependencies,
+  then convert and verify playback before sealing it.
+- **Candidate needs recovery** means the verified bundle contains a named
+  candidate, including possible auxiliary UI animations. Use its recorded
+  manifest, physical bundle and checksum for manual recovery.
+- **Needs inspection**, **unknown**, **no named candidate** and source/decoder
+  errors describe evidence gaps. An old event may predate the pinned manifests
+  or use a scene in another bundle. These states do not establish that the game
+  lacked an entrance.
+- **Unsupported** entries retain the specific reviewed exception. Deferred
+  cases keep the review-plan note.
+
+Run the same discovery from a checkout with the archive indexes:
+
+```sh
+python scripts/event_intro_candidates.py --include-pinned --inspect-limit 12
+python scripts/event_intro_candidates.py --inspect-limit 1 --only act56side \
+  --app-catalogue /path/to/arkpedia/config/event-entrances.json
+```
+
+Discovery writes only reports and ignored cache files. The daily workflow does
+not recover or seal a browser pack, edit app support, open a pull request, push
+or publish. An editor must review the original animation and the converted
+result before changing what readers see.
 
 ## Planned site behaviour
 

@@ -1,0 +1,60 @@
+name: Event intro discovery
+on:
+  schedule:
+    - cron: '47 5 * * *'
+  workflow_dispatch:
+    inputs:
+      include_pinned:
+        description: Recheck all pinned historical manifests as well as current clients
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: event-intro-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /requirements.txt
+            /scripts/
+            /event-transitions/*.json
+            /event-transitions/players/manifest.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/event-transitions/intro-inspections
+          key: event-intros-${{ hashFiles('scripts/event_intro_candidates.py', 'scripts/event_transitions.py', 'scripts/l2d.py', 'requirements.txt') }}-${{ github.run_id }}
+          restore-keys: |
+            event-intros-${{ hashFiles('scripts/event_intro_candidates.py', 'scripts/event_transitions.py', 'scripts/l2d.py', 'requirements.txt') }}-
+            event-intros-
+      - name: Discover and inspect original bundles
+        env:
+          INCLUDE_PINNED: ${{ github.event_name == 'schedule' || inputs.include_pinned }}
+        run: |
+          args=(--inspect-limit 12 --output-dir "$RUNNER_TEMP/event-intro-discovery")
+          if [ "$INCLUDE_PINNED" = true ]; then args+=(--include-pinned); fi
+          python scripts/event_intro_candidates.py "${args[@]}"
+      - name: Summarize evidence
+        if: always()
+        run: |
+          report="$RUNNER_TEMP/event-intro-discovery/summary.md"
+          if [ -f "$report" ]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: event-intro-review-queue
+          path: ${{ runner.temp }}/event-intro-discovery
+          retention-days: 30
