@@ -254,6 +254,15 @@
       ]
     },
     {
+      "server": "en",
+      "activityId": "fxcommon",
+      "bundle": "arts/ui/[uc]fxcommon.ab",
+      "asset": "shared/31b205299d4d29d7cedde9939ce548af/asset.json",
+      "externalFiles": [
+        "CAB-4069f2380ca9d60b5fb743b320c66956"
+      ]
+    },
+    {
       "server": "cn",
       "activityId": "commonassets",
       "bundle": "activity/commonassets.ab",
@@ -314,6 +323,15 @@
       "asset": "shared/3960c5802e103cc7862fd85f7406cea1/asset.json",
       "externalFiles": [
         "CAB-8bbc60b3eb9b79d1e5128596261ea4e8"
+      ]
+    },
+    {
+      "server": "en",
+      "activityId": "fxcommon",
+      "bundle": "arts/ui/[uc]fxcommon.ab",
+      "asset": "shared/39a7841ff979c5aeea4a922e85b898e8/asset.json",
+      "externalFiles": [
+        "CAB-4069f2380ca9d60b5fb743b320c66956"
       ]
     },
     {
@@ -3008,6 +3026,24 @@
       "md5": "56e40ce5745111dc3ce798e67ec21862",
       "status": "recovered",
       "asset": "shared/56e40ce5745111dc3ce798e67ec21862/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "en",
+      "activityId": "fxcommon",
+      "bundle": "arts/ui/[uc]fxcommon.ab",
+      "md5": "39a7841ff979c5aeea4a922e85b898e8",
+      "status": "recovered",
+      "asset": "shared/39a7841ff979c5aeea4a922e85b898e8/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "en",
+      "activityId": "fxcommon",
+      "bundle": "arts/ui/[uc]fxcommon.ab",
+      "md5": "31b205299d4d29d7cedde9939ce548af",
+      "status": "recovered",
+      "asset": "shared/31b205299d4d29d7cedde9939ce548af/asset.json",
       "candidates": []
     }
   ]
