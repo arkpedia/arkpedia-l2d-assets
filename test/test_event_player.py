@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from event_player_manifest import mp3_duration
-from build_event_player import ARCHIVE, Builder, animator_clip_owner
+from build_event_player import ARCHIVE, Builder, animator_clip_owner, apply_static_envelope
 
 
 class EventPlayerTest(unittest.TestCase):
@@ -82,6 +82,23 @@ class EventPlayerTest(unittest.TestCase):
         self.assertEqual(exported['nodes'][0]['image']['arc'], [30, 90])
         self.assertEqual(exported['curves'][0]['property'], 'image.arc.0')
         self.assertEqual([key[:2] for key in exported['curves'][0]['keys']], [[0, 30], [1, -20]])
+
+    def test_static_envelope_expands_only_the_needed_dimension(self):
+        root = {'parent': None, 'size': [0, 0], 'anchorMin': [0, 0], 'anchorMax': [1, 1]}
+        panel = {'parent': 0, 'size': [-20, -40], 'anchorMin': [0, 0], 'anchorMax': [1, 1]}
+        for ratio, expected in ((2, [100, 0]), (1.5, [0, 160])):
+            with self.subTest(ratio=ratio):
+                background = {'parent': 1, 'size': [0, 0], 'position': [40, 20],
+                              'anchorMin': [0, 0], 'anchorMax': [0, 0]}
+                nodes = [root, panel, background]
+                apply_static_envelope(nodes, [{'node': 2, 'property': 'alpha'}], 2, ratio, (1280, 720))
+                self.assertEqual(background['size'], expected)
+                self.assertEqual(background['anchorMin'], [0, 0])
+                self.assertEqual(background['anchorMax'], [1, 1])
+                self.assertEqual(background['position'], [0, 0])
+                for node, property_name in ((0, 'size.1'), (1, 'anchorMax.0'), (2, 'position.0')):
+                    with self.assertRaisesRegex(ValueError, 'animated layout'):
+                        apply_static_envelope(nodes, [{'node': node, 'property': property_name}], 2, ratio, (1280, 720))
 
     def test_autoplay_loop_uses_child_relative_paths_and_authored_period(self):
         def pointer(path_id):
