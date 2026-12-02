@@ -358,7 +358,7 @@ class Builder:
                   'm_FillAmount': 'image.fill',
                   'm_FillOrigin': 'image.origin', 'm_FillMethod': 'image.fillMethod', 'm_FillClockwise': 'image.clockwise',
                   **{f'm_Padding.{c}': f'maskPadding.{i}' for i, c in enumerate('xyzw')},
-                  'm_Alpha': 'alpha', 'm_IsActive': 'active', '_angleSpan': 'image.arc.1', **{f'm_Color.{c}': f'image.color.{i}' for i, c in enumerate('rgba')}}
+                  'm_Alpha': 'alpha', 'm_IsActive': 'active', '_startAngle': 'image.arc.0', '_angleSpan': 'image.arc.1', **{f'm_Color.{c}': f'image.color.{i}' for i, c in enumerate('rgba')}}
         if not clip['m_Legacy']:
             channels = stream_channels(clip['m_MuscleClip']['m_Clip']['data'], clip['m_MuscleClip']['m_StartTime'])
             hashed_paths = {}
