@@ -709,6 +709,50 @@
       "status": "reviewed",
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "durationSeconds": 3.7666666507720947
+    },
+    {
+      "folder": "cn/act34side/ec122068111b",
+      "source": "events/cn/act34side/ec122068111b/asset.json",
+      "clip": "panel_act34side_entry",
+      "omitPaths": [
+        "canvas_ui/panel_btn/panel_left",
+        "canvas_ui/panel_btn/panel_right",
+        "canvas_ui/panel_top_menu"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.7833333015441895
+    },
+    {
+      "folder": "en/act34sre/39c44448daab",
+      "source": "events/en/act34sre/39c44448daab/asset.json",
+      "clip": "panel_act34sre_entry",
+      "omitPaths": [
+        "canvas_ui/panel_btn/panel_left",
+        "canvas_ui/panel_btn/panel_right",
+        "canvas_ui/panel_top_menu"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.7833333015441895
+    },
+    {
+      "folder": "cn/act22sre/d5c3107eb77b",
+      "source": "events/cn/act22sre/d5c3107eb77b/asset.json",
+      "clip": "enter_anim",
+      "omitPaths": [
+        "ui_panel/btn_medal_fav",
+        "ui_panel/group_left",
+        "ui_panel/group_right",
+        "ui_panel/group_title_time/group_time",
+        "ui_panel/panel_top_menu"
+      ],
+      "sound": null,
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 1.5
     }
   ],
   "deferred": [

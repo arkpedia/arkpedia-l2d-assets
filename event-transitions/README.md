@@ -178,8 +178,8 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 34 browser packs, including nine Global menus
-and 25 CN menus. The reviewed set includes Thunder in the Azure
+`players/manifest.json` now seals 37 browser packs, including ten Global menus
+and 27 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
 rerun, Such Is the Joy of Our Reunion's rerun, both When Elegies Are Ashes versions,
@@ -191,6 +191,10 @@ and reruns, Come Catastrophes or Wakes of Vultures' rerun, the original Here A
 People Sows and Such Is the Joy of Our Reunion, Fantasy in the Mirage, and
 Crossing. The two original runs of Here A People Sows and Such Is the Joy of Our
 Reunion retain their serialized native entrance cues.
+
+The next retrospective review adds Path of Life's original and rerun and What
+the Firelight Casts' rerun. Path of Life preserves the animated arcs' native
+start angles from the serialized binding.
 
 Twenty-one packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
