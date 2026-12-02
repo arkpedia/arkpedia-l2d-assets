@@ -178,8 +178,8 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 44 browser packs, including eleven Global menus
-and 33 CN menus. The reviewed set includes Thunder in the Azure
+`players/manifest.json` now seals 46 browser packs, including twelve Global menus
+and 34 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
 rerun, Such Is the Joy of Our Reunion's rerun, both When Elegies Are Ashes versions,
@@ -200,7 +200,12 @@ The next archive review adds To the Grinning Valley, the reruns of Operation
 Originium Dust, Il Siracusano, Where Vernal Winds Will Never Blow, and Hortus de
 Escapismo, plus both versions of Ending a Grand Overture.
 
-Twenty-one packs include original MP3 SFX at serialized animation cues.
+Both Adventure That Cannot Wait for the Sun variants retain the native menu
+background from the serialized `EnvelopeParent` layout. Their review records
+identify `--envelope-path panel_bg/bg_static` and the drawing-mode button group
+omission. Both retain their original SFX cue at 0.083333 seconds.
+
+Twenty-three packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
 sound association or timing is invented for them. `player-review-plan.json` records
 source clips, explicit game-control exclusions, reviewed coverage and deferred

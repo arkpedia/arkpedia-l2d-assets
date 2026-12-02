@@ -72,6 +72,36 @@ def animator_clip_owner(objects, clip_id):
     return owners[0]
 
 
+def apply_static_envelope(nodes, curves, index, ratio, viewport):
+    node = nodes[index]
+    if node['parent'] is None or not math.isfinite(ratio) or ratio <= 0:
+        raise ValueError('Native EnvelopeParent needs a parent and a positive aspect ratio')
+    ancestors = []
+    parent = node['parent']
+    while parent is not None:
+        ancestors.append(parent)
+        parent = nodes[parent]['parent']
+    dimension_channels = ('size.', 'anchorMin.', 'anchorMax.')
+    driven_channels = (*dimension_channels, 'position.', 'localPosition.')
+    for curve in curves:
+        property_name = curve['property']
+        if ((curve['node'] == index and property_name.startswith(driven_channels)) or
+                (curve['node'] in ancestors and property_name.startswith(dimension_channels))):
+            raise ValueError('Native EnvelopeParent depends on animated layout')
+    width, height = viewport
+    for ancestor in reversed(ancestors):
+        size = nodes[ancestor]['size']
+        low, high = nodes[ancestor]['anchorMin'], nodes[ancestor]['anchorMax']
+        width, height = size[0] + width * (high[0] - low[0]), size[1] + height * (high[1] - low[1])
+    if min(width, height) <= 0 or 'localPosition' in node:
+        raise ValueError('Native EnvelopeParent requires a nonempty anchored layout')
+    # Unity stretches the anchors to the parent and adds only the space needed
+    # to cover it at the authored width/height ratio. The renderer uses the same
+    # fixed native layout for every viewport crop.
+    node.update(position=[0, 0], anchorMin=[0, 0], anchorMax=[1, 1],
+                size=[max(0, height * ratio - width), max(0, width / ratio - height)])
+
+
 class Scene:
     def __init__(self, folder):
         self.folder = folder
@@ -230,7 +260,7 @@ class Builder:
             self.material_ids[cache_key] = index
         return self.material_ids[cache_key]
 
-    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=()):
+    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(), envelope_paths=()):
         home = self.home
         clip_id, clip = next((k, d) for k, (kind, d) in home.objects.items() if kind == 'AnimationClip' and d['m_Name'] == clip_name)
         if clip['m_Legacy']:
@@ -240,7 +270,7 @@ class Builder:
         root_id = str(component['m_GameObject']['m_PathID'])
         transforms = {str(d['m_GameObject']['m_PathID']): d for kind, d in home.objects.values() if kind == 'RectTransform'}
         nodes, paths, bindings, local_positions = [], {}, {}, {}
-        autoplay = {}
+        autoplay, envelopes = {}, {}
         def visit(go_id, parent, path):
             go = home.objects[go_id][1]
             if path:
@@ -270,6 +300,11 @@ class Builder:
                         raise ValueError(f'Ambiguous native autoplay animation at {path}')
                     autoplay[path] = str(data['m_Animation']['m_PathID'])
                 if kind == 'MonoBehaviour':
+                    if (path in envelope_paths and data.get('m_Enabled') and
+                            data.get('m_AspectMode') == 4 and 'm_AspectRatio' in data):
+                        if path in envelopes:
+                            raise ValueError(f'Ambiguous native EnvelopeParent at {path}')
+                        envelopes[path] = data['m_AspectRatio']
                     for field, prop in data.items():
                         if not field.startswith(('_textureProperty', '_floatProperty', '_colorProperty')) or not isinstance(prop, dict):
                             continue
@@ -464,10 +499,18 @@ class Builder:
             append_legacy(loop_clip, path, period)
             if not period or before == len(curves) or any((c['node'], c['property']) in existing for c in curves[before:]):
                 raise ValueError(f'Unsupported autoplay loop channels at {path}')
+        viewport = (1280, 720)
+        for path in envelope_paths:
+            if path not in envelopes:
+                raise ValueError(f'No enabled native EnvelopeParent at {path}')
+        for path in sorted(envelopes, key=paths.__getitem__):
+            apply_static_envelope(nodes, curves, paths[path], envelopes[path], viewport)
         result = {'schemaVersion': 1, 'source': str((home.folder / 'asset.json').relative_to(ARCHIVE)),
                 'omittedPaths': sorted(omit_paths),
                 'clip': clip_name, 'duration': home.asset['animations'][next(i for i, a in enumerate(home.asset['animations']) if a['id'] == clip_id)]['durationSeconds'],
-                'width': 1280, 'height': 720, 'nodes': nodes, 'curves': curves, 'textures': self.textures, 'materials': self.materials, 'shaders': self.shaders}
+                'width': viewport[0], 'height': viewport[1], 'nodes': nodes, 'curves': curves, 'textures': self.textures, 'materials': self.materials, 'shaders': self.shaders}
+        if envelopes:
+            result['envelopePaths'] = sorted(envelopes)
         # Original archives remain lossless. Display-only RGB can use ordinary
         # image compression; alpha and shader masks/data must retain their values.
         from PIL import Image
@@ -512,11 +555,12 @@ def main():
     p.add_argument('--sound-bank')
     p.add_argument('--omit-path', action='append', default=[])
     p.add_argument('--loop-path', action='append', default=[], help='Review an always-active native legacy Animation autoplay loop at this path.')
+    p.add_argument('--envelope-path', action='append', default=[], help='Review a static native AspectRatioFitter in EnvelopeParent mode at this path.')
     args = p.parse_args()
     output = Path(args.out)
     output.mkdir(parents=True, exist_ok=True)
     b = Builder((ARCHIVE / args.asset).parent, output)
-    pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path, args.loop_path)
+    pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path, args.loop_path, args.envelope_path)
     write(output / 'scene.json', pack)
     recovery.dependency_report()
     print(len(pack['nodes']), 'nodes;', len(pack['textures']), 'textures;', len(pack['shaders']), 'original shaders')
