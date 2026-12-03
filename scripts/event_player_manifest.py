@@ -68,6 +68,7 @@ def validate_spine_graphics(scene, folder, archive, listed):
         assert image['texture'] == material['textures']['_MainTex']
         assert graphic['loop'] is True and 0 <= graphic['start'] < scene['duration']
         assert .99 <= graphic['scale'] <= 1.01 and 0 < graphic['timeScale'] <= 2
+        assert graphic['atlasFile'].endswith('.atlas'), 'Spine atlas must use the public .atlas format'
         for kind in ('skeleton', 'atlas'):
             name = graphic[kind + 'File']
             assert name == Path(name).name and name in listed

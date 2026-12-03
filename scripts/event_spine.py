@@ -76,7 +76,7 @@ def export_spine_graphic(builder, scene, data, node, index):
     # The archived material's CanvasRenderer supplies these defaults. The
     # game's parent mask rectangles still run through the player's UI clipping.
     node.setdefault('uniforms', {}).update(_ClipRect=[-32767, -32767, 32767, 32767], _TextureSampleAdd=[0, 0, 0, 0])
-    skeleton_file, atlas_file = f'spine-{index}.skel.json', f'spine-{index}.atlas.txt'
+    skeleton_file, atlas_file = f'spine-{index}.skel.json', f'spine-{index}.atlas'
     (builder.output / skeleton_file).write_bytes(raw_skeleton)
     (builder.output / atlas_file).write_bytes(raw_atlas)
     return {
