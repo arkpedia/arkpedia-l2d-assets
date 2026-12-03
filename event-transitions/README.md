@@ -186,7 +186,7 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 61 browser packs, including 18 Global menus
+`players/manifest.json` now seals 62 browser packs, including 19 Global menus
 and 43 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
@@ -263,6 +263,13 @@ times as the original background changes. A Kazdelian Rescue uses the original
 CN title art and adds its animated foreground keychain. Both use the reviewed
 Spine 3.8 renderer and their exact native material. Neither source serialized
 an entrance SFX cue.
+
+Critical Phase Transition uses the Global Chapter 17 first-open prefab and
+its full 12.483-second animation. The independent camera and lighting track
+starts at four seconds. The exporter maps the camera's native anchored X/Y
+and local Z and keeps the original material textures on its three sprite-free
+sunshine images. Source verification used a first-open recording with the same
+Global and CN entrance and background track keys.
 
 28 packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
