@@ -178,8 +178,8 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 48 browser packs, including twelve Global menus
-and 36 CN menus. The reviewed set includes Thunder in the Azure
+`players/manifest.json` now seals 50 browser packs, including twelve Global menus
+and 38 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
 rerun, Such Is the Joy of Our Reunion's rerun, both When Elegies Are Ashes versions,
@@ -214,7 +214,7 @@ See You Soon uses the original CN entrance from the complete native
 referenced by the entrance's left backdrop. The CN pack preserves the complete
 regional composition and has no serialized entrance SFX cue.
 
-Twenty-three packs include original MP3 SFX at serialized animation cues.
+Twenty-five packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
 sound association or timing is invented for them. `player-review-plan.json` records
 source clips, explicit game-control exclusions, reviewed coverage and deferred

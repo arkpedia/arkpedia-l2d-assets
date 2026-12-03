@@ -210,6 +210,15 @@
     },
     {
       "server": "cn",
+      "activityId": "general_3",
+      "bundle": "audio/sound_beta_2/general_3.ab",
+      "asset": "shared/2baca651507972e856aeb620a0efbfc7/asset.json",
+      "externalFiles": [
+        "CAB-caf43cc01125275b794c71d0c8312bf1"
+      ]
+    },
+    {
+      "server": "cn",
       "activityId": "fxcommon",
       "bundle": "arts/ui/[uc]fxcommon.ab",
       "asset": "shared/2bf62a1f74f87551f69d0278233d64a2/asset.json",
@@ -413,6 +422,15 @@
       "asset": "shared/45c2d7d49afe47fea4982279aa437012/asset.json",
       "externalFiles": [
         "CAB-1b70e77fd118dea4a32415ac87839ac6"
+      ]
+    },
+    {
+      "server": "cn",
+      "activityId": "general_3",
+      "bundle": "audio/sound_beta_2/general_3.ab",
+      "asset": "shared/493069aa6abbdbc1a932930612df18cc/asset.json",
+      "externalFiles": [
+        "CAB-caf43cc01125275b794c71d0c8312bf1"
       ]
     },
     {
@@ -3044,6 +3062,24 @@
       "md5": "31b205299d4d29d7cedde9939ce548af",
       "status": "recovered",
       "asset": "shared/31b205299d4d29d7cedde9939ce548af/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "cn",
+      "activityId": "general_3",
+      "bundle": "audio/sound_beta_2/general_3.ab",
+      "md5": "2baca651507972e856aeb620a0efbfc7",
+      "status": "recovered",
+      "asset": "shared/2baca651507972e856aeb620a0efbfc7/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "cn",
+      "activityId": "general_3",
+      "bundle": "audio/sound_beta_2/general_3.ab",
+      "md5": "493069aa6abbdbc1a932930612df18cc",
+      "status": "recovered",
+      "asset": "shared/493069aa6abbdbc1a932930612df18cc/asset.json",
       "candidates": []
     }
   ]
