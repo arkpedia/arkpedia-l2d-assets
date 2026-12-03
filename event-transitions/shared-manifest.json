@@ -1119,6 +1119,15 @@
     },
     {
       "server": "cn",
+      "activityId": "common",
+      "bundle": "arts/ui/[uc]common.ab",
+      "asset": "shared/c6600bcdd2db3099d6558c79703ed583/asset.json",
+      "externalFiles": [
+        "CAB-6ac369b085ebcca0735e4da7f7da64f9"
+      ]
+    },
+    {
+      "server": "cn",
       "activityId": "commonassets",
       "bundle": "activity/commonassets.ab",
       "asset": "shared/c6903e978207f87d17d7c3890fc64e87/asset.json",
@@ -3116,6 +3125,15 @@
       "md5": "59c5c32d5d4e9082c5efde68bfc13907",
       "status": "recovered",
       "asset": "shared/59c5c32d5d4e9082c5efde68bfc13907/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "cn",
+      "activityId": "common",
+      "bundle": "arts/ui/[uc]common.ab",
+      "md5": "c6600bcdd2db3099d6558c79703ed583",
+      "status": "recovered",
+      "asset": "shared/c6600bcdd2db3099d6558c79703ed583/asset.json",
       "candidates": []
     }
   ]

@@ -178,8 +178,8 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 55 browser packs, including sixteen Global menus
-and 39 CN menus. The reviewed set includes Thunder in the Azure
+`players/manifest.json` now seals 57 browser packs, including sixteen Global menus
+and 41 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
 rerun, Such Is the Joy of Our Reunion's rerun, both When Elegies Are Ashes versions,
@@ -231,7 +231,18 @@ controller. Its first cycle extends beyond the entrance and its curves use
 separate bindings. The original background scene switch runs during the full
 13.25-second entrance. The source has no entrance SFX cue.
 
-Twenty-five packs include original MP3 SFX at serialized animation cues.
+Operation Lucent Arrowhead preserves the original CN timed opening and title art.
+The first native backdrop is an unanimated, opaque black plane with an empty
+sprite binding. The renderer clears to the same black before drawing, and
+explicitly drawing that plane matched all desktop and mobile review frames.
+The other empty sprite lies in the omitted gameplay timer. The pack retains
+the foreground and original crossover title, with no serialized SFX cue.
+
+Lone Trail Rerun uses its default CN entrance before CW-ST-4 unlocks the
+second version. The original broadcast cue starts at 0.083333 seconds. Empty
+legacy float tracks have no time samples and leave the authored mask intact.
+
+Twenty-six packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
 sound association or timing is invented for them. `player-review-plan.json` records
 source clips, explicit game-control exclusions, reviewed coverage and deferred

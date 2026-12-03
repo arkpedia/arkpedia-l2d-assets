@@ -470,6 +470,10 @@ class Builder:
                 curves.append(curve)
 
             for c in legacy_clip['m_FloatCurves']:
+                source_keys = c['curve']['m_Curve']
+                # A serialized binding without keys has no time samples to apply.
+                if not source_keys:
+                    continue
                 path, attribute = scene_path(c['path']), c['attribute']
                 if path not in paths or attribute in ('m_BlocksRaycasts', 'm_Interactable', 'm_RaycastTarget'):
                     continue
@@ -483,7 +487,7 @@ class Builder:
                     continue
                 if prop.startswith('maskPadding.') and not nodes[node].get('rectMask'):
                     continue
-                keys = self.keys(c['curve']['m_Curve'])
+                keys = self.keys(source_keys)
                 if prop in ('active', 'image.origin', 'image.fillMethod', 'image.clockwise'):
                     keys = [[k[0], k[1], None, None, *k[4:]] for k in keys]
                 append(node, prop, keys)
