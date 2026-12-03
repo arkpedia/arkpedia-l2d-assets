@@ -1,11 +1,14 @@
 """Player media integrity and native curve conversion regression checks."""
+import gzip
+import json
 import math
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from event_player_manifest import mp3_duration
+from event_player_manifest import mp3_duration, validate_spine_graphics
 from build_event_player import ARCHIVE, Builder, animator_clip_owner, apply_static_envelope, legacy_clip_owner
 
 
@@ -18,6 +21,33 @@ class EventPlayerTest(unittest.TestCase):
         for corrupt in (frame[:-1], b'not audio', b''):
             with self.assertRaises(AssertionError):
                 mp3_duration(corrupt)
+
+    def test_spine_atlas_pack_uses_public_extension(self):
+        skeleton = json.dumps({'skeleton': {'spine': '3.8.99'}, 'animations': {'loop': {}}})
+        atlas = 'page.png\nsize: 1,1\n'
+        graphic = {
+            'node': 0, 'loop': True, 'start': 0, 'scale': 1, 'timeScale': 1,
+            'skeletonObject': '1', 'skeletonFile': 'spine-0.skel.json',
+            'atlasObject': '2', 'atlasFile': 'spine-0.atlas', 'animation': 'loop',
+        }
+        scene = {
+            'source': 'asset.json', 'duration': 1, 'spineGraphics': [graphic],
+            'nodes': [{'image': {'texture': 0, 'material': 0}}],
+            'materials': [{'shader': 0, 'textures': {'_MainTex': 0}}],
+            'shaders': [{'name': 'Spine/SkeletonGraphic'}],
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            original = {'objects': [{'id': id, 'type': 'TextAsset', 'data': {'m_Script': text}}
+                                    for id, text in [('1', skeleton), ('2', atlas)]]}
+            (folder / 'scene.json.gz').write_bytes(gzip.compress(json.dumps(original).encode()))
+            (folder / 'spine-0.skel.json').write_text(skeleton)
+            (folder / 'spine-0.atlas').write_text(atlas)
+            validate_spine_graphics(scene, folder, folder, {'spine-0.skel.json', 'spine-0.atlas'})
+            (folder / 'spine-0.atlas').rename(folder / 'spine-0.atlas.txt')
+            graphic['atlasFile'] = 'spine-0.atlas.txt'
+            with self.assertRaisesRegex(AssertionError, r'public \.atlas format'):
+                validate_spine_graphics(scene, folder, folder, {'spine-0.skel.json', 'spine-0.atlas.txt'})
 
     def test_original_stepped_and_weighted_curve_keys_are_preserved(self):
         keys = [{'time': .25, 'value': 7, 'inSlope': math.inf, 'outSlope': -math.inf,
