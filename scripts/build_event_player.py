@@ -273,7 +273,7 @@ class Builder:
             self.material_ids[cache_key] = index
         return self.material_ids[cache_key]
 
-    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(), envelope_paths=(), legacy_owner=None):
+    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(), envelope_paths=(), legacy_owner=None, concurrent_clip=None):
         home = self.home
         clip_id, clip = next((k, d) for k, (kind, d) in home.objects.items() if kind == 'AnimationClip' and d['m_Name'] == clip_name)
         if legacy_owner is not None:
@@ -516,6 +516,70 @@ class Builder:
             append_legacy(loop_clip, path, period)
             if not period or before == len(curves) or any((c['node'], c['property']) in existing for c in curves[before:]):
                 raise ValueError(f'Unsupported autoplay loop channels at {path}')
+        if concurrent_clip is not None:
+            components = [home.objects[str(ref['component']['m_PathID'])][1]
+                          for ref in home.objects[root_id][1]['m_Component']]
+            controller, = (data for data in components if '_animList' in data)
+            start, = (entry for entry in controller['_animList']
+                      if entry['animType'] == 1 and not entry['delayDurationSec']
+                      and entry['animLocaction']['animationName'] == clip_name)
+            track, = (entry for entry in controller['_animList']
+                      if entry['animType'] == 0
+                      and entry['animLocaction']['animationName'] == concurrent_clip)
+            if start['enableEvents'] or track['enableEvents']:
+                raise ValueError('Native entry controller runs callbacks')
+            wrapper = track['animLocaction']['animationWrapper']
+            if wrapper['m_FileID']:
+                raise ValueError('Native track owner is in a separate bundle')
+            track_root = str(home.objects[str(wrapper['m_PathID'])][1]['m_GameObject']['m_PathID'])
+            track_transform = transforms[track_root]
+            components = [home.objects[str(ref['component']['m_PathID'])]
+                         for ref in home.objects[track_root][1]['m_Component']]
+            animation, = (data for kind, data in components if kind == 'Animation' and data['m_Enabled'])
+            track_id, track_clip = next((key, data) for key, (kind, data) in home.objects.items()
+                                       if kind == 'AnimationClip' and data['m_Name'] == concurrent_clip)
+            if (not track_clip['m_Legacy'] or track_clip['m_WrapMode'] != 2 or track_clip['m_Events']
+                or animation['m_PlayAutomatically']
+                or not any(not ref['m_FileID'] and str(ref['m_PathID']) == track_id for ref in animation['m_Animations'])):
+                raise ValueError('Native background controller has unsupported playback or clip')
+            owners = [home.objects[track_root][1]['m_Name']]
+            while str(track_transform['m_GameObject']['m_PathID']) != root_id:
+                track_transform = home.objects[str(track_transform['m_Father']['m_PathID'])][1]
+                father = str(track_transform['m_GameObject']['m_PathID'])
+                if father != root_id:
+                    owners.append(home.objects[father][1]['m_Name'])
+            track_path = '/'.join(reversed(owners))
+            delay = track['delayDurationSec']
+            clip_duration = next(a['durationSeconds'] for a in home.asset['animations'] if a['id'] == clip_id)
+            track_duration = next(a['durationSeconds'] for a in home.asset['animations'] if a['id'] == track_id)
+            if not (0 <= delay < clip_duration < delay + track_duration):
+                raise ValueError('Native background track wraps or never starts during entrance')
+            existing = {(c['node'], c['property']) for c in curves}
+            node = paths[track_path]
+            while node is not None:
+                if not nodes[node]['active'] or (node, 'active') in existing:
+                    raise ValueError('Native background track depends on dynamic activation')
+                node = nodes[node]['parent']
+            before = len(curves)
+            append_legacy(track_clip, track_path)
+            if len(curves) == before:
+                raise ValueError('Native background track has no visible channels')
+            for curve in curves[before:]:
+                curve_id = (curve['node'], curve['property'])
+                if curve_id in existing:
+                    raise ValueError('Native entrance and background track target overlapping channels')
+                existing.add(curve_id)
+                keys = [[time + delay, *components] for time, *components in curve['keys']]
+                if delay:
+                    original = nodes[curve['node']]
+                    for part in curve['property'].split('.'):
+                        original = original[int(part)] if isinstance(original, list) else original[part]
+                    # Before the native start, the prefab owns the property.
+                    # At the start, Unity clamps to the first authored sample.
+                    if keys[0][0] > delay:
+                        keys.insert(0, [delay, keys[0][1], None, None, 0, 1/3, 1/3])
+                    keys.insert(0, [0, original, None, None, 0, 1/3, 1/3])
+                curve['keys'] = keys
         viewport = (1280, 720)
         for path in envelope_paths:
             if path not in envelopes:
@@ -576,12 +640,13 @@ def main():
     p.add_argument('--loop-path', action='append', default=[], help='Review an always-active native legacy Animation autoplay loop at this path.')
     p.add_argument('--legacy-owner', help='Select the exact local Animation GameObject name for a legacy clip with multiple owners.')
     p.add_argument('--envelope-path', action='append', default=[], help='Review a static native AspectRatioFitter in EnvelopeParent mode at this path.')
+    p.add_argument('--concurrent-clip', help='Controller-selected background clip active during the entrance.')
     args = p.parse_args()
     output = Path(args.out)
     output.mkdir(parents=True, exist_ok=True)
     b = Builder((ARCHIVE / args.asset).parent, output)
     pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path,
-                   args.loop_path, args.envelope_path, args.legacy_owner)
+                   args.loop_path, args.envelope_path, args.legacy_owner, concurrent_clip=args.concurrent_clip)
     write(output / 'scene.json', pack)
     recovery.dependency_report()
     print(len(pack['nodes']), 'nodes;', len(pack['textures']), 'textures;', len(pack['shaders']), 'original shaders')

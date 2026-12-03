@@ -1089,6 +1089,20 @@
       "status": "reviewed",
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "durationSeconds": 2.25
+    },
+    {
+      "folder": "en/act2mainss/9b246f9a171f",
+      "source": "events/en/act2mainss/9b246f9a171f/asset.json",
+      "clip": "act2mainss_entry_1",
+      "omitPaths": [
+        "group_left/group_time",
+        "panel_front_ui",
+        "panel_topmenu"
+      ],
+      "concurrentClip": "act2mainss_entry_1_bg_loop",
+      "durationSeconds": 13.25,
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "status": "reviewed"
     }
   ],
   "deferred": [
