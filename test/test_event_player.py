@@ -91,7 +91,10 @@ class EventPlayerTest(unittest.TestCase):
         curve = {'path': '', 'attribute': '_startAngle',
                  'curve': {'m_Curve': [{'time': 0, 'value': 30, 'inSlope': 0, 'outSlope': 0},
                                        {'time': 1, 'value': -20, 'inSlope': 0, 'outSlope': 0}]}}
-        clip = {'m_Name': 'entrance', 'm_Legacy': True, 'm_Events': [], 'm_FloatCurves': [curve],
+        empty_size = {'path': '', 'attribute': 'm_SizeDelta.x', 'curve': {'m_Curve': []}}
+        empty_depth = {'path': '', 'attribute': 'm_SizeDelta.z', 'curve': {'m_Curve': []}}
+        clip = {'m_Name': 'entrance', 'm_Legacy': True, 'm_Events': [],
+                'm_FloatCurves': [curve, empty_size, empty_depth],
                 'm_PositionCurves': [], 'm_ScaleCurves': [], 'm_RotationCurves': []}
         builder = Builder.__new__(Builder)
         builder.home = SimpleNamespace(folder=ARCHIVE / 'test', asset={'animations': [{'id': '5', 'durationSeconds': 1}]},
@@ -102,8 +105,13 @@ class EventPlayerTest(unittest.TestCase):
 
         exported = builder.build('entrance')
         self.assertEqual(exported['nodes'][0]['image']['arc'], [30, 90])
+        self.assertEqual(len(exported['curves']), 1)
         self.assertEqual(exported['curves'][0]['property'], 'image.arc.0')
         self.assertEqual([key[:2] for key in exported['curves'][0]['keys']], [[0, 30], [1, -20]])
+
+        empty_depth['curve']['m_Curve'] = curve['curve']['m_Curve']
+        with self.assertRaisesRegex(ValueError, 'Unknown curve property m_SizeDelta.z'):
+            builder.build('entrance')
 
     def test_static_envelope_expands_only_the_needed_dimension(self):
         root = {'parent': None, 'size': [0, 0], 'anchorMin': [0, 0], 'anchorMax': [1, 1]}
