@@ -1227,6 +1227,45 @@
       "status": "reviewed",
       "soundCueStatus": "verified-serialized-first-open-cues",
       "durationSeconds": 4.0
+    },
+    {
+      "folder": "en/act3mainss/3a8a20333988",
+      "source": "events/en/act3mainss/3a8a20333988/asset.json",
+      "clip": "act3mainss_entry_1",
+      "omitPaths": [
+        "group_left/group_time",
+        "panel_front_ui",
+        "panel_topmenu"
+      ],
+      "spinePaths": [
+        "group_bkg/scene_01/spine_bg_1_1_avatar",
+        "group_bkg/scene_02/front_part/spine_bg_1_2_avatar"
+      ],
+      "durationSeconds": 17.850000381469727,
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "status": "reviewed",
+      "concurrentClip": "act3mainss_entry_1_bg_loop"
+    },
+    {
+      "folder": "cn/act17mini/24399bf48e52",
+      "source": "events/cn/act17mini/24399bf48e52/asset.json",
+      "clip": "act17mini_activity_entry",
+      "omitPaths": [
+        "btn_fav",
+        "btn_shop",
+        "btn_story",
+        "group_time",
+        "panel_right/btn_zone",
+        "panel_right/button_medal",
+        "panel_right/group_item",
+        "top_menu"
+      ],
+      "spinePaths": [
+        "group_bg/spine_keychain/SkeletonGraphic (act17mini_entry_stage_keychain)"
+      ],
+      "durationSeconds": 2.0166666507720947,
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "status": "reviewed"
     }
   ],
   "deferred": [

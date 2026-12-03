@@ -1,6 +1,7 @@
 """Hash and validate reviewed browser packs independently of a GPU/runtime."""
 import argparse
 import hashlib
+import gzip
 import json
 from pathlib import Path
 
@@ -47,6 +48,36 @@ def seal(root, folders, renderer):
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
 
 
+def validate_spine_graphics(scene, folder, archive, listed):
+    graphics = scene.get('spineGraphics', [])
+    if not graphics:
+        return
+    original = archive / scene['source']
+    archive_tree = json.loads(gzip.decompress((original.parent / 'scene.json.gz').read_bytes()))
+    texts = {obj['id']: obj['data']['m_Script'] for obj in archive_tree['objects'] if obj['type'] == 'TextAsset'}
+    seen = set()
+    for graphic in graphics:
+        index = graphic['node']
+        assert 0 <= index < len(scene['nodes']) and index not in seen
+        seen.add(index)
+        node = scene['nodes'][index]
+        image = node['image']
+        material = scene['materials'][image['material']]
+        shader = scene['shaders'][material['shader']]
+        assert shader['name'] == 'Spine/SkeletonGraphic'
+        assert image['texture'] == material['textures']['_MainTex']
+        assert graphic['loop'] is True and 0 <= graphic['start'] < scene['duration']
+        assert .99 <= graphic['scale'] <= 1.01 and 0 < graphic['timeScale'] <= 2
+        for kind in ('skeleton', 'atlas'):
+            name = graphic[kind + 'File']
+            assert name == Path(name).name and name in listed
+            text = texts[graphic[kind + 'Object']].encode('utf-8', 'surrogateescape')
+            assert (folder / name).read_bytes() == text, 'Changed native Spine source bytes'
+        skeleton = json.loads((folder / graphic['skeletonFile']).read_bytes())
+        assert skeleton['skeleton']['spine'] == '3.8.99'
+        assert graphic['animation'] in skeleton['animations']
+
+
 def validate(root):
     from PIL import Image
     manifest = json.loads((root / 'manifest.json').read_text())
@@ -68,10 +99,20 @@ def validate(root):
         scene = json.loads((folder / 'scene.json').read_text())
         assert scene['schemaVersion'] == pack['rendererSchemaVersion'] == 1
         assert scene['source'] == pack['source'] and scene['clip'] == pack['clip']
-        assert 0 < scene['duration'] <= 15 and (scene['width'], scene['height']) == (1280, 720)
+        assert (scene['width'], scene['height']) == (1280, 720)
         source = json.loads((root.parent / scene['source']).read_text())
         source_clips = [a for a in source['animations'] if a['name'] == scene['clip'] and a['candidate']]
         assert source_clips
+        if scene['duration'] > 15:
+            # Abnormal Spectrum's exact first-open animation needs its full
+            # authored timeline for the second animated foreground to appear.
+            assert (scene['source'], scene['clip'], scene['duration']) == (
+                'events/en/act3mainss/3a8a20333988/asset.json', 'act3mainss_entry_1', 17.850000381469727)
+            assert len(scene['spineGraphics']) == 2
+            assert any(a['durationSeconds'] == scene['duration'] for a in source_clips)
+        else:
+            assert 0 < scene['duration'] <= 15
+        validate_spine_graphics(scene, folder, root.parent, listed)
         for i, node in enumerate(scene['nodes']):
             assert node['parent'] is None or 0 <= node['parent'] < i
             if 'stencil' in node:

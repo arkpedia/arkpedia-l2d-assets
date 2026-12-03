@@ -23,6 +23,14 @@ and final menu artwork, explicitly seal its files with
 `scripts/event_player_manifest.py seal --renderer <app>/lib/events/gameUiPlayer.ts
 --reviewed en/<activity>/<source-hash>`. `validate:events` also verifies these packs.
 
+For a reviewed `SkeletonGraphic`, use one `--spine-path` per selected prefab
+path. This exports the original Spine 3.8.99 JSON and one exact atlas/text page
+with the native material, the source timeline's initial activation and the
+prefab's existing hierarchy. Validation compares the exported text assets
+against their exact serialized objects. The browser uses its existing Spine
+runtime and the event renderer's masks, alpha and draw order. Other Spine
+formats, slot blends and renderer settings are outside this explicit export.
+
 This archive preserves the game's event UI animations for future Arkpedia event-page
 entrances. These are **source recoveries, not browser-playable transitions**. The
 game's scene layout, shader behaviour, animation bindings and script-driven changes
@@ -178,8 +186,8 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 59 browser packs, including 17 Global menus
-and 42 CN menus. The reviewed set includes Thunder in the Azure
+`players/manifest.json` now seals 61 browser packs, including 18 Global menus
+and 43 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
 rerun, Such Is the Joy of Our Reunion's rerun, both When Elegies Are Ashes versions,
@@ -248,6 +256,13 @@ at 0 seconds and a laugh cue at 0.166667 seconds. The packs keep each regional
 sample as its own file and use `sounds` to retain both authored cue times. Their
 `portraitFit` preference keeps the complete title and artwork visible on narrow
 screens. The second sample is part of the archived first opening.
+
+Abnormal Spectrum keeps the Global Chapter 16 first-open timeline at the
+authored 17.85 seconds. Its two foregrounds animate on their native activation
+times as the original background changes. A Kazdelian Rescue uses the original
+CN title art and adds its animated foreground keychain. Both use the reviewed
+Spine 3.8 renderer and their exact native material. Neither source serialized
+an entrance SFX cue.
 
 28 packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no

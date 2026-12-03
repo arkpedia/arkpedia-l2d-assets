@@ -17,6 +17,7 @@ from pathlib import Path
 import l2d
 import event_transitions as recovery
 from event_curve_stream import stream_channels
+from event_spine import export_spine_graphic, spine_start
 from UnityPy.export.ShaderConverter import ShaderProgram
 from UnityPy.streams import EndianBinaryReader
 from UnityPy.helpers import CompressionHelper
@@ -273,7 +274,9 @@ class Builder:
             self.material_ids[cache_key] = index
         return self.material_ids[cache_key]
 
-    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(), envelope_paths=(), legacy_owner=None, concurrent_clip=None, *, sound_cues=(), portrait_fit=None):
+    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(),
+              envelope_paths=(), legacy_owner=None, concurrent_clip=None, *, sound_cues=(), portrait_fit=None,
+              spine_paths=()):
         home = self.home
         clip_id, clip = next((k, d) for k, (kind, d) in home.objects.items() if kind == 'AnimationClip' and d['m_Name'] == clip_name)
         if legacy_owner is not None:
@@ -288,6 +291,7 @@ class Builder:
         transforms = {str(d['m_GameObject']['m_PathID']): d for kind, d in home.objects.values() if kind == 'RectTransform'}
         nodes, paths, bindings, local_positions = [], {}, {}, {}
         autoplay, envelopes = {}, {}
+        spine_graphics = {}
         def visit(go_id, parent, path):
             go = home.objects[go_id][1]
             if path:
@@ -316,6 +320,11 @@ class Builder:
                     if path in autoplay or data['m_Animation']['m_FileID']:
                         raise ValueError(f'Ambiguous native autoplay animation at {path}')
                     autoplay[path] = str(data['m_Animation']['m_PathID'])
+                if (kind == 'MonoBehaviour' and path in spine_paths and data.get('skeletonDataAsset')
+                        and data.get('m_Enabled')):
+                    if path in spine_graphics:
+                        raise ValueError(f'Ambiguous native Spine Graphic at {path}')
+                    spine_graphics[path] = export_spine_graphic(self, home, data, n, index)
                 if kind == 'MonoBehaviour':
                     if (path in envelope_paths and data.get('m_Enabled') and
                             data.get('m_AspectMode') == 4 and 'm_AspectRatio' in data):
@@ -598,6 +607,13 @@ class Builder:
             result['envelopePaths'] = sorted(envelopes)
         if legacy_owner is not None:
             result['legacyOwner'] = legacy_owner
+        if spine_paths:
+            if len(spine_graphics) != len(spine_paths):
+                raise ValueError('Expected one supported native Spine Graphic at every selected path')
+            result['spineGraphics'] = [
+                {**graphic, 'start': spine_start(nodes, curves, graphic['node'], result['duration'])}
+                for graphic in spine_graphics.values()
+            ]
         # Original archives remain lossless. Display-only RGB can use ordinary
         # image compression; alpha and shader masks/data must retain their values.
         from PIL import Image
@@ -663,6 +679,7 @@ def main():
     p.add_argument('--legacy-owner', help='Select the exact local Animation GameObject name for a legacy clip with multiple owners.')
     p.add_argument('--envelope-path', action='append', default=[], help='Review a static native AspectRatioFitter in EnvelopeParent mode at this path.')
     p.add_argument('--concurrent-clip', help='Controller-selected background clip active during the entrance.')
+    p.add_argument('--spine-path', action='append', default=[], help='Review a single-atlas native Spine 3.8 SkeletonGraphic at this prefab path.')
     args = p.parse_args()
     if args.sound_cue and any((args.sound_event, args.sound_name, args.sound_bank)):
         p.error('--sound-cue cannot be combined with the legacy sound options')
@@ -671,7 +688,7 @@ def main():
     b = Builder((ARCHIVE / args.asset).parent, output)
     pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path,
                    args.loop_path, args.envelope_path, args.legacy_owner, concurrent_clip=args.concurrent_clip,
-                   sound_cues=args.sound_cue, portrait_fit=args.portrait_fit)
+                   sound_cues=args.sound_cue, portrait_fit=args.portrait_fit, spine_paths=args.spine_path)
     write(output / 'scene.json', pack)
     recovery.dependency_report()
     print(len(pack['nodes']), 'nodes;', len(pack['textures']), 'textures;', len(pack['shaders']), 'original shaders')
