@@ -178,8 +178,8 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 57 browser packs, including sixteen Global menus
-and 41 CN menus. The reviewed set includes Thunder in the Azure
+`players/manifest.json` now seals 59 browser packs, including 17 Global menus
+and 42 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
 rerun, Such Is the Joy of Our Reunion's rerun, both When Elegies Are Ashes versions,
@@ -242,7 +242,14 @@ Lone Trail Rerun uses its default CN entrance before CW-ST-4 unlocks the
 second version. The original broadcast cue starts at 0.083333 seconds. Empty
 legacy float tracks have no time samples and leave the authored mask intact.
 
-Twenty-six packs include original MP3 SFX at serialized animation cues.
+I Portatori dei Velluti preserves the four-second opening and exact title artwork
+from the CN original and Global rerun. Both first-open clips contain a wolf cue
+at 0 seconds and a laugh cue at 0.166667 seconds. The packs keep each regional
+sample as its own file and use `sounds` to retain both authored cue times. Their
+`portraitFit` preference keeps the complete title and artwork visible on narrow
+screens. The second sample is part of the archived first opening.
+
+28 packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
 sound association or timing is invented for them. `player-review-plan.json` records
 source clips, explicit game-control exclusions, reviewed coverage and deferred

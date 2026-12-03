@@ -70,7 +70,8 @@ def validate(root):
         assert scene['source'] == pack['source'] and scene['clip'] == pack['clip']
         assert 0 < scene['duration'] <= 15 and (scene['width'], scene['height']) == (1280, 720)
         source = json.loads((root.parent / scene['source']).read_text())
-        assert any(a['name'] == scene['clip'] and a['candidate'] for a in source['animations'])
+        source_clips = [a for a in source['animations'] if a['name'] == scene['clip'] and a['candidate']]
+        assert source_clips
         for i, node in enumerate(scene['nodes']):
             assert node['parent'] is None or 0 <= node['parent'] < i
             if 'stencil' in node:
@@ -101,8 +102,20 @@ def validate(root):
         for shader in scene['shaders']:
             assert shader['vertex'].startswith('#version 300 es') and shader['fragment'].startswith('#version 300 es')
             assert 'void main()' in shader['vertex'] and 'void main()' in shader['fragment']
-        if scene.get('sound'):
-            sound = scene['sound']
+        assert scene.get('portraitFit', 'contain') == 'contain', 'Unsupported portrait framing'
+        assert not ('sounds' in scene and 'sound' in scene), 'Legacy sound and authored sound set both supplied'
+        sounds = scene.get('sounds', [scene['sound']] if scene.get('sound') else [])
+        if 'sounds' in scene:
+            assert isinstance(sounds, list) and sounds, 'Missing authored sound cues'
+            assert len({cue['file'] for cue in sounds}) == len(sounds), 'Reused authored sound file'
+            offsets = [cue['offset'] for cue in sounds]
+            assert offsets == sorted(offsets), 'Unordered authored sound cues'
+            callbacks = {(cue['originalCue'], cue['offset']) for cue in sounds}
+            assert len(callbacks) == len(sounds), 'Repeated authored sound callback'
+            assert any(callbacks <= {(event['data'], event['time']) for event in clip['events']
+                                     if event['functionName'] == 'EventPlayUI'} for clip in source_clips), 'Unverified authored cue timing'
+        for sound in sounds:
+            assert sound['file'] in listed, 'Unsealed sound file'
             bank = (root.parent / sound['source']).parent
             asset = json.loads((bank / 'asset.json').read_text())
             waveform = (folder / sound['file']).read_bytes()
