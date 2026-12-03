@@ -1103,6 +1103,53 @@
       "durationSeconds": 13.25,
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "status": "reviewed"
+    },
+    {
+      "folder": "cn/act25sre/6898bb67cef1",
+      "source": "events/cn/act25sre/6898bb67cef1/asset.json",
+      "clip": "act25sre_entry_01",
+      "omitPaths": [
+        "canvas_front/group_bottom/btn_collection",
+        "canvas_front/group_bottom/btn_fav",
+        "canvas_front/group_bottom/btn_retro",
+        "canvas_front/group_bottom/group_time",
+        "canvas_front/group_left",
+        "canvas_front/group_right",
+        "canvas_front/top_menu"
+      ],
+      "sound": {
+        "file": "entrance.mp3",
+        "encoding": "mp3-192k",
+        "sourceDecodedSha256": "d1d129fd2de16d2bc0a5fa01d6fe163ca779fded31a520a0e536e5b71bfb3411",
+        "offset": 0.0833333358168602,
+        "duration": 2.0881874561309814,
+        "originalName": "act25side_g_ui_broadcast_01",
+        "originalCue": "ON_ACT25SIDE_BROADCAST1",
+        "source": "shared/86954bbe3e91e0b9f1c219ba09b0da57/asset.json"
+      },
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-cue",
+      "durationSeconds": 2.683333396911621
+    },
+    {
+      "folder": "cn/act32side/a136386cf525",
+      "source": "events/cn/act32side/a136386cf525/asset.json",
+      "clip": "act32side_entry_anim",
+      "omitPaths": [
+        "canvas_front_UI/panel_left/btn_fav",
+        "canvas_front_UI/panel_left/btn_mission",
+        "canvas_front_UI/panel_left/btn_shop",
+        "canvas_front_UI/panel_left/btn_tactical",
+        "canvas_front_UI/panel_left/btn_zone",
+        "canvas_front_UI/panel_left/btn_zone_ex",
+        "canvas_front_UI/panel_left/group_time",
+        "canvas_front_UI/panel_left/split_line",
+        "canvas_front_UI/panel_top_menu",
+        "panel_bg/back"
+      ],
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.4833333492279053
     }
   ],
   "deferred": [
