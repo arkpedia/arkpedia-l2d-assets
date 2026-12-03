@@ -273,7 +273,7 @@ class Builder:
             self.material_ids[cache_key] = index
         return self.material_ids[cache_key]
 
-    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(), envelope_paths=(), legacy_owner=None, concurrent_clip=None):
+    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(), envelope_paths=(), legacy_owner=None, concurrent_clip=None, *, sound_cues=(), portrait_fit=None):
         home = self.home
         clip_id, clip = next((k, d) for k, (kind, d) in home.objects.items() if kind == 'AnimationClip' and d['m_Name'] == clip_name)
         if legacy_owner is not None:
@@ -606,21 +606,36 @@ class Builder:
                 path = self.output / texture['file']
                 with Image.open(path) as image:
                     image.save(path, format='WEBP', quality=92, alpha_quality=100, method=6, exact=True)
+        if sound_cues and any((sound_event, sound_name, sound_bank)):
+            raise ValueError('Choose the legacy sound or the authored sound cues')
         if sound_event:
-            cue = next(e for e in clip['m_Events'] if e['functionName'] == 'EventPlayUI' and e['data'] == sound_event)
-            bank = self.shared(sound_bank)
-            audio_id, audio = next((key, d) for key, (kind, d) in bank.objects.items() if kind == 'AudioClip' and d['m_Name'] == sound_name)
-            samples = bank.readers[audio_id].read().samples
-            if len(samples) != 1:
-                raise ValueError('Expected one reviewed sound sample')
-            waveform = next(iter(samples.values()))
-            subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0',
-                            '-c:a', 'libmp3lame', '-b:a', '192k', '-map_metadata', '-1', '-write_xing', '1',
-                            '-y', str(self.output / 'entrance.mp3')], input=waveform, check=True)
+            result['sound'] = self.export_sound(clip, sound_event, sound_name, sound_bank, 'entrance.mp3')
             (self.output / 'entrance.wav').unlink(missing_ok=True)
-            result['sound'] = {'file': 'entrance.mp3', 'encoding': 'mp3-192k', 'sourceDecodedSha256': hashlib.sha256(waveform).hexdigest(), 'offset': cue['time'], 'duration': audio['m_Length'],
-                               'originalName': sound_name, 'originalCue': sound_event, 'source': str((bank.folder / 'asset.json').relative_to(ARCHIVE))}
+        if sound_cues:
+            result['sounds'] = sorted((self.export_sound(clip, event, name, bank, f'entrance-{index}.mp3')
+                                       for index, (event, name, bank) in enumerate(sound_cues, 1)), key=lambda cue: cue['offset'])
+        if portrait_fit is not None:
+            if portrait_fit != 'contain':
+                raise ValueError(f'Unsupported portrait fit {portrait_fit}')
+            result['portraitFit'] = portrait_fit
         return result
+
+    def export_sound(self, clip, sound_event, sound_name, sound_bank, filename):
+        events = [event for event in clip['m_Events'] if event['functionName'] == 'EventPlayUI' and event['data'] == sound_event]
+        if len(events) != 1:
+            raise ValueError(f'Expected one native callback for {sound_event}, found {len(events)}')
+        bank = self.shared(sound_bank)
+        audio_id, audio = next((key, d) for key, (kind, d) in bank.objects.items() if kind == 'AudioClip' and d['m_Name'] == sound_name)
+        samples = bank.readers[audio_id].read().samples
+        if len(samples) != 1:
+            raise ValueError('Expected one reviewed sound sample')
+        waveform = next(iter(samples.values()))
+        subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0',
+                        '-c:a', 'libmp3lame', '-b:a', '192k', '-map_metadata', '-1', '-write_xing', '1',
+                        '-y', str(self.output / filename)], input=waveform, check=True)
+        return {'file': filename, 'encoding': 'mp3-192k', 'sourceDecodedSha256': hashlib.sha256(waveform).hexdigest(),
+                'offset': events[0]['time'], 'duration': audio['m_Length'], 'originalName': sound_name,
+                'originalCue': sound_event, 'source': str((bank.folder / 'asset.json').relative_to(ARCHIVE))}
 
     @staticmethod
     def keys(keys, channel=None):
@@ -640,17 +655,23 @@ def main():
     p.add_argument('--sound-event')
     p.add_argument('--sound-name')
     p.add_argument('--sound-bank')
+    p.add_argument('--sound-cue', action='append', nargs=3, metavar=('EVENT', 'SAMPLE', 'BANK'), default=[],
+                   help='Add one exact EventPlayUI callback and its sample from the archived client bank.')
+    p.add_argument('--portrait-fit', choices=['contain'], help='Show the whole authored aspect in a portrait viewport.')
     p.add_argument('--omit-path', action='append', default=[])
     p.add_argument('--loop-path', action='append', default=[], help='Review an always-active native legacy Animation autoplay loop at this path.')
     p.add_argument('--legacy-owner', help='Select the exact local Animation GameObject name for a legacy clip with multiple owners.')
     p.add_argument('--envelope-path', action='append', default=[], help='Review a static native AspectRatioFitter in EnvelopeParent mode at this path.')
     p.add_argument('--concurrent-clip', help='Controller-selected background clip active during the entrance.')
     args = p.parse_args()
+    if args.sound_cue and any((args.sound_event, args.sound_name, args.sound_bank)):
+        p.error('--sound-cue cannot be combined with the legacy sound options')
     output = Path(args.out)
     output.mkdir(parents=True, exist_ok=True)
     b = Builder((ARCHIVE / args.asset).parent, output)
     pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path,
-                   args.loop_path, args.envelope_path, args.legacy_owner, concurrent_clip=args.concurrent_clip)
+                   args.loop_path, args.envelope_path, args.legacy_owner, concurrent_clip=args.concurrent_clip,
+                   sound_cues=args.sound_cue, portrait_fit=args.portrait_fit)
     write(output / 'scene.json', pack)
     recovery.dependency_report()
     print(len(pack['nodes']), 'nodes;', len(pack['textures']), 'textures;', len(pack['shaders']), 'original shaders')
