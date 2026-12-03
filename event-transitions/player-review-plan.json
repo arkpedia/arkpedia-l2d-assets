@@ -951,6 +951,23 @@
       "status": "reviewed",
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "durationSeconds": 2.3333332538604736
+    },
+    {
+      "folder": "cn/act18mini/f295dcb242db",
+      "source": "events/cn/act18mini/f295dcb242db/asset.json",
+      "clip": "act18mini_anim_entry",
+      "omitPaths": [
+        "panel_entry/root_ui/btn_shop",
+        "panel_entry/root_ui/btn_story",
+        "panel_entry/root_ui/btn_zone",
+        "panel_entry/root_ui/panel_currency",
+        "panel_entry/root_ui/tip_currency",
+        "panel_top_menu",
+        "panel_ui_front"
+      ],
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 7.400000095367432
     }
   ],
   "deferred": [
