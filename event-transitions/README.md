@@ -178,7 +178,7 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 54 browser packs, including fifteen Global menus
+`players/manifest.json` now seals 55 browser packs, including sixteen Global menus
 and 39 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
@@ -224,6 +224,12 @@ owners under one source bundle. Use `--legacy-owner` with the reviewed native
 prefab name when reproducing a scene. The native day/night switch table and
 both owner names are recorded in the review plan. Neither entrance has a
 serialized SFX cue.
+
+Dissociative Recombination uses the Global Chapter 15 first-open prefab.
+The exporter verifies the companion background loop declared by the prefab
+controller. Its first cycle extends beyond the entrance and its curves use
+separate bindings. The original background scene switch runs during the full
+13.25-second entrance. The source has no entrance SFX cue.
 
 Twenty-five packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no

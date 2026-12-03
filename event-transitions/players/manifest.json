@@ -8440,6 +8440,117 @@
       ]
     },
     {
+      "folder": "en/act2mainss/9b246f9a171f",
+      "reviewed": true,
+      "source": "events/en/act2mainss/9b246f9a171f/asset.json",
+      "clip": "act2mainss_entry_1",
+      "rendererSchemaVersion": 1,
+      "rendererSourceSha256": "0cf3e7dabf0cff3c7ce78224d5a67260918ed37307757cd414dea939eb5e61ef",
+      "poster": {
+        "file": "menu.webp",
+        "time": 13.25,
+        "width": 1280,
+        "height": 720
+      },
+      "notRendered": [
+        "Game-only interaction/text controls",
+        "ParticleSystem emitters",
+        "Non-UI mesh effects"
+      ],
+      "files": [
+        {
+          "file": "menu.webp",
+          "bytes": 89358,
+          "sha256": "a9a6774f7edf473d951a84f897182a0e3e96560409158db632ad262f63279b50"
+        },
+        {
+          "file": "scene.json",
+          "bytes": 67484,
+          "sha256": "27abff12a7062b72d4bbb23ef5ff21626fafeb6f5b2679a1b82aee7ad48f8969"
+        },
+        {
+          "file": "texture-0.webp",
+          "bytes": 46,
+          "sha256": "8851506bce47aaf053b9aaeb85850dbcc84c20ddec94e2ff4e323e00babd9cdd"
+        },
+        {
+          "file": "texture-1.webp",
+          "bytes": 6342,
+          "sha256": "cb9271eb09e11c9f9515e8c488a8daa5fb0c41d867afc4d3d9eb49bf7dcb41df"
+        },
+        {
+          "file": "texture-10.webp",
+          "bytes": 25212,
+          "sha256": "0e965ec4f736ba70dd02571d6bd611158b21095e4376e93022dbd75e9e136851"
+        },
+        {
+          "file": "texture-11.webp",
+          "bytes": 14020,
+          "sha256": "de97117da0525e77a13282adef48507237b4ac29237cf45292c9c1f6e5960f60"
+        },
+        {
+          "file": "texture-12.webp",
+          "bytes": 5368,
+          "sha256": "d0a7bc25aa80106795d46467be320dbb1275417316b9294bd728d501d419da36"
+        },
+        {
+          "file": "texture-13.webp",
+          "bytes": 8048,
+          "sha256": "d1a5d1617b617722750336030d27ec8f46fc718d5a03d3daf828e4b90609773c"
+        },
+        {
+          "file": "texture-14.webp",
+          "bytes": 40390,
+          "sha256": "96115894c71985e3526f6eb92a054e44087d93503c37c1c219e62bdce0b1c6d3"
+        },
+        {
+          "file": "texture-15.webp",
+          "bytes": 40378,
+          "sha256": "6e74fead14cf7be1ec304ec277fb688447901353eaeefb49c00d66da3b32ed60"
+        },
+        {
+          "file": "texture-2.webp",
+          "bytes": 49320,
+          "sha256": "3372ca9461ba1ed080529064c97b8163cb3847f0e050ef6f5d9fe597e550d90f"
+        },
+        {
+          "file": "texture-3.webp",
+          "bytes": 105584,
+          "sha256": "1e50b629d8082f7b5d355093dc44d9232c733a15e53bdfed7d2b4b2e25f4c607"
+        },
+        {
+          "file": "texture-4.webp",
+          "bytes": 5688,
+          "sha256": "9af8edf8871a561db286be45d85ef9fbd5b97be56b09596a5ce4ce1a8add4c16"
+        },
+        {
+          "file": "texture-5.webp",
+          "bytes": 109568,
+          "sha256": "4887b0bdbb0bd104cd16a362a74331d7afd48c5be324766d968751246027c055"
+        },
+        {
+          "file": "texture-6.webp",
+          "bytes": 31386,
+          "sha256": "2b9b80eddfa0180266a1202795d14597d5387174de23982897fda272886bd75c"
+        },
+        {
+          "file": "texture-7.webp",
+          "bytes": 46,
+          "sha256": "4f83043c229dab6b8a64520eb52fb807e444cc8649761ce0dfb0b62e7f146ec4"
+        },
+        {
+          "file": "texture-8.webp",
+          "bytes": 6810,
+          "sha256": "b1d63b4b9d30168e82365f78624192dc119e4e993b7c8ef486696a593f623d18"
+        },
+        {
+          "file": "texture-9.webp",
+          "bytes": 47204,
+          "sha256": "bd171217edeb913b7a5c4b69fcc18bfd58d3357498159201c4573f041ae14098"
+        }
+      ]
+    },
+    {
       "folder": "en/act33sre/167ffcd04f3d",
       "reviewed": true,
       "source": "events/en/act33sre/167ffcd04f3d/asset.json",
