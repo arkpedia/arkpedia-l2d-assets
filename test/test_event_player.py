@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from event_player_manifest import mp3_duration
-from build_event_player import ARCHIVE, Builder, animator_clip_owner, apply_static_envelope
+from build_event_player import ARCHIVE, Builder, animator_clip_owner, apply_static_envelope, legacy_clip_owner
 
 
 class EventPlayerTest(unittest.TestCase):
@@ -25,6 +25,28 @@ class EventPlayerTest(unittest.TestCase):
         self.assertEqual(Builder.keys(keys), [[.25, 7, None, None, 3, .15, .7]])
         self.assertEqual(Builder.keys([{'time': 0, 'value': {'x': 2}, 'inSlope': {'x': 3},
                                        'outSlope': {'x': 4}}], 'x'), [[0, 2, 3, 4, 0, 1/3, 1/3]])
+
+    def test_selects_an_exact_local_legacy_owner(self):
+        def pointer(path_id, file_id=0):
+            return {'m_FileID': file_id, 'm_PathID': path_id}
+
+        day = {'m_GameObject': pointer(1), 'm_Animations': [pointer(7)]}
+        night = {'m_GameObject': pointer(2), 'm_Animations': [pointer(7)]}
+        external_clip = {'m_GameObject': pointer(2), 'm_Animations': [pointer(7, file_id=1)]}
+        objects = {
+            '1': ('GameObject', {'m_Name': 'day'}),
+            '2': ('GameObject', {'m_Name': 'night'}),
+            '3': ('Animation', day),
+            '4': ('Animation', night),
+            '5': ('Animation', external_clip),
+        }
+        self.assertIs(legacy_clip_owner(objects, '7', 'day'), day)
+        self.assertIs(legacy_clip_owner(objects, '7', 'night'), night)
+        with self.assertRaisesRegex(ValueError, 'one local Animation owner'):
+            legacy_clip_owner(objects, '7', 'missing')
+        objects['6'] = ('Animation', night)
+        with self.assertRaisesRegex(ValueError, 'one local Animation owner'):
+            legacy_clip_owner(objects, '7', 'night')
 
     def test_animator_override_uses_the_effective_local_clip(self):
         def pointer(path_id, file_id=0):

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "server": "en",
+  "activityId": "shaders",
+  "status": "source-recovered",
+  "role": "shared",
+  "browserPlayable": false,
+  "source": {
+    "server": "en",
+    "resVersion": "25-01-09-10-23-26-04f82e",
+    "assetBase": "https://ark-us-static-online.yo-star.com/assetbundle/official",
+    "manifestUrl": "https://raw.githubusercontent.com/ArknightsAssets/NewAssets/db905d7106f76b431c0508a74b4d2d6087f2be47/hot_update_list-en.json",
+    "bundle": "[uc]shaders.ab",
+    "bundleMd5": "59c5c32d5d4e9082c5efde68bfc13907",
+    "manifestEntry": {
+      "name": "[uc]shaders.ab",
+      "hash": "cfd7c2d3c9b5b1388cd9af2f2af5ec88",
+      "md5": "59c5c32d5d4e9082c5efde68bfc13907",
+      "totalSize": 541656,
+      "abSize": 650062,
+      "cid": 3
+    },
+    "archiveUrl": "https://ark-us-static-online.yo-star.com/assetbundle/official/Android/assets/25-01-09-10-23-26-04f82e/%5Buc%5Dshaders.dat",
+    "archiveSha256": "8264f6eae2ad1d8f81d2606f71b59d9c3e3e32a393fff88e08b54b7269f55429",
+    "bundleSha256": "14093e8ef8bdb3aaf5a7e4d0ab84900de7f0773470483dfa39e3e98fcb5727e7"
+  },
+  "animations": [],
+  "textures": [],
+  "objectTypes": {
+    "AssetBundle": 1,
+    "CGProgram": 9,
+    "Shader": 147
+  },
+  "externalFiles": {
+    "CAB-47c9a9ff6538bcd3e786ee841e2ec484": [
+      "resources/unity_builtin_extra"
+    ]
+  },
+  "decodeErrors": [],
+  "files": [
+    {
+      "file": "animations.json.gz",
+      "bytes": 56,
+      "sha256": "be8a5e99dbe5dc66d73af090f64ef37e02d7e5b5966bb02af95fbe8a0da77b01"
+    },
+    {
+      "file": "bundle.dat",
+      "bytes": 541656,
+      "sha256": "8264f6eae2ad1d8f81d2606f71b59d9c3e3e32a393fff88e08b54b7269f55429"
+    },
+    {
+      "file": "scene.json.gz",
+      "bytes": 880710,
+      "sha256": "404d95bc25d9ebe450a97debc64d9a9dd59354fecba59d580b125eef1bc56ed7"
+    }
+  ]
+}

@@ -49,6 +49,19 @@ def local_path_id(pointer):
     return path_id if not pointer['m_FileID'] and path_id != '0' else None
 
 
+def legacy_clip_owner(objects, clip_id, owner_name):
+    owners = []
+    for kind, component in objects.values():
+        if kind != 'Animation' or clip_id not in map(local_path_id, component['m_Animations']):
+            continue
+        owner = objects.get(local_path_id(component['m_GameObject']))
+        if owner and owner[0] == 'GameObject' and owner[1]['m_Name'] == owner_name:
+            owners.append(component)
+    if len(owners) != 1:
+        raise ValueError(f'Legacy clip needs one local Animation owner named {owner_name!r}')
+    return owners[0]
+
+
 def animator_clip_owner(objects, clip_id):
     controllers = {key: {local_path_id(clip) for clip in controller['m_AnimationClips']}
                    for key, (kind, controller) in objects.items() if kind == 'AnimatorController'}
@@ -260,10 +273,14 @@ class Builder:
             self.material_ids[cache_key] = index
         return self.material_ids[cache_key]
 
-    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(), envelope_paths=()):
+    def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(), envelope_paths=(), legacy_owner=None):
         home = self.home
         clip_id, clip = next((k, d) for k, (kind, d) in home.objects.items() if kind == 'AnimationClip' and d['m_Name'] == clip_name)
-        if clip['m_Legacy']:
+        if legacy_owner is not None:
+            if not clip['m_Legacy']:
+                raise ValueError('The explicit legacy owner can only select a legacy clip')
+            component = legacy_clip_owner(home.objects, clip_id, legacy_owner)
+        elif clip['m_Legacy']:
             component = next(d for kind, d in home.objects.values() if kind == 'Animation' and any(str(r['m_PathID']) == clip_id for r in d['m_Animations']))
         else:
             component = animator_clip_owner(home.objects, clip_id)
@@ -511,6 +528,8 @@ class Builder:
                 'width': viewport[0], 'height': viewport[1], 'nodes': nodes, 'curves': curves, 'textures': self.textures, 'materials': self.materials, 'shaders': self.shaders}
         if envelopes:
             result['envelopePaths'] = sorted(envelopes)
+        if legacy_owner is not None:
+            result['legacyOwner'] = legacy_owner
         # Original archives remain lossless. Display-only RGB can use ordinary
         # image compression; alpha and shader masks/data must retain their values.
         from PIL import Image
@@ -555,12 +574,14 @@ def main():
     p.add_argument('--sound-bank')
     p.add_argument('--omit-path', action='append', default=[])
     p.add_argument('--loop-path', action='append', default=[], help='Review an always-active native legacy Animation autoplay loop at this path.')
+    p.add_argument('--legacy-owner', help='Select the exact local Animation GameObject name for a legacy clip with multiple owners.')
     p.add_argument('--envelope-path', action='append', default=[], help='Review a static native AspectRatioFitter in EnvelopeParent mode at this path.')
     args = p.parse_args()
     output = Path(args.out)
     output.mkdir(parents=True, exist_ok=True)
     b = Builder((ARCHIVE / args.asset).parent, output)
-    pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path, args.loop_path, args.envelope_path)
+    pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path,
+                   args.loop_path, args.envelope_path, args.legacy_owner)
     write(output / 'scene.json', pack)
     recovery.dependency_report()
     print(len(pack['nodes']), 'nodes;', len(pack['textures']), 'textures;', len(pack['shaders']), 'original shaders')

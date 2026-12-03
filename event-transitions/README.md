@@ -178,7 +178,7 @@ this source archive.
 
 ## Reviewed browser players
 
-`players/manifest.json` now seals 52 browser packs, including thirteen Global menus
+`players/manifest.json` now seals 54 browser packs, including fifteen Global menus
 and 39 CN menus. The reviewed set includes Thunder in the Azure
 Dream, A Flurry to the Flame's rerun, Act or Die's rerun, Ato's rerun, Till the
 Lands Become an Orange, and Yet Another Wave. It also contains Here A People Sows'
@@ -218,6 +218,12 @@ Both Exodus from the Pale Sea variants preserve the native channel-mask title
 effects and distressed blue logo composition. The CN original and EN rerun
 have separate artwork and their own verified source revisions. The EN rerun
 retains its native rerun lettering. Neither entrance has a serialized SFX cue.
+
+So Long, Adele's Global rerun retains its exact day and night entrance
+owners under one source bundle. Use `--legacy-owner` with the reviewed native
+prefab name when reproducing a scene. The native day/night switch table and
+both owner names are recorded in the review plan. Neither entrance has a
+serialized SFX cue.
 
 Twenty-five packs include original MP3 SFX at serialized animation cues.
 Flurry, Act or Die and Bolívar Diagnosed have no recovered serialized entrance SFX cue; no
