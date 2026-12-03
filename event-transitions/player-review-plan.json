@@ -1048,6 +1048,47 @@
       "status": "reviewed",
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "durationSeconds": 2.7333333492279053
+    },
+    {
+      "folder": "en/act27sre/bd6f36d0c595/night",
+      "source": "events/en/act27sre/bd6f36d0c595/asset.json",
+      "clip": "act27sre_entry_anim",
+      "legacyOwner": "panel_act27sre_entry_01",
+      "selectorSource": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/e1665d55ea3979ab38d23cf9c289a546ab170216/en/gamedata/excel/activity_table.json",
+      "nativeTimeWindows": [
+        "00:00–06:00",
+        "18:00–24:00"
+      ],
+      "omitPaths": [
+        "canvas_front/panel_left/btn_replicate",
+        "canvas_front/panel_left/btn_shop",
+        "canvas_front/panel_left/group_time",
+        "canvas_front/panel_right",
+        "canvas_front/panel_top_menu"
+      ],
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.25
+    },
+    {
+      "folder": "en/act27sre/bd6f36d0c595/day",
+      "source": "events/en/act27sre/bd6f36d0c595/asset.json",
+      "clip": "act27sre_entry_anim",
+      "legacyOwner": "panel_act27sre_entry_02",
+      "selectorSource": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/e1665d55ea3979ab38d23cf9c289a546ab170216/en/gamedata/excel/activity_table.json",
+      "nativeTimeWindows": [
+        "06:00–18:00"
+      ],
+      "omitPaths": [
+        "canvas_front/panel_left/btn_replicate",
+        "canvas_front/panel_left/btn_shop",
+        "canvas_front/panel_left/group_time",
+        "canvas_front/panel_right",
+        "canvas_front/panel_top_menu"
+      ],
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.25
     }
   ],
   "deferred": [

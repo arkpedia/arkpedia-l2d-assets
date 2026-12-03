@@ -4312,6 +4312,51 @@
       ]
     },
     {
+      "asset": "events/en/act27sre/bd6f36d0c595/asset.json",
+      "dependencies": [
+        {
+          "fromFile": "CAB-d73a2b0406ac57a91393bc3b497334ab",
+          "fileId": 1,
+          "external": "archive:/cab-47c9a9ff6538bcd3e786ee841e2ec484/cab-47c9a9ff6538bcd3e786ee841e2ec484",
+          "recoveredSharedPacks": [
+            "shared/59c5c32d5d4e9082c5efde68bfc13907/asset.json"
+          ]
+        },
+        {
+          "fromFile": "CAB-d73a2b0406ac57a91393bc3b497334ab",
+          "fileId": 2,
+          "external": "archive:/cab-ac006900471089b3ed4825840754e3be/cab-ac006900471089b3ed4825840754e3be",
+          "recoveredSharedPacks": []
+        },
+        {
+          "fromFile": "CAB-d73a2b0406ac57a91393bc3b497334ab",
+          "fileId": 3,
+          "external": "archive:/cab-6ac369b085ebcca0735e4da7f7da64f9/cab-6ac369b085ebcca0735e4da7f7da64f9",
+          "recoveredSharedPacks": [
+            "shared/5375c7eb182f23674b32b5b5890b0c77/asset.json"
+          ]
+        },
+        {
+          "fromFile": "CAB-d73a2b0406ac57a91393bc3b497334ab",
+          "fileId": 4,
+          "external": "resources/unity_builtin_extra",
+          "recoveredSharedPacks": []
+        },
+        {
+          "fromFile": "CAB-d73a2b0406ac57a91393bc3b497334ab",
+          "fileId": 5,
+          "external": "archive:/cab-580061e156ea5e60815bbe6b768da65c/cab-580061e156ea5e60815bbe6b768da65c",
+          "recoveredSharedPacks": []
+        },
+        {
+          "fromFile": "CAB-d73a2b0406ac57a91393bc3b497334ab",
+          "fileId": 6,
+          "external": "archive:/cab-baade24d97ec2efc1350b433bb5e277a/cab-baade24d97ec2efc1350b433bb5e277a",
+          "recoveredSharedPacks": []
+        }
+      ]
+    },
+    {
       "asset": "events/en/act2autochess/f880921e343e/asset.json",
       "dependencies": [
         {

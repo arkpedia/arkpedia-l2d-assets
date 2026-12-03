@@ -470,6 +470,15 @@
       ]
     },
     {
+      "server": "en",
+      "activityId": "common",
+      "bundle": "arts/ui/[uc]common.ab",
+      "asset": "shared/5375c7eb182f23674b32b5b5890b0c77/asset.json",
+      "externalFiles": [
+        "CAB-6ac369b085ebcca0735e4da7f7da64f9"
+      ]
+    },
+    {
       "server": "cn",
       "activityId": "act41side",
       "bundle": "audio/custom_se/act41side.ab",
@@ -528,6 +537,15 @@
       "activityId": "shaders",
       "bundle": "[uc]shaders.ab",
       "asset": "shared/594da49112d94c750b884fbeb179fc55/asset.json",
+      "externalFiles": [
+        "CAB-47c9a9ff6538bcd3e786ee841e2ec484"
+      ]
+    },
+    {
+      "server": "en",
+      "activityId": "shaders",
+      "bundle": "[uc]shaders.ab",
+      "asset": "shared/59c5c32d5d4e9082c5efde68bfc13907/asset.json",
       "externalFiles": [
         "CAB-47c9a9ff6538bcd3e786ee841e2ec484"
       ]
@@ -3080,6 +3098,24 @@
       "md5": "493069aa6abbdbc1a932930612df18cc",
       "status": "recovered",
       "asset": "shared/493069aa6abbdbc1a932930612df18cc/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "en",
+      "activityId": "common",
+      "bundle": "arts/ui/[uc]common.ab",
+      "md5": "5375c7eb182f23674b32b5b5890b0c77",
+      "status": "recovered",
+      "asset": "shared/5375c7eb182f23674b32b5b5890b0c77/asset.json",
+      "candidates": []
+    },
+    {
+      "server": "en",
+      "activityId": "shaders",
+      "bundle": "[uc]shaders.ab",
+      "md5": "59c5c32d5d4e9082c5efde68bfc13907",
+      "status": "recovered",
+      "asset": "shared/59c5c32d5d4e9082c5efde68bfc13907/asset.json",
       "candidates": []
     }
   ]

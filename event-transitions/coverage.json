@@ -2285,6 +2285,20 @@
     },
     {
       "server": "en",
+      "activityId": "act27sre",
+      "bundle": "activity/[uc]act27sre.ab",
+      "md5": "bd6f36d0c5953906f27feacd1373c2f3",
+      "status": "recovered",
+      "asset": "events/en/act27sre/bd6f36d0c595/asset.json",
+      "candidates": [
+        "act27sre_entry_grocery_night_open_intro",
+        "act27sre_entry_grocery_day_open_intro",
+        "act27sre_entry_anim",
+        "act27side_entry_trackpoint"
+      ]
+    },
+    {
+      "server": "en",
       "activityId": "act2access",
       "bundle": "activity/[uc]act2access.ab",
       "md5": "0b5908af75ed5e7bebc24015c53fe91a",

@@ -1312,6 +1312,21 @@
     },
     {
       "server": "en",
+      "activityId": "act27sre",
+      "name": "So Long, Adele: Home Away From Home - Retrospection",
+      "activityType": "TYPE_ACT27SIDE",
+      "isReplicate": true,
+      "asset": "events/en/act27sre/bd6f36d0c595/asset.json",
+      "status": "source-recovered",
+      "candidates": [
+        "act27sre_entry_grocery_night_open_intro",
+        "act27sre_entry_grocery_day_open_intro",
+        "act27sre_entry_anim",
+        "act27side_entry_trackpoint"
+      ]
+    },
+    {
+      "server": "en",
       "activityId": "act2autochess",
       "name": "Stronghold Protocol: Alliance",
       "activityType": "AUTOCHESS_SEASON",
