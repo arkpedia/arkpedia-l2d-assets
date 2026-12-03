@@ -1266,6 +1266,28 @@
       "durationSeconds": 2.0166666507720947,
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "status": "reviewed"
+    },
+    {
+      "folder": "en/act4mainss/ca4e7d5efc43",
+      "source": "events/en/act4mainss/ca4e7d5efc43/asset.json",
+      "clip": "act4mainss_entry_01",
+      "concurrentClip": "act4mainss_entry_kv_01_loop",
+      "materialImagePaths": [
+        "group_bkg/container_main/container_move/sunshine/shine",
+        "group_bkg/container_main/container_move/sunshine/shine/glow",
+        "group_bkg/container_main/container_move/sunshine/shine/shine_02"
+      ],
+      "anchoredCompanionPaths": [
+        "group_bkg/container_main/container_move"
+      ],
+      "omitPaths": [
+        "group_left/group_time",
+        "panel_front_ui",
+        "panel_topmenu"
+      ],
+      "durationSeconds": 12.483333587646484,
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "status": "reviewed"
     }
   ],
   "deferred": [

@@ -276,7 +276,7 @@ class Builder:
 
     def build(self, clip_name, sound_event=None, sound_name=None, sound_bank=None, omit_paths=(), loop_paths=(),
               envelope_paths=(), legacy_owner=None, concurrent_clip=None, *, sound_cues=(), portrait_fit=None,
-              spine_paths=()):
+              spine_paths=(), material_image_paths=(), anchored_companion_paths=()):
         home = self.home
         clip_id, clip = next((k, d) for k, (kind, d) in home.objects.items() if kind == 'AnimationClip' and d['m_Name'] == clip_name)
         if legacy_owner is not None:
@@ -292,6 +292,7 @@ class Builder:
         nodes, paths, bindings, local_positions = [], {}, {}, {}
         autoplay, envelopes = {}, {}
         spine_graphics = {}
+        material_images = set()
         def visit(go_id, parent, path):
             go = home.objects[go_id][1]
             if path:
@@ -396,10 +397,26 @@ class Builder:
                             border = [s['m_Border'][c] for c in 'xyzw']
                         else:
                             tex, rect, offset, sprite_size, border = None, {'x': 0, 'y': 0, 'width': 1, 'height': 1}, {'x': 0, 'y': 0}, [1, 1], [0, 0, 0, 0]
+                    material = self.material(home, data['m_Material'])
+                    if path in material_image_paths:
+                        # With no active sprite, Unity's Image uses the
+                        # assigned material's main texture and a full UV quad.
+                        if (tex is not None or material is None or 'm_Sprite' not in data
+                                or str(data['m_Sprite']['m_PathID']) != '0' or data.get('m_Type',0) != 0
+                                or path in material_images):
+                            raise ValueError(f'Unsupported material-backed Image at {path}')
+                        tex = self.materials[material]['textures'].get('_MainTex')
+                        if tex is None:
+                            raise ValueError(f'No native material main texture at {path}')
+                        dimensions = self.textures[tex]
+                        width, height = dimensions['width'], dimensions['height']
+                        rect = {'x': 0, 'y': 0, 'width': width, 'height': height}
+                        sprite_size = [width, height]
+                        material_images.add(path)
                     n['image'] = {'texture': tex, 'rect': rect,
                                   'offset': offset, 'spriteSize': sprite_size,
                                   'border': border, 'color': [data['m_Color'][c] for c in 'rgba'],
-                                  'material': self.material(home, data['m_Material']),
+                                  'material': material,
                                   'type': data.get('m_Type', 0), 'preserveAspect': bool(data.get('m_PreserveAspect', False)),
                                   'fill': data.get('m_FillAmount', 1), 'fillMethod': data.get('m_FillMethod', 4), 'clockwise': bool(data.get('m_FillClockwise', False)), 'origin': data.get('m_FillOrigin', 0),
                                   'rotated': bool(sprite and sprite['rotate'])}
@@ -468,7 +485,7 @@ class Builder:
                     curves.append({'node': node, 'property': prop, 'keys': keys})
             if offset != len(channels):
                 raise ValueError('Unbound Mecanim channels')
-        def append_legacy(legacy_clip, root_path='', period=None):
+        def append_legacy(legacy_clip, root_path='', period=None, anchored_paths=()):
             def scene_path(path):
                 return '/'.join(filter(None, (root_path, path)))
 
@@ -486,7 +503,12 @@ class Builder:
                 path, attribute = scene_path(c['path']), c['attribute']
                 if path not in paths or attribute in ('m_BlocksRaycasts', 'm_Interactable', 'm_RaycastTarget'):
                     continue
-                prop = bindings.get((path, attribute), fields.get(attribute))
+                if path in anchored_paths and attribute in ('m_LocalPosition.x', 'm_LocalPosition.y'):
+                    continue
+                if path in anchored_paths and attribute == 'm_LocalPosition.z':
+                    prop = 'z'
+                else:
+                    prop = bindings.get((path, attribute), fields.get(attribute))
                 if prop is None:
                     raise ValueError(f'Unknown curve property {attribute}')
                 node = paths[path]
@@ -529,6 +551,8 @@ class Builder:
             append_legacy(loop_clip, path, period)
             if not period or before == len(curves) or any((c['node'], c['property']) in existing for c in curves[before:]):
                 raise ValueError(f'Unsupported autoplay loop channels at {path}')
+        if anchored_companion_paths and concurrent_clip is None:
+            raise ValueError('Anchored axes require a verified concurrent clip')
         if concurrent_clip is not None:
             components = [home.objects[str(ref['component']['m_PathID'])][1]
                           for ref in home.objects[root_id][1]['m_Component']]
@@ -573,8 +597,24 @@ class Builder:
                 if not nodes[node]['active'] or (node, 'active') in existing:
                     raise ValueError('Native background track depends on dynamic activation')
                 node = nodes[node]['parent']
+            for path in anchored_companion_paths:
+                if not path.startswith(track_path + '/') or path not in paths:
+                    raise ValueError(f'No native companion RectTransform at {path}')
+                rect = nodes[paths[path]]
+                parent = nodes[rect['parent']]
+                if (rect['anchorMin'] != [.5, .5] or rect['anchorMax'] != [.5, .5]
+                        or parent['pivot'] != [.5, .5]):
+                    raise ValueError(f'Unsupported companion anchor layout at {path}')
+                relative_path = path.removeprefix(track_path + '/')
+                attributes = {curve['attribute'] for curve in track_clip['m_FloatCurves']
+                              if curve['path'] == relative_path and curve['classID'] == 224
+                              and curve['curve']['m_Curve']}
+                dual_axes = {'m_LocalPosition.x', 'm_LocalPosition.y', 'm_LocalPosition.z',
+                             'm_AnchoredPosition.x', 'm_AnchoredPosition.y'}
+                if not dual_axes <= attributes:
+                    raise ValueError(f'Expected native anchored and local coordinates at {path}')
             before = len(curves)
-            append_legacy(track_clip, track_path)
+            append_legacy(track_clip, track_path, anchored_paths=anchored_companion_paths)
             if len(curves) == before:
                 raise ValueError('Native background track has no visible channels')
             for curve in curves[before:]:
@@ -614,6 +654,12 @@ class Builder:
                 {**graphic, 'start': spine_start(nodes, curves, graphic['node'], result['duration'])}
                 for graphic in spine_graphics.values()
             ]
+        if material_image_paths:
+            if len(material_images) != len(material_image_paths):
+                raise ValueError('Expected every reviewed material-backed Image path')
+            result['materialImagePaths'] = sorted(material_images)
+        if anchored_companion_paths:
+            result['anchoredCompanionPaths'] = sorted(anchored_companion_paths)
         # Original archives remain lossless. Display-only RGB can use ordinary
         # image compression; alpha and shader masks/data must retain their values.
         from PIL import Image
@@ -680,6 +726,8 @@ def main():
     p.add_argument('--envelope-path', action='append', default=[], help='Review a static native AspectRatioFitter in EnvelopeParent mode at this path.')
     p.add_argument('--concurrent-clip', help='Controller-selected background clip active during the entrance.')
     p.add_argument('--spine-path', action='append', default=[], help='Review a single-atlas native Spine 3.8 SkeletonGraphic at this prefab path.')
+    p.add_argument('--material-image-path', action='append', default=[], help='Review an Image using its native material texture without a Sprite.')
+    p.add_argument('--anchored-companion-path', action='append', default=[], help='Review a centered RectTransform using authored anchored X/Y and local Z.')
     args = p.parse_args()
     if args.sound_cue and any((args.sound_event, args.sound_name, args.sound_bank)):
         p.error('--sound-cue cannot be combined with the legacy sound options')
@@ -688,7 +736,8 @@ def main():
     b = Builder((ARCHIVE / args.asset).parent, output)
     pack = b.build(args.clip, args.sound_event, args.sound_name, args.sound_bank, args.omit_path,
                    args.loop_path, args.envelope_path, args.legacy_owner, concurrent_clip=args.concurrent_clip,
-                   sound_cues=args.sound_cue, portrait_fit=args.portrait_fit, spine_paths=args.spine_path)
+                   sound_cues=args.sound_cue, portrait_fit=args.portrait_fit, spine_paths=args.spine_path,
+                   material_image_paths=args.material_image_path, anchored_companion_paths=args.anchored_companion_path)
     write(output / 'scene.json', pack)
     recovery.dependency_report()
     print(len(pack['nodes']), 'nodes;', len(pack['textures']), 'textures;', len(pack['shaders']), 'original shaders')
