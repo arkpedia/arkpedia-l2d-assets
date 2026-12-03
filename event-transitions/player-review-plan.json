@@ -1016,6 +1016,38 @@
       "status": "reviewed",
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "durationSeconds": 7.400000095367432
+    },
+    {
+      "folder": "cn/act39side/585249d333db",
+      "source": "events/cn/act39side/585249d333db/asset.json",
+      "clip": "act39side_stage_entry_anim",
+      "omitPaths": [
+        "panel_front_ui/btn_fav",
+        "panel_front_ui/btn_medal",
+        "panel_front_ui/group_time",
+        "panel_front_ui/panel_left",
+        "panel_front_ui/panel_right",
+        "panel_top_menu"
+      ],
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.7333333492279053
+    },
+    {
+      "folder": "en/act39sre/0f3ad433ab2c",
+      "source": "events/en/act39sre/0f3ad433ab2c/asset.json",
+      "clip": "act39side_stage_entry_anim",
+      "omitPaths": [
+        "panel_front_ui/btn_fav",
+        "panel_front_ui/btn_medal",
+        "panel_front_ui/group_time",
+        "panel_front_ui/panel_left",
+        "panel_front_ui/panel_right",
+        "panel_top_menu"
+      ],
+      "status": "reviewed",
+      "soundCueStatus": "no-serialized-entrance-cue-recovered",
+      "durationSeconds": 2.7333333492279053
     }
   ],
   "deferred": [
