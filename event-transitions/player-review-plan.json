@@ -1150,6 +1150,83 @@
       "status": "reviewed",
       "soundCueStatus": "no-serialized-entrance-cue-recovered",
       "durationSeconds": 2.4833333492279053
+    },
+    {
+      "folder": "cn/act38side/735627373ad3",
+      "source": "events/cn/act38side/735627373ad3/asset.json",
+      "clip": "act38side_entry_stage_entry",
+      "omitPaths": [
+        "panel_front_ui/btn_fireworks",
+        "panel_front_ui/group_main_btns",
+        "panel_front_ui/group_title_time/group_time",
+        "panel_front_ui/group_upper_right",
+        "panel_front_ui/panel_topmenu"
+      ],
+      "sounds": [
+        {
+          "file": "entrance-1.mp3",
+          "encoding": "mp3-192k",
+          "sourceDecodedSha256": "debc7643e495d59142777f32d1c40a6b17f6d26b0ee57bf88cd799f8ede69fcc",
+          "offset": 0.0,
+          "duration": 3.472104072570801,
+          "originalName": "act38side_g_ui_loadwolf",
+          "originalCue": "ON_ACT38SIDE_LOADWOLF",
+          "source": "shared/e413d476111a822634d114aa93499bc5/asset.json"
+        },
+        {
+          "file": "entrance-2.mp3",
+          "encoding": "mp3-192k",
+          "sourceDecodedSha256": "19479607c038dcbed9e185e6a4770d2477c02d83e7c5d4d60a6fe095d8482bde",
+          "offset": 0.1666666716337204,
+          "duration": 2.5416667461395264,
+          "originalName": "act38side_g_ui_loadwolflaugh",
+          "originalCue": "ON_ACT38SIDE_LOADWOLFLAUGH",
+          "source": "shared/e413d476111a822634d114aa93499bc5/asset.json"
+        }
+      ],
+      "portraitFit": "contain",
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-first-open-cues",
+      "durationSeconds": 4.0
+    },
+    {
+      "folder": "en/act38sre/c12b80399d84",
+      "source": "events/en/act38sre/c12b80399d84/asset.json",
+      "clip": "act38side_entry_stage_entry",
+      "omitPaths": [
+        "panel_front_ui/btn_fireworks",
+        "panel_front_ui/group_main_btns",
+        "panel_front_ui/group_title_time/group_time",
+        "panel_front_ui/group_upper_right",
+        "panel_front_ui/panel_top_left",
+        "panel_front_ui/panel_topmenu"
+      ],
+      "sounds": [
+        {
+          "file": "entrance-1.mp3",
+          "encoding": "mp3-192k",
+          "sourceDecodedSha256": "0e3147fd5165b3fecc343ee7cbcf80a13ba030cb91b2ad7da81316c909473cca",
+          "offset": 0.0,
+          "duration": 3.472104072570801,
+          "originalName": "act38side_g_ui_loadwolf",
+          "originalCue": "ON_ACT38SIDE_LOADWOLF",
+          "source": "shared/3960c5802e103cc7862fd85f7406cea1/asset.json"
+        },
+        {
+          "file": "entrance-2.mp3",
+          "encoding": "mp3-192k",
+          "sourceDecodedSha256": "6ef0c57463c674963fe3b92621051d5beb06878b5b31da8caac69bb7f4a6dffb",
+          "offset": 0.1666666716337204,
+          "duration": 2.5416667461395264,
+          "originalName": "act38side_g_ui_loadwolflaugh",
+          "originalCue": "ON_ACT38SIDE_LOADWOLFLAUGH",
+          "source": "shared/3960c5802e103cc7862fd85f7406cea1/asset.json"
+        }
+      ],
+      "portraitFit": "contain",
+      "status": "reviewed",
+      "soundCueStatus": "verified-serialized-first-open-cues",
+      "durationSeconds": 4.0
     }
   ],
   "deferred": [
