@@ -6,3 +6,5 @@
 *.json -text
 *.dat binary
 *.gz binary
+event-transitions/players/**/spine-*.skel.json binary
+event-transitions/players/**/spine-*.atlas.txt binary
