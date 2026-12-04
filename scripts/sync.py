@@ -360,13 +360,16 @@ def load_shared_textures(asset_base: str, res_version: str, hot_update_list: dic
             log(f'  shared bundle {name} is not in the client list')
             return None
         cache = ROOT / '.cache' / 'shared' / f'{info.md5}.ab'
-        local = l2d.download_name(name)
+        candidates = [l2d.download_name(info.bundle)]
+        base_local = l2d.download_name(name)
+        if base_local not in candidates:
+            candidates.append(base_local)
         if cache.exists():
             data = l2d.verify_bundle(cache.read_bytes(), info)
-        elif bundles is not None and (bundles / local.replace('.dat', '.ab')).exists():
-            data = l2d.verify_bundle((bundles / local.replace('.dat', '.ab')).read_bytes(), info)
-        elif bundles is not None and (bundles / local).exists():
-            data = l2d.unpack_dat((bundles / local).read_bytes(), info)
+        elif bundles is not None and (ab_file := next((bundles / c.replace('.dat', '.ab') for c in candidates if (bundles / c.replace('.dat', '.ab')).exists()), None)) is not None:
+            data = l2d.verify_bundle(ab_file.read_bytes(), info)
+        elif bundles is not None and (dat_file := next((bundles / c for c in candidates if (bundles / c).exists()), None)) is not None:
+            data = l2d.unpack_dat(dat_file.read_bytes(), info)
         else:
             time.sleep(pause)
             url = l2d.download_url(asset_base, PLATFORM, res_version, info.bundle)
@@ -458,13 +461,15 @@ def load_shaders(asset_base: str, res_version: str, hot_update_list: dict, bundl
     if info is None:
         raise l2d.SyncError(f'The client list has no {l2d.SHADER_BUNDLE}; layers cannot name their shaders')
     cache = ROOT / '.cache' / 'shared' / f'{info.md5}.ab'
+    ab_candidates = [info.bundle] if info.bundle == l2d.SHADER_BUNDLE else [info.bundle, l2d.SHADER_BUNDLE]
+    dat_candidates = [l2d.download_name(b) for b in ab_candidates]
     data = None
     if cache.exists():
         data = l2d.verify_bundle(cache.read_bytes(), info)
-    elif bundles is not None and (bundles / l2d.SHADER_BUNDLE).exists():
-        data = l2d.verify_bundle((bundles / l2d.SHADER_BUNDLE).read_bytes(), info)
-    elif bundles is not None and (bundles / l2d.download_name(l2d.SHADER_BUNDLE)).exists():
-        data = l2d.unpack_dat((bundles / l2d.download_name(l2d.SHADER_BUNDLE)).read_bytes(), info)
+    elif bundles is not None and (ab_file := next((bundles / b for b in ab_candidates if (bundles / b).exists()), None)) is not None:
+        data = l2d.verify_bundle(ab_file.read_bytes(), info)
+    elif bundles is not None and (dat_file := next((bundles / d for d in dat_candidates if (bundles / d).exists()), None)) is not None:
+        data = l2d.unpack_dat(dat_file.read_bytes(), info)
     else:
         url = l2d.download_url(asset_base, PLATFORM, res_version, info.bundle)
         log(f'Shared shaders <- {url}')

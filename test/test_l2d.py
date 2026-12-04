@@ -47,6 +47,8 @@ class Naming(unittest.TestCase):
         # The shared shader bundle's brackets are percent-encoded, as the CDN expects.
         self.assertEqual(l2d.download_url('https://cdn.example/a', 'Android', 'r', l2d.SHADER_BUNDLE),
                          'https://cdn.example/a/Android/assets/r/%5Buc%5Dshaders.dat')
+        self.assertEqual(l2d.download_url('https://cdn.example/a', 'Android', 'r', '[uc]shaders.e9507f.ab'),
+                         'https://cdn.example/a/Android/assets/r/%5Buc%5Dshaders.e9507f.dat')
 
     def test_shared_bundle_comes_from_the_list(self):
         listing = {'abInfos': [{'name': '[uc]shaders.ab', 'md5': 'BB6EF923F727530ACBCE13830F54500A', 'totalSize': 734409, 'abSize': 927045}]}
@@ -55,6 +57,27 @@ class Naming(unittest.TestCase):
         self.assertIsNone(l2d.shared_bundle(listing, 'shaders/other.ab'))
         with self.assertRaises(l2d.SyncError):
             l2d.shared_bundle({'abInfos': [{'name': '[uc]shaders.ab', 'md5': 'x'}]}, '[uc]shaders.ab')
+
+    def test_shared_bundle_matches_cn_content_hashed_names(self):
+        cn_listing = {'abInfos': [
+            {'name': '[uc]shaders.e9507f.ab', 'md5': '72c1d12680865806ef3367cc7ae8ba64', 'totalSize': 1010519, 'abSize': 1286301},
+            {'name': 'refs/fx/texture/flow.f40408.ab', 'md5': 'a' * 32, 'totalSize': 11436767, 'abSize': 12000000},
+        ]}
+        self.assertEqual(l2d.shared_bundle(cn_listing, '[uc]shaders.ab'),
+                         l2d.SharedBundle('[uc]shaders.e9507f.ab', '72c1d12680865806ef3367cc7ae8ba64', 1010519, 1286301))
+        self.assertEqual(l2d.shared_bundle(cn_listing, 'refs/fx/texture/flow.ab'),
+                         l2d.SharedBundle('refs/fx/texture/flow.f40408.ab', 'a' * 32, 11436767, 12000000))
+        exact_and_hashed = {'abInfos': [
+            cn_listing['abInfos'][0],
+            {'name': '[uc]shaders.ab', 'md5': 'b' * 32, 'totalSize': 1, 'abSize': 2},
+        ]}
+        self.assertEqual(l2d.shared_bundle(exact_and_hashed, '[uc]shaders.ab').bundle, '[uc]shaders.ab')
+        ambiguous = {'abInfos': [
+            cn_listing['abInfos'][0],
+            {'name': '[uc]shaders.deadbe.ab', 'md5': 'c' * 32, 'totalSize': 1, 'abSize': 2},
+        ]}
+        with self.assertRaises(l2d.SyncError):
+            l2d.shared_bundle(ambiguous, '[uc]shaders.ab')
 
 
 class Planning(unittest.TestCase):
