@@ -151,14 +151,32 @@ class SharedBundle:
 
 
 def shared_bundle(hot_update_list: dict, name: str) -> SharedBundle | None:
-    """A shared bundle the client list carries (by name, case-insensitive), or None."""
+    """A shared bundle the client list carries (exact or 6-hex content-hashed, case-insensitive), or None."""
+    target = name.lower()
+    hashed_re = re.compile(r'^' + re.escape(target[:-3]) + r'\.[0-9a-f]{6}\.ab$') if target.endswith('.ab') else None
+    exact = None
+    hashed = []
     for info in hot_update_list.get('abInfos', []):
-        if isinstance(info.get('name'), str) and info['name'].lower() == name.lower():
-            md5 = str(info.get('md5', '')).lower()
-            if not MD5_RE.match(md5):
-                raise SyncError(f'{name}: hot_update_list has no md5')
-            return SharedBundle(info['name'], md5, int(info.get('totalSize') or 0), int(info.get('abSize') or 0))
-    return None
+        entry_name = info.get('name')
+        if not isinstance(entry_name, str):
+            continue
+        lowered = entry_name.lower()
+        if lowered == target:
+            exact = info
+            break
+        if hashed_re is not None and hashed_re.match(lowered):
+            hashed.append(info)
+    if exact is None:
+        if len(hashed) > 1:
+            names = [entry['name'] for entry in hashed]
+            raise SyncError(f'{name}: multiple hashed bundles in hot_update_list: {names}')
+        exact = hashed[0] if hashed else None
+    if exact is None:
+        return None
+    md5 = str(exact.get('md5', '')).lower()
+    if not MD5_RE.match(md5):
+        raise SyncError(f'{name}: hot_update_list has no md5')
+    return SharedBundle(exact['name'], md5, int(exact.get('totalSize') or 0), int(exact.get('abSize') or 0))
 
 
 def failure_record(planned: Planned, code: str, res_version: str, error: str) -> dict:
