@@ -476,7 +476,7 @@ def entrance_details(staging: Path, entrance: l2d.DecodedEntrance, found: dict) 
     facts = entrance.controller
     start = found['animations']['Start']
     # To whichever comes later: the game ends most entrances before Start does, some after it.
-    camera = entrance.camera(max(start, facts.end or 0.0))
+    camera = entrance.camera(max(start, facts.end or 0.0), start)
     exported = entrance.layers(found['slots'], camera)
     log('  entrance ' + (f'ends at {facts.end}s (Start is {start}s)' if facts.end else f'has no end of its own (Start is {start}s)'))
     # An entrance that draws nothing but its skeleton has no layers file.

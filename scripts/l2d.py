@@ -689,9 +689,9 @@ class DecodedEntrance:
     page_info: list[dict]
     audio_wav: bytes | None  # the soundtrack as UnityPy exports it, None when the bundle has none
     audio_name: str | None
-    # The entrance's camera moves and full-screen fades, sampled over a given duration:
-    # entrance_camera.entrance_camera on this bundle's objects.
-    camera: Callable[[float], dict | None]
+    # The entrance's camera moves and full-screen fades, sampled over a given duration (the second number:
+    # how long the skeleton's animation is): entrance_camera.entrance_camera on this bundle's objects.
+    camera: Callable[[float, float], dict | None]
     controller: entrance_camera.Controller | None = None  # when the game ends it, what is behind it...
     # What the entrance prefab draws besides its skeleton (layers.export_layers), for the skeleton's slot
     # names and the camera `camera` gave (called first: its fades are then left out of the layers).
@@ -888,9 +888,9 @@ def decode_bundle(data: bytes, dyn_illust_id: str, dyn_entrance_id: str | None, 
         controller = entrance_camera.controller_facts(root_go, read_any)
         faded: set = set()
 
-        def camera(duration: float, root_go=root_go, skeleton_data=entrance_id) -> dict | None:
+        def camera(duration: float, start: float, root_go=root_go, skeleton_data=entrance_id) -> dict | None:
             try:
-                return entrance_camera.entrance_camera(root_go, skeleton_data, read_any, duration, faded)
+                return entrance_camera.entrance_camera(root_go, skeleton_data, read_any, duration, faded, start)
             except (entrance_camera.CameraError, KeyError, TypeError, ValueError, ArithmeticError) as error:
                 raise SyncError(f'Entrance camera of {dyn_entrance_id}: {error}') from error
 

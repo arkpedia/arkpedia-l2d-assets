@@ -563,7 +563,7 @@ def perspective(scene: _Scene, root_go: int) -> Perspective | None:
     return Perspective(transform, lambda t: transform_point(inverse(scene.world(root, t)), transform_point(scene.world(transform, t), (0.0, 0.0, 0.0))))
 
 
-def entrance_camera(root_go: int, skeleton_data: int, read, duration: float, faded: set | None = None) -> dict | None:
+def entrance_camera(root_go: int, skeleton_data: int, read, duration: float, faded: set | None = None, start: float | None = None) -> dict | None:
     """The camera (frames [t, centre x, centre y, visible height, roll] in skeleton units and
     degrees) and full-screen
     fades ([{color, keys: [[t, alpha]]}]) of an entrance, sampled at FPS over [0, duration].
@@ -571,8 +571,10 @@ def entrance_camera(root_go: int, skeleton_data: int, read, duration: float, fad
     `root_go` is the entrance prefab's root GameObject, `skeleton_data` the SkeletonDataAsset its
     skeleton plays. None when the prefab's controller names no camera; CameraError when it names
     one this cannot reproduce (a tilted or rolled camera, a camera outside the prefab...). `faded`
-    takes the GameObjects whose quads became `fades`, which the layers' export then leaves out.
+    takes the GameObjects whose quads became `fades`, which the layers' export then leaves out. `start`:
+    how long the skeleton's animation is, when `duration` is the entrance's later end.
     """
+    start = duration if start is None else start
     scene = _Scene(root_go, read)
     controller = _controller(scene, root_go)
     camera = _camera_tree(scene, controller)
@@ -635,7 +637,7 @@ def entrance_camera(root_go: int, skeleton_data: int, read, duration: float, fad
     frames, views = [], {}
     for t in times:
         position, height, roll = view(t)
-        views[t] = (position, height)
+        views[t] = (position, height, math.radians(roll))
         frames.append([t, position[0] / unit, position[1] / unit, height / unit, roll])
     frames = [[round(t, 3), round(cx, 1), round(cy, 1), round(h, 1), round(roll, 1)]
               for t, cx, cy, h, roll in decimate(frames, [CAMERA_TOLERANCE, CAMERA_TOLERANCE, CAMERA_TOLERANCE, ROLL_TOLERANCE])]
@@ -677,13 +679,21 @@ def entrance_camera(root_go: int, skeleton_data: int, read, duration: float, fad
         def covers_view(t: float) -> bool:
             """In front of the camera, not behind the skeleton (a background), and over the whole
             view, turned or not: a full-screen fade. Anything else is an effect, not drawn."""
-            position, height = views[t]
+            position, height, roll = views[t]
             to_skeleton = multiply(inverse(scene.world(skeleton_transform, t)), scene.world(transform, t))
             points = [transform_point(to_skeleton, corner) for corner in corners]
             xs, ys, zs = [p[0] for p in points], [p[1] for p in points], [p[2] for p in points]
-            reach = math.hypot(height * COVER_ASPECT, height) / 2
-            return (min(xs) <= position[0] - reach and max(xs) >= position[0] + reach
-                    and min(ys) <= position[1] - reach and max(ys) >= position[1] + reach
+            across, up = height * COVER_ASPECT / 2, height / 2
+            if t <= start:
+                # However the view turns: a quad only just wide enough is a texture over the view, not a fade
+                # (Mlynar's two patterned planes).
+                reach_x = reach_y = math.hypot(across, up)
+            else:
+                # The view has settled: its own box, along the skeleton's axes.
+                reach_x = across * abs(math.cos(roll)) + up * abs(math.sin(roll))
+                reach_y = across * abs(math.sin(roll)) + up * abs(math.cos(roll))
+            return (min(xs) <= position[0] - reach_x and max(xs) >= position[0] + reach_x
+                    and min(ys) <= position[1] - reach_y and max(ys) >= position[1] + reach_y
                     and min(zs) > position[2] and max(zs) <= 1e-3)
 
         keys, covers, strongest = [], True, (0.0, times[0])
