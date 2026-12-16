@@ -343,6 +343,53 @@ class RunLoop(unittest.TestCase):
         self.run_sync()
         self.assertEqual(self.downloads, [])
 
+    def test_an_older_entrance_is_exported_again_and_nothing_else(self):
+        # entranceVersion absent (0): the entrance gains its end, background and layers; its skeleton, page and
+        # soundtrack, and the illustration's own (current) layers, stay byte for byte.
+        from PIL import Image
+        self.payloads.pop(BROKEN)
+        self.set_bundles()
+        self.run_sync()
+        folder = next((self.root / 'models' / 'char_1044_hsgma2_2').iterdir())
+        kept = {'file': 'layers.json', 'bytes': 2, 'sha256': 'x'}
+        model = {'schemaVersion': 1, 'skinId': GOOD, 'entrance': {'skeleton': {'file': 'entrance.skel'}, 'camera': None, 'audio': {'file': 'entrance.mp3'}},
+                 'layers': kept, 'layersVersion': layers.LAYERS_VERSION, 'source': {'md5': hashlib.md5(self.payloads[GOOD]).hexdigest()},
+                 'playback': None, 'playbackVersion': 1}
+        (folder / 'model.json').write_text(json.dumps(model))
+        files = {'entrance.skel': b'SKEL', 'entrance.mp3': b'MP3', 'layers.json': b'{}', 'layer0.webp': b'illustration'}
+        for name, data in files.items():
+            (folder / name).write_bytes(data)
+        export = layers.LayerExport(
+            document={'schemaVersion': 1, 'textures': [{'file': 'layer0.webp', 'width': 2, 'height': 2, 'wrap': ['clamp', 'clamp'], 'opaque': [0, 0, 1, 1]}],
+                      'effectTextures': [], 'bounds': None, 'effectBounds': None, 'separators': [], 'draw': [{'layer': {}}, {'part': 0}],
+                      'omitted': {'particles': 0, 'trails': 0, 'skinned': 0, 'hidden': 0, 'holders': 0, 'custom': [], 'externalTexture': [], 'other': []}},
+            textures=[Image.new('RGBA', (2, 2), (255, 0, 0, 255))], texture_info=[],
+            counts={k: 0 for k in ('layers', 'effects', 'exact', 'static', 'animated', 'follow', 'only', 'states', 'parts')})
+        asked = []
+
+        def camera(duration, start):
+            asked.append((duration, start))
+            return {'frames': [[0, 0, 0, 800, 0]], 'fades': [], 'handover': None}
+        entrance = l2d.DecodedEntrance(b'', '', '', '', [], [], [], None, None, camera,
+                                       sync.l2d.entrance_camera.Controller(14.5, 2.0, None, [0.0, 0.0, 0.0], None, frozenset()), lambda slots, view: export)
+        decoded = l2d.Decoded(b'', '', 'prefab', '', '', [], [], entrance=entrance, layers=lambda slots: self.fail('the illustration is current'))
+        framed = {'bounds': {'x': 0, 'y': 0, 'width': 1, 'height': 1}, 'effectBounds': {'x': 0, 'y': 0, 'width': 2, 'height': 1}}
+        for owner, name, value in ((sync, 'inspect', lambda folder_, mode: framed if mode == 'entrance-layers' else {'slots': [], 'animations': {'Start': 11.667}}),
+                                   (l2d, 'decode_bundle', lambda *a, **k: decoded)):
+            self.addCleanup(setattr, owner, name, getattr(owner, name))
+            setattr(owner, name, value)
+        report = self.run_sync()
+        self.assertEqual((report['relayered'], asked), ([GOOD], [(14.5, 11.667)]))  # the camera runs to the later end
+        self.assertEqual({name: (folder / name).read_bytes() for name in files}, files)
+        self.assertEqual(sorted(p.name for p in (folder / 'entrance').iterdir()), ['layer0.webp', 'layers.json'])
+        written = json.loads((folder / 'model.json').read_text())
+        self.assertEqual((written['entranceVersion'], written['layers']), (sync.ENTRANCE_VERSION, kept))
+        self.assertEqual({k: written['entrance'][k] for k in ('end', 'voiceAt', 'background', 'maxAspect')},
+                         {'end': 14.5, 'voiceAt': 2.0, 'background': [0.0, 0.0, 0.0], 'maxAspect': None})
+        self.assertEqual((written['entrance']['layers']['file'], written['entrance']['audio']), ('entrance/layers.json', {'file': 'entrance.mp3'}))
+        self.downloads.clear()
+        self.assertEqual((self.run_sync()['relayered'], self.downloads), ([], []))
+
     # --- the CN client -------------------------------------------------------------------
 
     def with_cn_only(self):

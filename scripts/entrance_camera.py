@@ -8,7 +8,8 @@ material colour the same Animators fade (black or white `_TintColor`). This modu
 Mecanim clips (streamed, dense and constant curves, as AssetStudio reads them) and evaluates the
 whole transform chain, so the camera comes out in the skeleton's own coordinates: centre x, y and
 the visible height, over time. The site draws the entrance with that camera and the fades as
-overlays. Particle systems and other effects are not reproduced.
+overlays. What else the prefab draws (its backdrops, lights and particles) is exported by
+scripts/layers.py, which takes the controller's facts from here (`controller_facts`).
 
 Pure functions over typetrees (`read(path_id) -> (type name, typetree) | None`); unit tested in
 test/test_camera.py. Anything that cannot be decoded raises CameraError, so the sync fails the
@@ -20,6 +21,8 @@ import bisect
 import math
 import struct
 import zlib
+from dataclasses import dataclass
+from typing import Callable
 
 FPS = 30
 # Decimation: a sample is dropped when the straight line between its kept neighbours stays this
@@ -479,28 +482,105 @@ def _material_colour(scene: _Scene, renderer: int, property_hash: int) -> tuple[
     raise CameraError(f'A faded renderer animates a colour its materials do not have ({property_hash})')
 
 
-def entrance_camera(root_go: int, skeleton_data: int, read, duration: float) -> dict | None:
+@dataclass
+class Controller:
+    """What the entrance prefab's controller says besides its camera's moves, as it stores it.
+
+    `end` is its `_params.duration`: when the game leaves the entrance for the illustration. It is not the
+    length of the skeleton's Start, which runs on past it (Eyjafjalla's One More Story: 15.5 s against
+    12.4) or stops before it (Passenger's: 11.7 s against 14.5, the prefab's effects playing on). The
+    controller's own code is not in the bundles; that `end` is the hand-over is read off the 16 entrances:
+    drawn with their layers, 15 have their whole view in the hand-over colour by then, from 0.05 to 2.2 s
+    before it. The 16th (SilverAsh the Reignfrost's sale#20) does not cover its screen in what the export carries."""
+    end: float | None
+    voice_at: float | None  # `_params.charVoiceOffset`: when the operator's line starts
+    handover: list | None  # `_params.fadeColor`: the colour it hands over through
+    background: list | None  # the colour its camera clears to, behind everything the prefab draws
+    max_aspect: float | None  # the widest view it shows (black beyond it), or None: no limit
+    # The GameObjects it switches on when the entrance starts (`_effects`: saved switched off). One that comes
+    # later waits on its own `_delayTime` script.
+    effects: frozenset
+
+
+def _controller(scene: _Scene, root_go: int) -> dict:
+    return next((tree for kind, path_id in scene.components(root_go) if kind == 'MonoBehaviour'
+                 for tree in [scene.tree(path_id)] if '_mainCamera' in tree), {})
+
+
+def _rgb(colour) -> list | None:
+    return [round(min(1.0, max(0.0, float(colour[k]))), 3) for k in 'rgb'] if isinstance(colour, dict) else None
+
+
+def _camera_tree(scene: _Scene, controller: dict) -> dict | None:
+    """The Camera the controller names, or None when it names none."""
+    ref = (controller.get('_mainCamera') or {}).get('camera') or {}
+    if not ref.get('m_PathID'):
+        return None
+    if ref.get('m_FileID', 0) != 0:
+        raise CameraError('The entrance camera is in another file')
+    return scene.tree(ref['m_PathID'], 'Camera')
+
+
+def controller_facts(root_go: int, read) -> Controller:
+    """The controller on the entrance prefab's root (Controller)."""
+    scene = _Scene(root_go, read)
+    controller = _controller(scene, root_go)
+    params = controller.get('_params') or {}
+
+    def seconds(name: str) -> float | None:
+        value = params.get(name)
+        return round(float(value), 3) if isinstance(value, (int, float)) and math.isfinite(value) and value >= 0 else None
+    camera = _camera_tree(scene, controller)
+    background, max_aspect = None, None
+    if camera is not None:
+        background = _rgb(camera.get('m_BackGroundColor'))
+        for kind, path_id in scene.components(camera['m_GameObject']['m_PathID']):
+            tree = scene.tree(path_id)
+            if kind == 'MonoBehaviour' and tree.get('m_Enabled', 1) and isinstance(tree.get('_maxAspect'), (int, float)) and tree['_maxAspect'] > 0:
+                max_aspect = round(float(tree['_maxAspect']), 3)
+    effects = frozenset(ref['m_PathID'] for ref in controller.get('_effects') or []
+                        if isinstance(ref, dict) and ref.get('m_FileID', 0) == 0 and ref.get('m_PathID'))
+    return Controller(seconds('duration') or None, seconds('charVoiceOffset'), _rgb(params.get('fadeColor')), background, max_aspect, effects)
+
+
+@dataclass
+class Perspective:
+    """A perspective entrance camera (Lappland's Unruly Humbleness is the only one so far): `at(t)` is its position in the
+    skeleton object's space (Unity units, z negative: in front of the skeleton's plane). The site's view is
+    flat, so scripts/layers.py puts what lies off the skeleton's plane where the camera sees it on it."""
+    camera: int  # the camera's transform
+    at: Callable
+
+
+def perspective(scene: _Scene, root_go: int) -> Perspective | None:
+    """The entrance's camera when it is a perspective one, in `scene` (the exporter's own), else None."""
+    camera = _camera_tree(scene, _controller(scene, root_go))
+    if camera is None or camera.get('orthographic'):
+        return None
+    transform = scene.transform_of.get(camera['m_GameObject']['m_PathID'])
+    root = scene.transform_of[root_go]
+    if transform is None:
+        raise CameraError('The entrance camera is not inside the entrance prefab')
+    return Perspective(transform, lambda t: transform_point(inverse(scene.world(root, t)), transform_point(scene.world(transform, t), (0.0, 0.0, 0.0))))
+
+
+def entrance_camera(root_go: int, skeleton_data: int, read, duration: float, faded: set | None = None, start: float | None = None) -> dict | None:
     """The camera (frames [t, centre x, centre y, visible height, roll] in skeleton units and
     degrees) and full-screen
     fades ([{color, keys: [[t, alpha]]}]) of an entrance, sampled at FPS over [0, duration].
 
     `root_go` is the entrance prefab's root GameObject, `skeleton_data` the SkeletonDataAsset its
     skeleton plays. None when the prefab's controller names no camera; CameraError when it names
-    one this cannot reproduce (a tilted or rolled camera, a camera outside the prefab...).
+    one this cannot reproduce (a tilted or rolled camera, a camera outside the prefab...). `faded`
+    takes the GameObjects whose quads became `fades`, which the layers' export then leaves out. `start`:
+    how long the skeleton's animation is, when `duration` is the entrance's later end.
     """
+    start = duration if start is None else start
     scene = _Scene(root_go, read)
-    controller = None
-    for kind, path_id in scene.components(root_go):
-        if kind == 'MonoBehaviour':
-            tree = scene.tree(path_id)
-            if '_mainCamera' in tree:
-                controller = tree
-    camera_ref = ((controller or {}).get('_mainCamera') or {}).get('camera') or {}
-    if not camera_ref.get('m_PathID'):
+    controller = _controller(scene, root_go)
+    camera = _camera_tree(scene, controller)
+    if camera is None:
         return None
-    if camera_ref.get('m_FileID', 0) != 0:
-        raise CameraError('The entrance camera is in another file')
-    camera = scene.tree(camera_ref['m_PathID'], 'Camera')
     camera_transform = scene.transform_of.get(camera['m_GameObject']['m_PathID'])
     if camera_transform is None:
         raise CameraError('The entrance camera is not inside the entrance prefab')
@@ -558,15 +638,15 @@ def entrance_camera(root_go: int, skeleton_data: int, read, duration: float) -> 
     frames, views = [], {}
     for t in times:
         position, height, roll = view(t)
-        views[t] = (position, height)
+        views[t] = (position, height, math.radians(roll))
         frames.append([t, position[0] / unit, position[1] / unit, height / unit, roll])
     frames = [[round(t, 3), round(cx, 1), round(cy, 1), round(h, 1), round(roll, 1)]
               for t, cx, cy, h, roll in decimate(frames, [CAMERA_TOLERANCE, CAMERA_TOLERANCE, CAMERA_TOLERANCE, ROLL_TOLERANCE])]
 
     # Fades are taken only from the clips that drive the camera: their time is the entrance's
-    # (the camera shows the entrance from its first frame). Other effect objects are switched on by
-    # the controller's script at moments the data does not record (Lappland's Fugue turns its
-    # ending white-out on near the end; read from the start, it would whiten the whole entrance).
+    # (the camera shows the entrance from its first frame). A quad another clip fades is a layer of
+    # the prefab (scripts/layers.py), which waits for the `_delayTime` on its chain: Unruly Humbleness
+    # whites out 13.6 s in that way.
     camera_clips = {id(clip) for link in scene.chain(camera_transform) for attribute in (POSITION, ROTATION, EULER, SCALE)
                     for clip, _ in scene.transform_curves.get((link, attribute), [])}
     camera_clips |= {id(clip) for (target, type_id, _), entries in scene.float_curves.items()
@@ -600,13 +680,21 @@ def entrance_camera(root_go: int, skeleton_data: int, read, duration: float) -> 
         def covers_view(t: float) -> bool:
             """In front of the camera, not behind the skeleton (a background), and over the whole
             view, turned or not: a full-screen fade. Anything else is an effect, not drawn."""
-            position, height = views[t]
+            position, height, roll = views[t]
             to_skeleton = multiply(inverse(scene.world(skeleton_transform, t)), scene.world(transform, t))
             points = [transform_point(to_skeleton, corner) for corner in corners]
             xs, ys, zs = [p[0] for p in points], [p[1] for p in points], [p[2] for p in points]
-            reach = math.hypot(height * COVER_ASPECT, height) / 2
-            return (min(xs) <= position[0] - reach and max(xs) >= position[0] + reach
-                    and min(ys) <= position[1] - reach and max(ys) >= position[1] + reach
+            across, up = height * COVER_ASPECT / 2, height / 2
+            if t <= start:
+                # However the view turns: a quad only just wide enough is a texture over the view, not a fade
+                # (Mlynar's two patterned planes).
+                reach_x = reach_y = math.hypot(across, up)
+            else:
+                # The view has settled: its own box, along the skeleton's axes.
+                reach_x = across * abs(math.cos(roll)) + up * abs(math.sin(roll))
+                reach_y = across * abs(math.sin(roll)) + up * abs(math.cos(roll))
+            return (min(xs) <= position[0] - reach_x and max(xs) >= position[0] + reach_x
+                    and min(ys) <= position[1] - reach_y and max(ys) >= position[1] + reach_y
                     and min(zs) > position[2] and max(zs) <= 1e-3)
 
         keys, covers, strongest = [], True, (0.0, times[0])
@@ -628,10 +716,11 @@ def entrance_camera(root_go: int, skeleton_data: int, read, duration: float) -> 
         t_colour = strongest[1]
         rgb = [min(1.0, max(0.0, gain * scene.float_value(transform, RENDERER, property_hash | ((4 + c) << 28), t_colour, saved[c])))
                for c in range(3)]
+        if faded is not None:
+            faded.add(go)
         fades.append({'color': [round(v, 3) for v in rgb],
                       'keys': [[round(t, 3), round(a, 3)] for t, a in decimate(keys, [ALPHA_TOLERANCE])]})
     # The colour the entrance's controller hands over to the illustration through (_params.fadeColor:
     # white for most, black for some); the quads above already reach it on screen where they exist.
-    colour = ((controller or {}).get('_params') or {}).get('fadeColor')
-    handover = [round(min(1.0, max(0.0, float(colour[k]))), 3) for k in 'rgb'] if isinstance(colour, dict) else None
+    handover = _rgb((controller.get('_params') or {}).get('fadeColor'))
     return {'frames': frames, 'fades': fades, 'handover': handover}

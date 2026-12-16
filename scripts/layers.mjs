@@ -25,8 +25,9 @@ const keys = (value, wanted) => isObject(value) && Object.keys(value).length ===
 // The layers.json format model.json's layersVersion names (scripts/layers.py LAYERS_VERSION): 1, plain
 // layers only; 2, also effect entries, a plain layer's exact, effectTextures and effectBounds; 3, also
 // tilted entries (3D vertices and a 2x4 orthographic projection per frame), integrated scroll offsets
-// and Disturb2's animated parameters; 4, also the particle systems (PARTICLES_FROM).
-export const LAYERS_VERSION = 5;
+// and Disturb2's animated parameters; 4, also the particle systems (PARTICLES_FROM); 5, shared holder effects;
+// 6, a dissolve's `by` and the premultiplied particle blends.
+export const LAYERS_VERSION = 6;
 const SHADER_FAMILIES = new Set(['particle', 'noise']);
 const NOISE_MODES = new Set(['default', 'add', 'glow']);
 const MAP_KEYS = ['texture', 'st', 'speed', 'scroll'];
@@ -103,8 +104,14 @@ export function shaderShape(shader, label, count) {
   }
   if (!Array.isArray(shader.dissolve) || shader.dissolve.length > 2) throw new Error(`${label}: dissolve must be a list of up to 2`);
   shader.dissolve.forEach((map, i) => {
-    used.push(shaderMap(map, `${label} dissolve[${i}]`, count, ['fract', 'amount', 'border']));
+    // `by` (layersVersion 6, written only when set): 'vertexAlpha', the VertexColor Major dissolves, whose amount is
+    // 1 - the vertex alpha (the member holds 0 and nothing animates it). A reader that does not know it leaves the layer out.
+    const by = isObject(map) && Object.hasOwn(map, 'by');
+    used.push(shaderMap(map, `${label} dissolve[${i}]`, count, by ? ['fract', 'amount', 'border', 'by'] : ['fract', 'amount', 'border']));
     if (typeof map.fract !== 'boolean' || !finite(map.amount) || !finite(map.border) || !(map.border > 0)) throw new Error(`${label}: dissolve[${i}] needs fract, amount and a border > 0`);
+    if (by && (map.by !== 'vertexAlpha' || map.amount !== 0 || shader.animated?.includes(`dissolve.${i}.amount`))) {
+      throw new Error(`${label}: dissolve[${i}].by must be vertexAlpha, with amount 0 and no animated amount`);
+    }
   });
   if (shader.edge !== null && (!keys(shader.edge, ['color', 'pow', 'epsilon']) || !vec(shader.edge.color, 4) || !finite(shader.edge.pow) || typeof shader.edge.epsilon !== 'boolean')) {
     throw new Error(`${label}: edge must be null or { color, pow, epsilon }`);

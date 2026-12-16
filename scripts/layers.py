@@ -38,8 +38,11 @@ SCHEMA_VERSION = 1
 # 4: the prefab's particle systems (scripts/particles.py): layers.json's `particles` pointer (null when
 # no system is drawn) to layerParticles.json, its `{"particles": [...]}` draw runs and
 # omitted.particleReasons; every layers.json of 4 has the pointer (the validator holds it to that).
+# 5: shared holder effects grafted under their holders, default UVs. 6: more particle materials carried: the
+# plain ramp shaders (Ram/Add, Ram/AlphaBlend), the VertexColor Major dissolves (a dissolve with `by`) and the
+# premultiplied blends of a shader's Premultiply Alpha switch (`premultiplied`, `add-premultiplied`).
 # The sync re-exports the layers of a folder written by an older version (scripts/sync.py).
-LAYERS_VERSION = 5
+LAYERS_VERSION = 6
 FPS = 30
 # The built-in meshes in Unity's "unity default resources" (by path id): only the Quad is used by
 # drawable layers (the Plane appears 8 times, all left out).
@@ -72,6 +75,9 @@ UV_TOLERANCE = 0.0005
 EFFECT_TOLERANCE = 0.0005  # an effect's animated parameters (amounts, tilings, intensities)
 # An effect frames the view only where it shows over at least this share of its UVs at its first frame.
 VISIBLE_COVERAGE = 0.1
+# An entrance seen through a perspective camera: what stands at most this far (Unity units) off the skeleton's
+# plane is drawn on it (Lappland's Unruly Humbleness: its sparks, 0.14 off, seen from 1.4 to 13).
+OFF_PLANE = 0.2
 # Longest loop sampled: the clips of one layer loop with their own lengths; their common period is
 # sampled up to this many seconds.
 MAX_PERIOD = 60.0
@@ -453,7 +459,9 @@ def effect_look(m: Material, animated=frozenset(), *, custom) -> Look:
     main = m.textures.get('_MainTex') or {'tex': None, 'scale': [1, 1], 'offset': [0, 0]}
     prop = effect['color_property']
     default = m.shader.defaults.get(prop, 0.5)
-    color = list(m.colors.get(prop) or [default] * 4)
+    # `color`: what the shader multiplies by where it is not its colour property as it stands (a vertex-colour
+    # dissolve reads only _TintColor's alpha).
+    color = list(effect.get('color') or m.colors.get(prop) or [default] * 4)
     speed = (effect.get('main') or {}).get('speed') or [0.0, 0.0]
     # Nothing but the particle maths (Dissolve(CustomData) without its dissolve, say): a plain layer,
     # as long as its main texture is bound (an unbound one is Unity's white, which only effects draw).
@@ -700,8 +708,28 @@ def texture_alpha(image, classify) -> dict:
     return classify(image)
 
 
+@dataclass(frozen=True)
+class Entrance:
+    """What export_layers needs to know to export an entrance prefab rather than an illustration's
+    (entrance_camera.Controller has most of it)."""
+    # The GameObjects the controller switches on as the entrance starts (they are saved switched off).
+    effects: frozenset
+    # The GameObjects whose full-screen quads are model.json's `entrance.camera.fades` already.
+    faded: frozenset
+    # The tallest view its camera shows (skeleton units): what a particle's maxSize is a fraction of.
+    view_height: float
+
+
+def camera_script(fields: set) -> bool:
+    """A script of the entrance's camera, by its members: the post-processing layer and its volumes (a blur, a
+    lens: nothing the export carries) and the one that bars a screen wider than `_maxAspect`. Nothing it does
+    moves or colours what hangs under the camera."""
+    return {'volumeLayer', 'antialiasingMode'} <= fields or 'sharedProfile' in fields or fields == {'_maxAspect', '_backgroundColor'}
+
+
 class _Exporter:
-    def __init__(self, root_go: int, read, *, mesh_of, texture_of, classify_texture, external_of, shaders, slots, shared=None, particles: bool):
+    def __init__(self, root_go: int, read, *, mesh_of, texture_of, classify_texture, external_of, shaders, slots, shared=None, particles: bool,
+                 entrance: Entrance | None = None):
         # Holders are instantiated before the scene binds transforms and animator clips.
         if shared is not None and getattr(shared, 'prefab', None):
             from holders import graft_holders
@@ -721,6 +749,8 @@ class _Exporter:
         self.root = next(tr for tr, parent in self.scene.parent.items() if parent is None)
         self.order = list(self.scene.path)
         self.walk = {tr: i for i, tr in enumerate(self.order)}
+        self.entrance = entrance
+        self.perspective = ec.perspective(self.scene, root_go) if entrance is not None else None
         self.skeleton_component = None
         self.controller = {}
         self.parts_renderers = []
@@ -828,8 +858,12 @@ class _Exporter:
 
     def switched_links(self, tr) -> list:
         """The chain links whose own active flag counts: below the action group's root (the controller
-        switches the group itself with its animation)."""
+        switches the group itself with its animation), or below the entrance effect it is in (the controller
+        switches those on as the entrance starts)."""
         links = self.chain(tr)
+        if self.entrance is not None:
+            switched = next((i for i, link in enumerate(links) if self.scene.go_of[link] in self.entrance.effects), None)
+            return links if switched is None else links[switched + 1:]
         _, group = self.group(tr)
         return links[links.index(group) + 1:] if group is not None else links
 
@@ -850,6 +884,34 @@ class _Exporter:
 
     def moves(self, tr) -> bool:
         return any(self.scene.transform_curves.get((link, a)) for link in self.chain(tr) for a in (ec.POSITION, ec.ROTATION, ec.EULER, ec.SCALE))
+
+    # --- an entrance's perspective camera
+
+    def off_plane(self, tr) -> bool:
+        """Whether a perspective entrance camera sees tr off the skeleton's plane (more than OFF_PLANE from it at
+        some moment), where the site's flat view would draw it at the wrong size and place."""
+        if self.perspective is None:
+            return False
+        clips = self.camera_clips() + [clip for link in self.chain(tr) for a in (ec.POSITION, ec.ROTATION, ec.EULER, ec.SCALE)
+                                       for clip, _ in self.scene.transform_curves.get((link, a)) or []]
+        end = max(((clip.stop - clip.start) / clip.speed for clip in clips), default=0.0)
+        return any(abs(self.relative(self.scene, tr, i / FPS)[2][3]) > OFF_PLANE for i in range(int(math.ceil(end * FPS)) + 1))
+
+    def camera_clips(self) -> list:
+        return [clip for link in self.chain(self.perspective.camera) for a in (ec.POSITION, ec.ROTATION, ec.EULER, ec.SCALE)
+                for clip, _ in self.scene.transform_curves.get((link, a)) or []]
+
+    def seen(self, m, t: float):
+        """tr's matrix relative to the skeleton put where the perspective camera sees it on the skeleton's plane,
+        or None behind the camera. Exact for a mesh that faces the camera (checked: LayerError otherwise)."""
+        camera = self.perspective.at(t)
+        if abs(m[2][0]) > 1e-4 or abs(m[2][1]) > 1e-4:
+            raise LayerError("tilted off the skeleton's plane under a perspective camera")
+        distance = m[2][3] - camera[2]
+        if distance <= 0:
+            return None
+        k = -camera[2] / distance
+        return [[*(k * v for v in m[i][:3]), camera[i] + k * (m[i][3] - camera[i])] for i in (0, 1)] + [m[2]]
 
     # --- the skeleton's parts
 
@@ -916,7 +978,7 @@ class _Exporter:
                 if kind != 'MonoBehaviour' or not tree or not tree.get('m_Enabled', 1):
                     continue
                 fields = {k for k in tree if not k.startswith('m_')}
-                if 'boneName' in fields or frozenset(fields) in ignore:
+                if 'boneName' in fields or frozenset(fields) in ignore or (self.entrance is not None and camera_script(fields)):
                     continue
                 if fields == {'_delayTime'}:
                     # Shows its object this long after it is switched on (the action's start).
@@ -1029,6 +1091,8 @@ class _Exporter:
         for (target, type_id, attribute), entries in scene.float_curves.items():
             if target == tr and type_id == renderer_kind.binding:
                 note(entries)
+        if self.projected:
+            note([(clip, None) for clip in self.camera_clips()])
         return list(clips.values())
 
     def material_value(self, scene, tr, prop: str, component: int | None, t: float, default: float, renderer_kind: RendererKind) -> float:
@@ -1100,6 +1164,9 @@ class _Exporter:
         `static`. Sets self.tilted (the depth column reaches the screen) and self.dets (the signs of the
         frames' 3x3 determinants: Unity culls the other faces of a mirrored object)."""
         self.check_curves(scene, tr, look_, follower, material, renderer_kind)
+        self.projected = renderer_kind is MESH and self.off_plane(tr)
+        if self.projected and follower is not None:
+            raise LayerError("on a bone off the skeleton's plane under a perspective camera")
         clips = [] if static else self.clips_of(scene, tr, follower, renderer_kind)
         looping = [(c.stop - c.start) / c.speed for c in clips if c.loop and c.stop > c.start]
         once = [(c.stop - c.start) / c.speed for c in clips if not (c.loop and c.stop > c.start)]
@@ -1133,10 +1200,15 @@ class _Exporter:
             else:
                 m = self.relative(scene, tr, t)
                 factor = 1.0 / self.unit
+            behind = False
+            if self.projected:
+                flat = self.seen(m, t)
+                behind = flat is None
+                m = flat or m
             colour = [self.material_value(scene, tr, look_.color_property, c, t, look_.color[c], renderer_kind) for c in range(4)]
             opacity = self.material_value(scene, tr, '_Opacity', None, t, look_.opacity, renderer_kind) if opacity_animated else look_.opacity
             st = [self.material_value(scene, tr, '_MainTex_ST', c, t, st0[c], renderer_kind) for c in range(4)]
-            active = 1.0
+            active = 0.0 if behind else 1.0
             for link in switched:
                 static_flag = 1.0 if self.scene.tree(self.scene.go_of[link], 'GameObject').get('m_IsActive', 1) else 0.0
                 if scene.float_value(link, ec.GAMEOBJECT, ec.IS_ACTIVE, t, static_flag) < 0.5:
@@ -1352,7 +1424,11 @@ class _Exporter:
         if look_.blend not in ('alpha', 'add'):
             raise LayerError(f'blend {look_.blend}')
         if look_.texture is None and not look_.effect:
-            raise LayerError('no main texture')
+            if self.entrance is None:
+                raise LayerError('no main texture')
+            # A quad of one colour (an entrance's black or white screen): Unity's white, which only an effect
+            # entry can name.
+            look_ = replace(look_, effect=plain_effect(look_), approximated=None)
         if look_.texture is not None:
             self.texture_source(look_.texture)  # a texture in another bundle needs that bundle
         if not triangles or len(triangles) % 3:
@@ -1478,6 +1554,9 @@ class _Exporter:
             vertex_matrix = [below[0][0], below[0][1], below[0][2], below[1][0], below[1][1], below[1][2]]
         else:
             m = self.relative(self.scene, tr, 0.0)
+            m = self.seen(m, 0.0) if self.projected else m
+            if m is None:
+                raise LayerError('behind the perspective camera')
             points = [ec.transform_point(m, mesh['vertices'][v]) for v in used]
             if cull:
                 kept = []
@@ -1572,6 +1651,8 @@ class _Exporter:
                 r, g, b, a = main_tex(mu, mv)
                 alpha = a / 255 * colour[3]
                 for sample, d in dissolves:
+                    if d.get('by'):
+                        continue  # its amount is each vertex's alpha: taken as fully shown, the frame's outer bound
                     du, dv = u * d['st'][0] + d['st'][2], v * d['st'][1] + d['st'][3]
                     f = (sample(du, dv)[0] / 255 - d['amount'] + d['border'] * effects.dissolve_k(d['amount'])) / d['border']
                     alpha *= min(max(f, 0.0), 1.0)
@@ -1629,7 +1710,8 @@ class _Exporter:
                               'maps': [texture_map(m, anchor=r6(m['anchor']), intensity=r6(m['intensity'])) for m in distort['maps']],
                               'weight': texture_map(distort['weight']) if distort.get('weight') else None}
         for d in effect.get('dissolve') or []:
-            out['dissolve'].append(texture_map(d, fract=bool(d.get('fract')), amount=round(d['amount'], 6), border=round(d['border'], 6)))
+            out['dissolve'].append(texture_map(d, fract=bool(d.get('fract')), amount=round(d['amount'], 6), border=round(d['border'], 6),
+                                               **({'by': d['by']} if d.get('by') else {})))
         if effect.get('edge'):
             e = effect['edge']
             out['edge'] = {'color': r6(e['color']), 'pow': round(e['pow'], 6), 'epsilon': bool(e['epsilon'])}
@@ -1673,6 +1755,8 @@ class _Exporter:
                     self.omitted['skinned'] += 1
                 elif kind in ('SpriteRenderer', 'BillboardRenderer', 'CanvasRenderer'):
                     self.omit('other', name, kind)
+                elif kind == 'MeshRenderer' and self.entrance is not None and go in self.entrance.faded:
+                    continue  # one of the camera's fades: model.json has it
                 elif kind == 'MeshRenderer':
                     try:
                         self.note_mask(tr, tree)
@@ -1907,8 +1991,10 @@ def shader_maps(shader: dict) -> list[dict]:
 
 
 def export_layers(root_go: int, read, *, mesh_of: Callable, texture_of: Callable, classify_texture: Callable,
-                  external_of: Callable, shaders: dict, slots: list[str], shared: Callable | None = None, particles: bool) -> LayerExport:
-    """The layers of the illustration prefab whose root GameObject is `root_go`.
+                  external_of: Callable, shaders: dict, slots: list[str], shared: Callable | None = None, particles: bool,
+                  entrance: Entrance | None = None) -> LayerExport:
+    """The layers of the illustration prefab whose root GameObject is `root_go`, or of an entrance prefab
+    (`entrance`): the same document, every layer on the entrance's own clock.
 
     read(path_id) -> (type name, typetree) | None for any object in the bundle; mesh_of(path_id) ->
     {'vertices': [(x, y, z)], 'uv': [(u, v)], 'colors': [(r, g, b, a) in 0-1] | None, 'submeshes':
@@ -1922,7 +2008,7 @@ def export_layers(root_go: int, read, *, mesh_of: Callable, texture_of: Callable
     {"particles"} draw runs and omitted.particleReasons); False writes layers.json as before them.
     """
     return _Exporter(root_go, read, mesh_of=mesh_of, texture_of=texture_of, classify_texture=classify_texture,
-                     external_of=external_of, shaders=shaders, slots=slots, shared=shared, particles=particles).run()
+                     external_of=external_of, shaders=shaders, slots=slots, shared=shared, particles=particles, entrance=entrance).run()
 
 
 # ---------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, readFile, rm, writeFile, unlink } from 'node:fs/promises';
+import { mkdir, cp, mkdtemp, readFile, rm, writeFile, unlink } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -362,6 +362,74 @@ async function layersRepo() {
   await save();
   return { ...repo, dir, doc, saveLayers: save };
 }
+
+/** The fixture entrance as entranceVersion 1 writes it: when the game ends it, what is behind it, and the
+ *  layers its prefab draws (the fixture's sky, behind the skeleton), in the folder's entrance/. */
+async function entranceLayersRepo() {
+  const repo = await entranceRepo();
+  const { doc } = await layersRepo().then(async (other) => { await rm(other.root, { recursive: true, force: true }); return other; });
+  const own = { ...structuredClone(doc), draw: doc.draw.slice(0, 2) };
+  own.bounds = null;
+  own.bounds = inspectLayers(await readFile(path.join(repo.dir, 'entrance.json')), await readFile(path.join(repo.dir, 'entrance.atlas'), 'utf8'), own, 'test', 'Start').bounds;
+  const folder = path.join(repo.dir, 'entrance');
+  await mkdir(folder);
+  await writeFile(path.join(folder, 'layer0.webp'), await readFile(path.join(fixtures, 'tiny', 'page0.webp')));
+  const write = async (d, mutate = () => {}) => {
+    const bytes = Buffer.from(JSON.stringify(d));
+    await writeFile(path.join(folder, 'layers.json'), bytes);
+    const model = structuredClone(repo.model);
+    model.entranceVersion = 1;
+    Object.assign(model.entrance, { end: 2.5, voiceAt: 2, background: [0.338, 0.338, 0.338], maxAspect: null, layers: record('entrance/layers.json', bytes) });
+    // The prefab plays on past the skeleton's animation: its camera is sampled to that end.
+    model.entrance.camera.frames.push([2.5, -36.4, 803.8, 818.7, 0]);
+    mutate(model, d);
+    await repo.save(model);
+  };
+  await write(own);
+  return { ...repo, own, folder, write };
+}
+
+test("an entrance validates with its end, its background and its prefab's own layers", async () => {
+  const repo = await entranceLayersRepo();
+  try {
+    assert.deepEqual(await validateRepository(repo.root), { listed: 1, folders: 1, failures: 0 });
+    // One that draws nothing but its skeleton, from a prefab that says nothing else.
+    await rm(repo.folder, { recursive: true });
+    const bare = structuredClone(repo.model);
+    bare.entranceVersion = 1;
+    Object.assign(bare.entrance, { end: null, voiceAt: null, background: null, maxAspect: null, layers: null });
+    await repo.save(bare);
+    await validateRepository(repo.root);
+  } finally { await rm(repo.root, { recursive: true, force: true }); }
+});
+
+test('a broken entranceVersion 1 fails validation', async () => {
+  const repo = await entranceLayersRepo();
+  const variants = [
+    [(m) => { delete m.entranceVersion; }, /end given, but model\.json says entranceVersion 0/],
+    [(m) => { m.entranceVersion = 2; }, /entranceVersion must be/],
+    [(m) => { delete m.entrance.layers; }, /layers missing, but model\.json says entranceVersion 1/],
+    [(m) => { m.entrance.end = 0; }, /end must be/],
+    [(m) => { m.entrance.end = 2; }, /past the entrance/],
+    [(m) => { m.entrance.voiceAt = -1; }, /voiceAt must be/],
+    [(m) => { m.entrance.background = [0, 0, 2]; }, /background must be/],
+    [(m) => { m.entrance.maxAspect = 0; }, /maxAspect must be/],
+    [(m) => { m.entrance.layers.file = 'layers.json'; }, /file must be entrance\/layers\.json/],
+    [(m) => { m.entrance.layers.sha256 = '0'.repeat(64); }, /entrance\/layers\.json sha256 does not match/],
+    [(m) => { m.entrance.layers = null; }, /unexpected files entrance/],
+  ];
+  try {
+    for (const [mutate, message] of variants) {
+      await repo.write(repo.own, mutate);
+      await assert.rejects(validateRepository(repo.root), message, `expected ${message}`);
+    }
+    await repo.write({ ...repo.own, bounds: { x: 0, y: 0, width: 1, height: 1 } });
+    await assert.rejects(validateRepository(repo.root), /entrance layers bounds differ/);
+    await repo.write(repo.own);
+    await writeFile(path.join(repo.folder, 'layer9.webp'), 'stray');
+    await assert.rejects(validateRepository(repo.root), /unexpected files in entrance: layer9\.webp/);
+  } finally { await rm(repo.root, { recursive: true, force: true }); }
+});
 
 test('layers validate with their texture, and frame the skeleton with the layers drawn at rest', async () => {
   const repo = await layersRepo();

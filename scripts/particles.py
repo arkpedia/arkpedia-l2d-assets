@@ -173,6 +173,18 @@ CHANNEL_COUNTS = [0, 0, 0, 0, 2, 2, 2, 2, 1, 1, 3, 1, 1, 2, 3, 1, 3, 1, 3, 3, 1,
 DEFAULT_STREAMS = [0, 1, 3, 4]  # without custom streams: Position, Normal, Color, UV
 
 
+# The blends a particle material may have: SrcAlpha/OneMinusSrcAlpha (`alpha`) and SrcAlpha/One (`add`), and from
+# layersVersion 6 the two a shader's Premultiply Alpha switch gives (the particle shaders of CN client 26-12 on:
+# `[Enum(Off,5,On,1)] _PremultiplyAlpha` is their source factor). On, their GLES3 fragment ends
+# `rgb = rgb x alpha x 2` (alpha clamped first) and blends One/OneMinusSrcAlpha (`premultiplied`) or One/One
+# (`add-premultiplied`): the colour x alpha x 2 is added as it is, clamped only by the frame buffer, and the
+# destination kept by 1 - alpha, or whole. Only that switch makes them: the same factors from anywhere else stay
+# left out. A reader that knows only `alpha` and `add` leaves a system with another blend out.
+PARTICLE_BLENDS = ('alpha', 'add')
+PREMULTIPLIED_BLENDS = ('premultiplied', 'add-premultiplied')
+PREMULTIPLY_SWITCH = '_PremultiplyAlpha'
+
+
 class Omit(Exception):
     """A system is left out; the message is its reason."""
 
@@ -547,6 +559,8 @@ class Particles:
         if child and len(self.parents_of[tr]) > 1:
             raise Omit('a sub-emitter of several systems')
         only, _ = ex.group(tr)
+        if ex.off_plane(tr):
+            raise Omit("off the skeleton's plane under a perspective camera")
         scroll_script, delay, map_scrolls = ex.scripts(tr, ignore=IGNORED_SCRIPTS)
         record = {'name': name, 'requires': [], 'only': only, 'delay': num(delay), 'active': True, 'follow': None, 'child': child}
         try:
@@ -1364,6 +1378,8 @@ class Particles:
             raise Omit(f'sorting layer {renderer.get("m_SortingLayerID")}')
         if any(ex.scene.go_of[link] in self.disabled_by_script for link in ex.chain(tr)):
             raise Omit('listed by a _disableAllOnEnable script')
+        if ex.off_plane(tr):
+            raise Omit("off the skeleton's plane under a perspective camera")
         follower = ex.follower_on_chain(tr)
         only, _ = ex.group(tr)
         scroll_script, delay, map_scrolls = ex.scripts(tr, ignore=IGNORED_SCRIPTS)
@@ -1520,7 +1536,7 @@ class Particles:
             description = look.effect
         else:
             raise Omit(f'shader {name}')
-        if look.blend not in ('alpha', 'add'):
+        if look.blend not in PARTICLE_BLENDS and not (look.blend in PREMULTIPLIED_BLENDS and material.shader.src == PREMULTIPLY_SWITCH):
             raise Omit(f'blend {look.blend}')
         if look.texture is None and description is None:
             raise Omit('no main texture')
@@ -1655,9 +1671,10 @@ class Particles:
                 system['render']['meshes'] = [mesh_remap[m] for m in system['render']['meshes']]
             if 'mesh' in (system.get('shape') or {}):
                 system['shape']['mesh'] = mesh_remap[system['shape']['mesh']]
-        camera_size = float(ex.controller.get('_cameraSize') or 0.0)
         root = ex.scene.world(ex.root, 0.0)
         root_height = math.sqrt(sum(root[r][1] ** 2 for r in range(3)))
+        # An entrance's camera zooms: `camera` is the tallest view it shows.
+        camera_size = ex.entrance.view_height * ex.unit * root_height / 2 if ex.entrance is not None else float(ex.controller.get('_cameraSize') or 0.0)
         out = {'version': VERSION, 'unit': num(ex.unit),
                'camera': {'size': num(camera_size), 'height': num(2 * camera_size / (ex.unit * root_height))},
                'controller': {'fixFxDelay': int(ex.controller.get('_fixFxDelay') or 0), 'animTimeFixed': int(ex.controller.get('_animTimeFixed') or 0)},
