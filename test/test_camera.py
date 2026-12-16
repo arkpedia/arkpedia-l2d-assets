@@ -214,7 +214,7 @@ class Entrance(unittest.TestCase):
         self.assertEqual(alphas[0.0], 0.0)
 
     def test_a_quad_another_timeline_fades_is_not_a_fade(self):
-        # Fugue's ending white-out runs on its own Animator, switched on by the controller's script
+        # Unruly Humbleness's ending white-out runs on its own Animator, switched on by the controller's script
         # near the end: its clip time is not the entrance's, so it is left out.
         scene, root, skeleton = entrance(fade_on_own_animator=True)
         self.assertEqual(ec.entrance_camera(root, skeleton, scene.read, 10.0)['fades'], [])

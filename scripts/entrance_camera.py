@@ -489,8 +489,9 @@ class Controller:
     `end` is its `_params.duration`: when the game leaves the entrance for the illustration. It is not the
     length of the skeleton's Start, which runs on past it (Eyjafjalla's One More Story: 15.5 s against
     12.4) or stops before it (Passenger's: 11.7 s against 14.5, the prefab's effects playing on). The
-    controller's own code is not in the bundles; that `end` is the hand-over is read off the 16 entrances
-    (a prefab that whites its screen out reaches full white 0.07 to 1.1 s before it, never after)."""
+    controller's own code is not in the bundles; that `end` is the hand-over is read off the 16 entrances:
+    drawn with their layers, 15 have their whole view in the hand-over colour by then, from 0.05 to 2.2 s
+    before it. The 16th (SilverAsh the Reignfrost's sale#20) does not cover its screen in what the export carries."""
     end: float | None
     voice_at: float | None  # `_params.charVoiceOffset`: when the operator's line starts
     handover: list | None  # `_params.fadeColor`: the colour it hands over through
@@ -544,7 +545,7 @@ def controller_facts(root_go: int, read) -> Controller:
 
 @dataclass
 class Perspective:
-    """A perspective entrance camera (Lappland's Fugue is the only one so far): `at(t)` is its position in the
+    """A perspective entrance camera (Lappland's Unruly Humbleness is the only one so far): `at(t)` is its position in the
     skeleton object's space (Unity units, z negative: in front of the skeleton's plane). The site's view is
     flat, so scripts/layers.py puts what lies off the skeleton's plane where the camera sees it on it."""
     camera: int  # the camera's transform
@@ -644,7 +645,7 @@ def entrance_camera(root_go: int, skeleton_data: int, read, duration: float, fad
 
     # Fades are taken only from the clips that drive the camera: their time is the entrance's
     # (the camera shows the entrance from its first frame). A quad another clip fades is a layer of
-    # the prefab (scripts/layers.py), which waits for the `_delayTime` on its chain: Lappland's Fugue
+    # the prefab (scripts/layers.py), which waits for the `_delayTime` on its chain: Unruly Humbleness
     # whites out 13.6 s in that way.
     camera_clips = {id(clip) for link in scene.chain(camera_transform) for attribute in (POSITION, ROTATION, EULER, SCALE)
                     for clip, _ in scene.transform_curves.get((link, attribute), [])}

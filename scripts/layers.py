@@ -73,7 +73,7 @@ EFFECT_TOLERANCE = 0.0005  # an effect's animated parameters (amounts, tilings, 
 # An effect frames the view only where it shows over at least this share of its UVs at its first frame.
 VISIBLE_COVERAGE = 0.1
 # An entrance seen through a perspective camera: what stands at most this far (Unity units) off the skeleton's
-# plane is drawn on it (Lappland's Fugue: its sparks, 0.14 off, seen from 1.4 to 13).
+# plane is drawn on it (Lappland's Unruly Humbleness: its sparks, 0.14 off, seen from 1.4 to 13).
 OFF_PLANE = 0.2
 # Longest loop sampled: the clips of one layer loop with their own lengths; their common period is
 # sampled up to this many seconds.
