@@ -2,6 +2,7 @@
 
 Run: python -m unittest discover -s test -p 'test_*.py'
 """
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -113,7 +114,7 @@ class Prefab(Scene):
         self.renderer(go, [self.add('Material', material)], order)
         return go, tr
 
-    def export(self, shared=None, image=None, particles=False):
+    def export(self, shared=None, image=None, particles=False, entrance=None):
         from PIL import Image
 
         def mesh_of(path_id):
@@ -126,7 +127,7 @@ class Prefab(Scene):
             picture.putpixel((1, 1), (200, 100, 50, 255))
             return picture
         return layers.export_layers(self.root_go, self.read, mesh_of=mesh_of, texture_of=texture_of, classify_texture=l2d.classify_alpha,
-                                    external_of=external, shaders=SHADERS, slots=['slotA', 'slotB', 'slotC'], shared=shared, particles=particles)
+                                    external_of=external, shaders=SHADERS, slots=['slotA', 'slotB', 'slotC'], shared=shared, particles=particles, entrance=entrance)
 
 
 def entries(result):
@@ -135,6 +136,73 @@ def entries(result):
 
 def layer_named(result, name):
     return next(e for e in entries(result) if isinstance(e, dict) and e['name'] == name)
+
+
+class Entrances(unittest.TestCase):
+    """An entrance prefab through the same exporter (layers.Entrance)."""
+
+    def prefab(self, *, perspective=False):
+        p = Prefab()
+        self.camera_go, self.camera = p.game_object('Main Camera', p.root, position=(0, 0, -10))
+        camera = p.add('Camera', {'m_GameObject': ref(self.camera_go), 'orthographic': 0 if perspective else 1, 'orthographic size': 3.0, 'field of view': 60.0})
+        p.attach(self.camera_go, camera)
+        # The camera's own scripts: post-processing, and the bars beside a screen wider than it shows.
+        for fields in ({'volumeLayer': {}, 'antialiasingMode': 0, 'debugLayer': {}}, {'sharedProfile': ref(0), 'isGlobal': 1, 'weight': 1.0},
+                       {'_maxAspect': 2.0, '_backgroundColor': {}}):
+            p.attach(self.camera_go, p.add('MonoBehaviour', {'m_Enabled': 1, **fields}))
+        p.controller.clear()
+        p.controller.update({'m_Enabled': 1, '_mainCamera': {'camera': ref(camera)}, '_params': {'duration': 5.0}})
+        self.effect_go, self.effect = p.game_object('start_01(Clone)', p.root, active=0)
+        return p
+
+    def entrance(self, **changes):
+        return layers.Entrance(**{'effects': frozenset({self.effect_go}), 'faded': frozenset(), 'view_height': 800.0, **changes})
+
+    def test_the_controllers_effects_are_on_from_the_start(self):
+        # Saved switched off, and switched on by the controller; a later one waits on its own _delayTime.
+        p = self.prefab()
+        p.quad('01', self.effect, material_tree(ALPHA_BLEND, p.texture), -20)
+        late_go, late = p.game_object('late', self.effect)
+        p.attach(late_go, p.add('MonoBehaviour', {'m_Enabled': 1, '_delayTime': 8.6}))
+        p.quad('burst', late, material_tree(ALPHA_BLEND, p.texture), 20)
+        result = p.export(entrance=self.entrance())
+        self.assertEqual([e if isinstance(e, int) else e['name'] for e in entries(result)], ['01', 0, 1, 'burst'])
+        self.assertEqual([(layer_named(result, n)['only'], layer_named(result, n)['delay']) for n in ('01', 'burst')], [(None, 0.0), (None, 8.6)])
+        # Not named by the controller, it stays off; in an illustration too.
+        for named in (self.entrance(effects=frozenset()), None):
+            self.assertEqual([e for e in entries(p.export(entrance=named)) if isinstance(e, dict)], [])
+
+    def test_a_quad_the_camera_fades_with_is_not_drawn_twice(self):
+        p = self.prefab()
+        quad, _ = p.quad('plane_01', self.effect, material_tree(ALPHA_BLEND, p.texture), 100)
+        self.assertEqual(layer_named(p.export(entrance=self.entrance()), 'plane_01')['name'], 'plane_01')
+        self.assertEqual([e for e in entries(p.export(entrance=self.entrance(faded=frozenset({quad})))) if isinstance(e, dict)], [])
+
+    def test_what_hangs_under_the_camera_is_drawn_and_a_quad_of_one_colour_too(self):
+        p = self.prefab()
+        p.quad('frame', self.camera, material_tree(ALPHA_BLEND, p.texture), 20, position=(0, 0, 10))
+        p.quad('black', self.camera, material_tree(ALPHA_BLEND), 30, position=(0, 0, 10))
+        result = p.export(entrance=self.entrance())
+        self.assertEqual([e['name'] for e in entries(result) if isinstance(e, dict)], ['frame', 'black'])
+        self.assertIsNone(layer_named(result, 'black')['texture'])
+        # In an illustration the same scripts stay a reason to leave it out.
+        self.assertEqual([e for e in entries(p.export()) if isinstance(e, dict)], [])
+
+    def test_a_perspective_camera_puts_what_is_off_the_plane_where_it_is_seen(self):
+        p = self.prefab(perspective=True)
+        p.quad('plane', self.effect, material_tree(ALPHA_BLEND, p.texture), 1, position=(2, 0, 0))
+        p.quad('near', self.effect, material_tree(ALPHA_BLEND, p.texture), 2, position=(2, 0, -5))  # half way to the camera
+        p.quad('behind', self.effect, material_tree(ALPHA_BLEND, p.texture), 3, position=(2, 0, -12))
+        tilt = (math.sin(math.radians(20)), 0, 0, math.cos(math.radians(20)))
+        p.quad('tilted', self.effect, material_tree(ALPHA_BLEND, p.texture), 4, position=(2, 0, -5), rotation=tilt)
+        result = p.export(entrance=self.entrance())
+        xs = {n: [round(v) for v in layer_named(result, n)['vertices'][::2]] for n in ('plane', 'near')}
+        self.assertEqual(sorted(set(xs['plane'])), [150, 250])
+        self.assertEqual(sorted(set(xs['near'])), [300, 500])  # twice as large, twice as far from the view's centre
+        names = [e['name'] for e in entries(result) if isinstance(e, dict)]
+        self.assertNotIn('behind', names)
+        self.assertNotIn('tilted', names)
+        self.assertIn('perspective', next(o['reason'] for o in result.document['omitted']['other'] if o['name'] == 'tilted'))
 
 
 class Shaders(unittest.TestCase):

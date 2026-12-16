@@ -1549,6 +1549,9 @@ class _Exporter:
             vertex_matrix = [below[0][0], below[0][1], below[0][2], below[1][0], below[1][1], below[1][2]]
         else:
             m = self.relative(self.scene, tr, 0.0)
+            m = self.seen(m, 0.0) if self.projected else m
+            if m is None:
+                raise LayerError('behind the perspective camera')
             points = [ec.transform_point(m, mesh['vertices'][v]) for v in used]
             if cull:
                 kept = []

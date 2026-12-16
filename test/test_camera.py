@@ -272,6 +272,31 @@ class Entrance(unittest.TestCase):
         frames = ec.entrance_camera(root, skeleton, scene.read, 10.0)['frames']
         self.assertAlmostEqual(frames[0][3], 2 * 6.0 * math.tan(math.radians(30)) / 0.01, places=0)
 
+    def test_the_controller_says_when_the_entrance_ends_and_what_is_behind_it(self):
+        # Eyjafjalla's One More Story: Start is 15.5 s, the controller ends it at 12.4.
+        scene, root, _ = entrance()
+        camera = next(tree for kind, tree in scene.objects.values() if kind == 'Camera')
+        camera['m_BackGroundColor'] = {'r': 0.3382353, 'g': 0.3382353, 'b': 0.3382353, 'a': 0.0}
+        scene.attach(camera['m_GameObject']['m_PathID'], scene.add('MonoBehaviour', {'m_Enabled': 1, '_maxAspect': 2.0, '_backgroundColor': {}}))
+        controller = next(tree for kind, tree in scene.objects.values() if kind == 'MonoBehaviour' and '_mainCamera' in tree)
+        controller['_params'].update(duration=12.4, charVoiceOffset=2.0)
+        controller['_effects'] = [ref(501), ref(0), {'m_FileID': 3, 'm_PathID': 9}]
+        self.assertEqual(ec.controller_facts(root, scene.read),
+                         ec.Controller(12.4, 2.0, [1.0, 1.0, 1.0], [0.338, 0.338, 0.338], 2.0, frozenset({501})))
+        # A prefab whose controller says nothing: every fact is None.
+        scene, root, _ = entrance(no_camera=True)
+        controller = next(tree for kind, tree in scene.objects.values() if kind == 'MonoBehaviour' and '_mainCamera' in tree)
+        controller['_params'] = {}
+        self.assertEqual(ec.controller_facts(root, scene.read), ec.Controller(None, None, None, None, None, frozenset()))
+
+    def test_sampling_past_the_skeleton_keeps_the_fade_and_names_its_quad(self):
+        scene, root, skeleton = entrance()
+        quad = next(i for i, (kind, tree) in scene.objects.items() if kind == 'GameObject' and tree['m_Name'] == 'heip_01')
+        faded = set()
+        camera = ec.entrance_camera(root, skeleton, scene.read, 12.0, faded, 10.0)
+        self.assertEqual((faded, len(camera['fades']), camera['frames'][-1][0]), ({quad}, 1, 12.0))
+        self.assertEqual(camera['fades'][0]['keys'][:-1], ec.entrance_camera(root, skeleton, scene.read, 10.0)['fades'][0]['keys'][:-1])
+
     def test_no_camera_named_is_none(self):
         scene, root, skeleton = entrance(no_camera=True)
         self.assertIsNone(ec.entrance_camera(root, skeleton, scene.read, 10.0))
