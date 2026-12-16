@@ -440,7 +440,7 @@ function meshShape(m, label) {
 /** A material: { blend, texture, color, shader, custom, cull }; returns the textures it samples. */
 function materialShape(m, label, textureCount) {
   only(m, label, ['blend', 'texture', 'color', 'shader', 'custom', 'cull'], ['blend', 'texture', 'color', 'shader', 'custom', 'cull']);
-  if (!['alpha', 'add'].includes(m.blend)) throw new Error(`${label}: blend must be alpha or add`);
+  if (!['alpha', 'add', 'premultiplied', 'add-premultiplied'].includes(m.blend)) throw new Error(`${label}: blend must be alpha, add, premultiplied or add-premultiplied`);
   if (m.texture !== null && !index(m.texture, textureCount)) throw new Error(`${label}: texture ${m.texture} is not a texture`);
   if (!vec(m.color, 4) || !m.color.every((c) => c >= 0)) throw new Error(`${label}: color must be [r, g, b, a]`);
   const used = shaderShape(m.shader, `${label} shader`, textureCount);

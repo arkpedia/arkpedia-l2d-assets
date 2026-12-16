@@ -50,6 +50,23 @@ test('a layers.json with particle runs validates with its layerParticles.json an
   assert.deepEqual(textures.map((t) => t.file), ['layer0.webp', 'layer1.webp']);
 });
 
+test('layersVersion 6 materials: the premultiplied blends and a dissolve by the vertex alpha', () => {
+  const { doc, particles } = fixture();
+  particles.materials[0].blend = 'premultiplied';
+  particles.materials[1].blend = 'add-premultiplied';
+  particles.materials[0].shader.dissolve = [{ texture: 1, st: [1, 1, 0, 0], speed: [0, 0], scroll: [0, 0], fract: false, amount: 0, border: 0.1, by: 'vertexAlpha' }];
+  layersShape(doc, 'f', PARTICLES_FROM, particles);
+  for (const [name, change, message] of [
+    ['another blend', (m) => { m.blend = 'multiply'; }, /blend must be/],
+    ['another by', (m) => { m.shader.dissolve[0].by = 'colour'; }, /by must be vertexAlpha/],
+    ['an amount beside by', (m) => { m.shader.dissolve[0].amount = 0.5; }, /by must be vertexAlpha/],
+  ]) {
+    const broken = structuredClone(particles);
+    change(broken.materials[0]);
+    assert.throws(() => layersShape(doc, 'f', PARTICLES_FROM, broken), message, name);
+  }
+});
+
 test('the particle checks refuse what a reader could not trust', () => {
   const cases = [
     ['an older layersVersion', (d) => { d.version = PARTICLES_FROM - 1; }, /has none/],

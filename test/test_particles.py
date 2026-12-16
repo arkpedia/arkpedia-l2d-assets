@@ -19,7 +19,8 @@ import layers  # noqa: E402
 import particle_oracle as oracle  # noqa: E402
 import particles  # noqa: E402
 from test_camera import linear, ref  # noqa: E402
-from test_layers import ADDITIVE, ALPHA_BLEND, DISTURB, ERASE, Prefab, colour_binding, material_tree  # noqa: E402
+from test_layers import (ADDITIVE, ALPHA_BLEND, ALPHA_SWITCH, DISSOLVE_VERTEX, DISTURB, ERASE, ONE_ALPHA, RAM_ADD, Prefab, colour_binding,  # noqa: E402
+                         material_tree)
 from test_particle_oracle import burst, curve, gradient, key, make_ps, mmc, mmg, multi  # noqa: E402
 
 GROUP_INTERACT = 3
@@ -155,6 +156,32 @@ class Export(unittest.TestCase):
         self.assertEqual(material['shader']['main'], {'st': [1.0, 1.0, 0.0, 0.0], 'speed': [0.0, 0.0], 'scroll': [0.0, 0.0], 'fract': False})
         self.assertEqual(doc['textures'][0]['file'], 'layer0.webp')
         self.assertEqual(doc['textures'][0]['phase'], 'idle')
+
+    def test_the_plain_ramp_and_vertex_colour_dissolve_materials_are_carried(self):
+        p = ParticlePrefab()
+        ramp = p.add('Texture2D', {'m_Name': 'ramp', 'm_Width': 4, 'm_Height': 4, 'm_TextureSettings': {'m_WrapU': 1, 'm_WrapV': 1}})
+        p.system('glow', emitting(), material=material_tree(RAM_ADD, p.texture, extra_textures=[('_RamTex', ramp)]))
+        p.system('petal', emitting(), material=material_tree(DISSOLVE_VERTEX, p.texture, floats=[('_BorderWidth', 0.25)],
+                                                              colours=[('_TintColor', (0.1, 0.2, 0.3, 0.75))], extra_textures=[('_DissolveTex', ramp)]))
+        _, doc, layers_doc = p.run()
+        self.assertEqual(layers_doc['omitted']['particleReasons'], [])
+        glow, petal = (doc['materials'][s['material']] for s in doc['systems'])
+        self.assertEqual((glow['blend'], glow['color'], glow['shader']['dissolve']), ('add', [1, 1, 1, 1], []))
+        self.assertEqual({k: glow['shader']['ramp'][k] for k in ('st', 'speed', 'scroll')}, {'st': [1.0, 1.0, 0.0, 0.0], 'speed': [0.0, 0.0], 'scroll': [0.0, 0.0]})
+        # texture x 2 x vertex rgb, alpha x _TintColor.a alone: the tint's rgb is not read.
+        self.assertEqual((petal['blend'], petal['color']), ('add', [2, 2, 2, 0.75]))
+        d, = petal['shader']['dissolve']
+        self.assertEqual((d['by'], d['amount'], d['border']), ('vertexAlpha', 0.0, 0.25))
+        self.assertNotIn('by', json.dumps(glow))
+
+    def test_premultiplied_blends_only_from_the_premultiply_switch(self):
+        p = ParticlePrefab()
+        p.system('off', emitting(), material=material_tree(ALPHA_SWITCH, p.texture))
+        p.system('on', emitting(), material=material_tree(ALPHA_SWITCH, p.texture, floats=[('_PremultiplyAlpha', 1.0)]))
+        p.system('other', emitting(), material=material_tree(ONE_ALPHA, p.texture))
+        _, doc, layers_doc = p.run()
+        self.assertEqual([(s['name'], doc['materials'][s['material']]['blend']) for s in doc['systems']], [('off', 'alpha'), ('on', 'premultiplied')])
+        self.assertEqual(reasons(layers_doc), {'other': 'blend premultiplied'})
 
     def test_without_particles_layers_json_is_as_before(self):
         p = ParticlePrefab()
