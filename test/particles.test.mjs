@@ -167,7 +167,8 @@ test('the coverage baseline is whole', () => {
   const baseline = JSON.parse(readFileSync(new URL('../particle-coverage.json', import.meta.url), 'utf8'));
   const sum = { drawn: 0, exported: 0, v1: 0 };
   for (const [folder, counts] of Object.entries(baseline.models)) {
-    assert.match(folder, /^models\/[A-Za-z0-9_]+\/[a-f0-9]{12}$/);
+    // A model folder, or its entrance's own layers (coverageOf counts both).
+    assert.match(folder, /^models\/[A-Za-z0-9_]+\/[a-f0-9]{12}(\/entrance)?$/);
     assert.ok(Number.isSafeInteger(counts.drawn) && counts.v1 <= counts.exported && counts.exported <= counts.drawn, folder);
     for (const key of Object.keys(sum)) sum[key] += counts[key];
   }
