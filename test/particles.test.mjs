@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layerBounds, layersShape, PARTICLES_FROM } from '../scripts/layers.mjs';
-import { checkCoverage, colourShape, curveShape, particleCoverage } from '../scripts/particles.mjs';
+import { checkCoverage, colourShape, coverageEntry, curveShape, particleCoverage } from '../scripts/particles.mjs';
 import { readFileSync } from 'node:fs';
 
 const sha = 'a'.repeat(64);
@@ -180,6 +180,26 @@ test('the sync adds a coverage entry only for a folder the baseline does not kno
   assert.deepEqual(models, { 'models/a/000000000001': { drawn: 3, exported: 2, v1: 2 } }, 'not changed in place');
 });
 
+test('an entry\'s reexport holds the folder from that layersVersion on; --write keeps it while the folder is older', async () => {
+  const { written } = await import('../scripts/particle_coverage.mjs');
+  const reexport = { layersVersion: 6, drawn: 3, exported: 3, v1: 3 };
+  const entry = { drawn: 4, exported: 2, v1: 2, reexport };
+  assert.equal(coverageEntry(entry, 5), entry);
+  assert.equal(coverageEntry(entry, 6), reexport);
+  assert.equal(coverageEntry(entry, 7), reexport);
+  assert.equal(coverageEntry(undefined, 6), undefined);
+  const plain = { drawn: 4, exported: 2, v1: 2 };
+  assert.equal(coverageEntry(plain, 6), plain);
+  // At layersVersion 6 the folder draws 3 (a system left out before is a spawner now), and may not carry fewer than 3.
+  checkCoverage({ drawn: 3, exported: 3, v1: 3 }, coverageEntry(entry, 6), 'f');
+  assert.throws(() => checkCoverage({ drawn: 3, exported: 3, v1: 3 }, coverageEntry(entry, 5), 'f'), /the baseline says 4/);
+  assert.throws(() => checkCoverage({ drawn: 3, exported: 2, v1: 2 }, coverageEntry(entry, 6), 'f'), /below its baseline/);
+  const found = { 'models/a/000000000001': { drawn: 4, exported: 2, v1: 2 } };
+  assert.deepEqual(written({ 'models/a/000000000001': entry }, found, { 'models/a/000000000001': 5 }), { 'models/a/000000000001': entry });
+  assert.deepEqual(written({ 'models/a/000000000001': entry }, { 'models/a/000000000001': { drawn: 3, exported: 3, v1: 3 } }, { 'models/a/000000000001': 6 }),
+    { 'models/a/000000000001': { drawn: 3, exported: 3, v1: 3 } });
+});
+
 test('the coverage baseline is whole', () => {
   const baseline = JSON.parse(readFileSync(new URL('../particle-coverage.json', import.meta.url), 'utf8'));
   const sum = { drawn: 0, exported: 0, v1: 0 };
@@ -187,6 +207,9 @@ test('the coverage baseline is whole', () => {
     assert.match(folder, /^models\/[A-Za-z0-9_]+\/[a-f0-9]{12}$/);
     assert.ok(Number.isSafeInteger(counts.drawn) && counts.v1 <= counts.exported && counts.exported <= counts.drawn, folder);
     for (const key of Object.keys(sum)) sum[key] += counts[key];
+    const next = counts.reexport;
+    if (next) assert.ok(Number.isSafeInteger(next.layersVersion) && next.layersVersion > 1 && Number.isSafeInteger(next.drawn) && next.v1 <= next.exported && next.exported <= next.drawn, `${folder}: reexport`);
+    assert.deepEqual(Object.keys(counts).filter((key) => !['drawn', 'exported', 'v1', 'reexport'].includes(key)), [], folder);
   }
   assert.deepEqual(baseline.totals, sum);
 });

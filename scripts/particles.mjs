@@ -542,7 +542,17 @@ export function particleCoverage(layersDoc, particlesDoc) {
  * Throws when a folder's coverage is below its baseline entry (none: a folder the baseline does not know yet),
  * or counts another number of systems drawn by the game: for one bundle that number is the bundle's, so a
  * change means a reason moved into or out of NOT_DRAWN without the baseline being written again.
+ *
+ * coverageEntry picks what a folder is held to: its entry, or the entry's `reexport` (`{layersVersion, drawn,
+ * exported, v1}`) once the folder's layers are of that layersVersion or a later one. A change that moves the
+ * number drawn records it there, reviewed, before the sync exports the folder again: a system left out for a
+ * reason that is its own counts as drawn, and one that then turns out to be a spawner or to carry only trails
+ * (`render: null`) does not.
  */
+export function coverageEntry(entry, layersVersion) {
+  return entry?.reexport && layersVersion >= entry.reexport.layersVersion ? entry.reexport : entry;
+}
+
 export function checkCoverage(counts, baseline, label) {
   if (!baseline) return;
   if (counts.drawn !== baseline.drawn) throw new Error(`${label}: ${COVERAGE_FILE}: ${counts.drawn} particle systems drawn by the game, the baseline says ${baseline.drawn}`);

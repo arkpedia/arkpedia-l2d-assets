@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { LAYERS_VERSION, layersShape, PARTICLES_FROM } from './layers.mjs';
-import { checkCoverage, COVERAGE_FILE, particleCoverage, PARTICLES_FILE } from './particles.mjs';
+import { checkCoverage, COVERAGE_FILE, coverageEntry, particleCoverage, PARTICLES_FILE } from './particles.mjs';
 import { inspectLayers, inspectSkeleton, isJsonSkeleton, readAtlas } from './spine.mjs';
 
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -311,7 +311,7 @@ export async function validateModel(root, folder, { deep = true } = {}) {
     if (Object.hasOwn(layersDoc, 'particles')) {
       const entry = (await coverageBaseline())[folder];
       if (!entry) throw new Error(`${label}: ${COVERAGE_FILE} has no entry for this folder (node scripts/particle_coverage.mjs --add records one)`);
-      checkCoverage(particleCoverage(layersDoc, particlesDoc), entry, label);
+      checkCoverage(particleCoverage(layersDoc, particlesDoc), coverageEntry(entry, layersVersion), label);
     }
   }
 
