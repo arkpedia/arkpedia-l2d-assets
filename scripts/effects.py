@@ -47,8 +47,15 @@ DISSOLVE_DOUBLE = {L2D + 'Dissolve/Dissolve Add Double', L2D + 'Dissolve/Dissolv
 DISSOLVE_EDGE = {L2D + 'Dissolve/Dissolve Add Double edge': False, L2D + 'Dissolve/Dissolve AB Double edge': True,
                  'Hidden/Particles-L2D/Dissolve/Dissolve AB Double edge': True}
 DISSOLVE_CD = {L2D + 'Dissolve/Dissolve(CustomData)'}
+# Ram/Add and Ram/AlphaBlend: texture x 2 x vertex colour x _TintColor x the ramp (all four channels, each map at its
+# own tiling of the mesh UV), alpha clamped. One program each; Ram/AlphaBlend's other variants need a keyword.
+RAM_PLAIN = {L2D + 'Ram/Add', L2D + 'Ram/AlphaBlend', 'Torappu/Particles/Ram/Add', 'Torappu/Particles/Ram/AlphaBlend'}
+# The VertexColor Major dissolves: the vertex alpha is the dissolve's amount, not an opacity (below, describe).
+DISSOLVE_VERTEX = {L2D + 'Dissolve/Dissolve Add (VertexColor Major)', L2D + 'Dissolve/Dissolve AB (VertexColor Major)',
+                   'Torappu/Particles/Dissolve/Dissolve Add (VertexColor Major)', 'Torappu/Particles/Dissolve/Dissolve AB (VertexColor Major)'}
 DISTURB2 = {L2D + 'Disturb/Disturb2 (AlphaBlend)': 'default', L2D + 'Disturb/Disturb2 (Add)': 'add'}
-SHADERS = DISTURB | RAM | VERTEX | ANCHOR | OLD_DISTURB | DISSOLVE | DISSOLVE_TWEEN | DISSOLVE_DOUBLE | set(DISSOLVE_EDGE) | DISSOLVE_CD | set(DISTURB2)
+SHADERS = (DISTURB | RAM | VERTEX | ANCHOR | OLD_DISTURB | DISSOLVE | DISSOLVE_TWEEN | DISSOLVE_DOUBLE | set(DISSOLVE_EDGE) | DISSOLVE_CD | set(DISTURB2)
+           | RAM_PLAIN | DISSOLVE_VERTEX)
 # The shaders with a _HGCUSTOMVERTEXSTREAM_ON variant, and what each of the 8 custom vertex inputs a particle
 # feeds them (TEXCOORD0.zw, TEXCOORD1.xyzw, TEXCOORD2.xy, in that order) adds to, read from their GLES3 GLSL:
 # the main UV (0, 1), the dissolve UV (2, 3), the dissolve amount (4) and the distortion intensities (5), or in
@@ -263,6 +270,29 @@ def describe(m, animated=frozenset(), *, custom) -> dict:
         return out
 
     out['color_property'] = '_TintColor'
+    if name in RAM_PLAIN or name in DISSOLVE_VERTEX:
+        # Their materials carry no keyword in any bundle; a variant one would select is not described here.
+        if keywords:
+            raise Unsupported(f'{name.rsplit("/", 1)[-1]} with keywords ({" ".join(sorted(keywords))})')
+    if name in RAM_PLAIN:
+        if m.texture('_RamTex'):  # unbound: the shader's default, white
+            out['ramp'] = _map(m, '_RamTex')
+        return out
+    if name in DISSOLVE_VERTEX:
+        # GLES3: alpha = texture.a x clamp((dissolve.r - (1 - vertex.a) + vertex.a x border) / border) x _TintColor.a,
+        # rgb = texture.rgb x 2 x vertex.rgb. The vertex alpha is the amount (and the k of the other dissolves,
+        # continuous here); neither it nor _TintColor's rgb multiplies the colour, and the alpha has no x2.
+        if '_TintColor' in animated:
+            raise Unsupported('animated _TintColor on a vertex-colour dissolve')
+        border = m.float('_BorderWidth', 0.1)
+        if border <= 0:
+            raise Unsupported(f'dissolve border {border:g}')
+        if not m.texture('_DissolveTex'):
+            raise Unsupported('vertex-colour dissolve without its texture')
+        out['dissolve'].append(_map(m, '_DissolveTex', fract=False, amount=0.0, border=border, amount_name=None, border_name='_BorderWidth', by='vertexAlpha'))
+        out['color'] = [1.0, 1.0, 1.0, _colour(m, '_TintColor')[3]]
+        out['alpha_scale'] = 0.5
+        return out
     if name in DISSOLVE or name in DISSOLVE_TWEEN:
         tween = m.colors.get('_UVTween') or [0.0, 0.0, 0.0, 0.0] if name in DISSOLVE_TWEEN else [0.0, 0.0, 0.0, 0.0]
         fract = name in DISSOLVE_TWEEN
@@ -340,7 +370,8 @@ def parameters(effect: dict) -> dict:
     if (effect.get('main') or {}).get('speed_names'):
         out['main.offset'] = ('offset', effect['main']['speed_names'])
     for i, d in enumerate(effect.get('dissolve') or []):
-        out[f'dissolve.{i}.amount'] = ('float', [d['amount_name']])
+        if d.get('amount_name'):  # a vertex-colour dissolve has no amount property: its vertex alpha is the amount
+            out[f'dissolve.{i}.amount'] = ('float', [d['amount_name']])
         out[f'dissolve.{i}.border'] = ('float', [d['border_name']])
         out[f'dissolve.{i}.st'] = ('vector', [d['name'] + '_ST'])
         if d.get('speed_names'):

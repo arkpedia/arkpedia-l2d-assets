@@ -18,7 +18,16 @@ SHADERS_CAB = 'CAB-shaders'
 OTHER_CAB = 'CAB-other'
 EXTERNALS = {1: layers.BUILTIN_RESOURCES, 2: OTHER_CAB, 3: SHADERS_CAB}
 ALPHA_BLEND, ADDITIVE, DISTURB, DISSOLVE_ADD, ERASE, ANCHOR, DISSOLVE_CD, RAM, NOISE2 = 1, 2, 3, 4, 5, 6, 7, 8, 9
+RAM_ADD, DISSOLVE_VERTEX, ALPHA_SWITCH, ONE_ALPHA = 10, 11, 12, 13
 SHADERS = {
+    (SHADERS_CAB, RAM_ADD): layers.Shader('Torappu/Particles-L2D/Ram/Add', 5.0, 1.0, 0.0, 3000, {'_TintColor': 0.5}, {'_MainTex': 'white', '_RamTex': 'white'}),
+    (SHADERS_CAB, DISSOLVE_VERTEX): layers.Shader('Torappu/Particles-L2D/Dissolve/Dissolve Add (VertexColor Major)', 5.0, 1.0, 0.0, 3000,
+                                                  {'_TintColor': 0.5, '_BorderWidth': 0.1}, {'_MainTex': 'white', '_DissolveTex': 'white'}),
+    # The CN client's AlphaBlend from 26-12: its source factor is the Premultiply Alpha switch (Off 5, On 1).
+    (SHADERS_CAB, ALPHA_SWITCH): layers.Shader('Torappu/Particles-L2D/AlphaBlend', '_PremultiplyAlpha', 10.0, 0.0, 3000,
+                                               {'_TintColor': 0.5, '_PremultiplyAlpha': 5.0}, {'_MainTex': 'white'}),
+    # The same factors written into a shader's own state: nothing says its colour is x alpha x 2.
+    (SHADERS_CAB, ONE_ALPHA): layers.Shader('Torappu/Particles/AlphaBlend', 1.0, 10.0, 0.0, 3000, {'_TintColor': 0.5}, {'_MainTex': 'white'}),
     (SHADERS_CAB, ALPHA_BLEND): layers.Shader('Torappu/Particles-L2D/AlphaBlend', 5.0, 10.0, 0.0, 3000, {'_TintColor': 0.5}, {'_MainTex': 'white'}),
     (SHADERS_CAB, ADDITIVE): layers.Shader('Torappu/Particles-L2D/Additive', 5.0, 1.0, 0.0, 3000, {'_TintColor': 0.5}, {'_MainTex': 'white'}),
     # Disturb(CustomData) takes its second blend factor and its cull from the material.

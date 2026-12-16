@@ -38,8 +38,11 @@ SCHEMA_VERSION = 1
 # 4: the prefab's particle systems (scripts/particles.py): layers.json's `particles` pointer (null when
 # no system is drawn) to layerParticles.json, its `{"particles": [...]}` draw runs and
 # omitted.particleReasons; every layers.json of 4 has the pointer (the validator holds it to that).
+# 5: shared holder effects grafted under their holders, default UVs. 6: more particle materials carried: the
+# plain ramp shaders (Ram/Add, Ram/AlphaBlend), the VertexColor Major dissolves (a dissolve with `by`) and the
+# premultiplied blends of a shader's Premultiply Alpha switch (`premultiplied`, `add-premultiplied`).
 # The sync re-exports the layers of a folder written by an older version (scripts/sync.py).
-LAYERS_VERSION = 5
+LAYERS_VERSION = 6
 FPS = 30
 # The built-in meshes in Unity's "unity default resources" (by path id): only the Quad is used by
 # drawable layers (the Plane appears 8 times, all left out).
@@ -456,7 +459,9 @@ def effect_look(m: Material, animated=frozenset(), *, custom) -> Look:
     main = m.textures.get('_MainTex') or {'tex': None, 'scale': [1, 1], 'offset': [0, 0]}
     prop = effect['color_property']
     default = m.shader.defaults.get(prop, 0.5)
-    color = list(m.colors.get(prop) or [default] * 4)
+    # `color`: what the shader multiplies by where it is not its colour property as it stands (a vertex-colour
+    # dissolve reads only _TintColor's alpha).
+    color = list(effect.get('color') or m.colors.get(prop) or [default] * 4)
     speed = (effect.get('main') or {}).get('speed') or [0.0, 0.0]
     # Nothing but the particle maths (Dissolve(CustomData) without its dissolve, say): a plain layer,
     # as long as its main texture is bound (an unbound one is Unity's white, which only effects draw).
@@ -1646,6 +1651,8 @@ class _Exporter:
                 r, g, b, a = main_tex(mu, mv)
                 alpha = a / 255 * colour[3]
                 for sample, d in dissolves:
+                    if d.get('by'):
+                        continue  # its amount is each vertex's alpha: taken as fully shown, the frame's outer bound
                     du, dv = u * d['st'][0] + d['st'][2], v * d['st'][1] + d['st'][3]
                     f = (sample(du, dv)[0] / 255 - d['amount'] + d['border'] * effects.dissolve_k(d['amount'])) / d['border']
                     alpha *= min(max(f, 0.0), 1.0)
@@ -1703,7 +1710,8 @@ class _Exporter:
                               'maps': [texture_map(m, anchor=r6(m['anchor']), intensity=r6(m['intensity'])) for m in distort['maps']],
                               'weight': texture_map(distort['weight']) if distort.get('weight') else None}
         for d in effect.get('dissolve') or []:
-            out['dissolve'].append(texture_map(d, fract=bool(d.get('fract')), amount=round(d['amount'], 6), border=round(d['border'], 6)))
+            out['dissolve'].append(texture_map(d, fract=bool(d.get('fract')), amount=round(d['amount'], 6), border=round(d['border'], 6),
+                                               **({'by': d['by']} if d.get('by') else {})))
         if effect.get('edge'):
             e = effect['edge']
             out['edge'] = {'color': r6(e['color']), 'pow': round(e['pow'], 6), 'epsilon': bool(e['epsilon'])}

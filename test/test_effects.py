@@ -77,6 +77,37 @@ class Families(unittest.TestCase):
         self.assertEqual((v['vertex']['intensity'], v['vertex']['speed'], v['vertex']['weight']), ([0.1, 0.2, 0.0], [0.5, 0.0], None))
         self.assertEqual(v['distort']['main'], 1.0, 'VertexDisturb moves the main UV whatever _DisturbInfluenceMainUV says')
 
+    def test_the_plain_ramp_shaders_multiply_by_their_ramp_and_nothing_else(self):
+        for name in ('Ram/Add', 'Ram/AlphaBlend'):
+            e = layer_describe(material(effects.L2D + name, textures={'_RamTex': tex(scale=(1, 0.5), offset=(0, 0.25))}))
+            self.assertEqual((e['family'], e['color_property'], e['rgb_scale'], e['alpha_scale']), ('particle', '_TintColor', 1.0, 1.0))
+            self.assertEqual(e['ramp']['st'], [1, 0.5, 0, 0.25])
+            self.assertEqual((e['distort'], e['dissolve'], e['edge'], e['vertex'], e['main']['speed']), (None, [], None, None, [0.0, 0.0]))
+            self.assertEqual(effects.parameters(e), {'ramp.st': ('vector', ['_RamTex_ST'])})
+        # No ramp bound: the shader's default, white, which changes nothing.
+        self.assertIsNone(layer_describe(material(effects.L2D + 'Ram/Add'))['ramp'])
+        # Ram/AlphaBlend's other programs are chosen by keywords no bundle sets: not described.
+        with self.assertRaisesRegex(effects.Unsupported, 'keywords'):
+            layer_describe(material(effects.L2D + 'Ram/AlphaBlend', keywords='HG_EXTERNAL_CTRL', textures={'_RamTex': tex()}))
+
+    def test_a_vertex_colour_dissolve_takes_its_amount_from_the_vertex_alpha(self):
+        for name in ('Dissolve/Dissolve Add (VertexColor Major)', 'Dissolve/Dissolve AB (VertexColor Major)'):
+            m = material(effects.L2D + name, floats={'_BorderWidth': 0.385}, colors={'_TintColor': [0.2, 0.4, 0.6, 0.8]}, textures={'_DissolveTex': tex(scale=(2, 1))})
+            e = layer_describe(m)
+            d, = e['dissolve']
+            self.assertEqual((d['by'], d['amount'], d['border'], d['st'], d['fract']), ('vertexAlpha', 0.0, 0.385, [2, 1, 0, 0], False))
+            # rgb = texture x 2 x vertex colour (no tint); alpha = texture x dissolve x _TintColor.a (no x2): the
+            # colour layers.py doubles is [1, 1, 1, tint alpha] with half the alpha.
+            self.assertEqual((e['color'], e['rgb_scale'], e['alpha_scale']), ([1.0, 1.0, 1.0, 0.8], 1.0, 0.5))
+            look = layers.effect_look(m, custom=None)
+            self.assertEqual((look.color, look.alpha_scale), ([1.0, 1.0, 1.0, 0.8], 0.5))
+            # The vertex alpha is the amount: no property drives it.
+            self.assertEqual(sorted(effects.parameters(e)), ['dissolve.0.border', 'dissolve.0.st'])
+        with self.assertRaisesRegex(effects.Unsupported, 'without its texture'):
+            layer_describe(material(effects.L2D + 'Dissolve/Dissolve Add (VertexColor Major)'))
+        with self.assertRaisesRegex(effects.Unsupported, 'animated _TintColor'):
+            layer_describe(material(effects.L2D + 'Dissolve/Dissolve Add (VertexColor Major)', textures={'_DissolveTex': tex()}), animated=frozenset({'_TintColor'}))
+
     def test_anchor_distorts_the_mesh_uv_around_its_anchors(self):
         m = material(effects.L2D + 'Disturb/Disturb Anchor (Add)', keywords='_WEIGHT_ON',
                      floats={'_IntensityU': 0.1, '_AnchorU': 0.4, '_ToggleUseDisturb2': 1.0, '_IntensityV_02': 0.3, '_ToggleUseDissolve': 1.0, '_Amount': 0.2},
