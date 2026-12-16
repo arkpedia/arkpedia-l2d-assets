@@ -19,16 +19,18 @@
    per run and md5-checked like the rest) names the shaders their materials use, and its shared FX
    texture bundles (refs/fx/texture/..., listed in shared-bundles.json) hold the noise, dissolve and
    ramp textures of their effects: each is fetched, md5-checked, the first time a layer needs it.
+   The entrance prefab's layers go the same way into entrance/.
 4. Reads each new skeleton with the vendored Spine 3.8 runtime (scripts/inspect-skeleton.mjs)
    for its animations and bounds (and the layers' bounds), then points manifest.json at the new
    folder.
 
 A model that fails is skipped and reported; the manifest only ever names complete folders.
 Folders are never deleted. A folder is rewritten in one case only: its model.json has a lower
-layersVersion than layers.LAYERS_VERSION (the layers' format grew), and then only its layers
-(layers.json, layer<N>.webp and model.json's `layers` and `layersVersion`) are exported again from
-its bundle, downloaded and checked again; the skeleton, atlas, pages and entrance stay byte for
-byte. Every file ever written stays at the commit that wrote it. A bundle that downloaded and verified but could not be
+layersVersion than layers.LAYERS_VERSION (the layers' format grew) or a lower entranceVersion than
+ENTRANCE_VERSION, and then only its layers (layers.json, layer<N>.webp and model.json's `layers` and
+`layersVersion`; for an entrance, entrance/ and what `entrance` says besides its files) are exported
+again from its bundle, downloaded and checked again; every skeleton, atlas, page and soundtrack stays
+byte for byte. Every file ever written stays at the commit that wrote it. A bundle that downloaded and verified but could not be
 turned into a model is recorded in sync-failures.json and not fetched again until its md5 or
 this code changes (--retry-failed, or naming it with --only, tries it anyway).
 
@@ -96,6 +98,14 @@ class ClientList:
 USER_AGENT = 'arkpedia-l2d-assets-sync (+https://github.com/arkpedia/arkpedia-l2d-assets)'
 FAILURES_FILE = 'sync-failures.json'
 # A change to any of these retries every recorded failure once: the fix may be in them.
+# model.json's `entranceVersion`: what its `entrance` holds. 1: the controller's facts (end, voiceAt,
+# background, maxAspect), the camera sampled to the entrance's end, and the prefab's own layers
+# (entrance/layers.json). Absent (0): the skeleton, camera and soundtrack alone. Raise it when an entrance
+# gains something: the next sync exports every older one again, in place, its skeleton, atlas, pages and
+# soundtrack byte for byte the same.
+ENTRANCE_VERSION = 1
+ENTRANCE_FOLDER = 'entrance'  # the entrance's layers.json, layer<N>.webp and layerParticles.json
+
 CODE_FILES = ['scripts/l2d.py', 'scripts/entrance_camera.py', 'scripts/layers.py', 'scripts/effects.py', 'scripts/particles.py', 'scripts/sync.py', 'scripts/spine.mjs',
               'scripts/layers.mjs', 'scripts/particles.mjs', 'scripts/inspect-skeleton.mjs', 'vendor/spine-core-3.8/spine-core.js', 'requirements.txt',
               'shared-bundles.json', 'scripts/holders.py', 'scripts/playback.py']
@@ -193,22 +203,27 @@ def file_record(folder: Path, name: str, **extra) -> dict:
 
 def inspect(folder: Path, name: str) -> dict:
     """The vendored Spine 3.8 runtime's reading of <name>.skel|json + <name>.atlas in `folder`
-    ('layers': of layers.json against the illustration skeleton, for its bounds)."""
+    ('layers': of layers.json against the illustration skeleton, 'entrance-layers': of entrance/layers.json
+    against the entrance's, for their bounds)."""
     result = subprocess.run(['node', str(ROOT / 'scripts' / 'inspect-skeleton.mjs'), str(folder), name],
                             capture_output=True, text=True, check=False)
     if result.returncode != 0:
         lines = (result.stderr or result.stdout).strip().splitlines()
         # The error's own message, not the stack under it.
         message = next((line for line in lines if not line.lstrip().startswith('at ')), '') or ' | '.join(lines[-3:])
-        raise l2d.SyncError(f'Spine 3.8 runtime could not read the {"layers" if name == "layers" else "skeleton"}: {message.strip()}')
+        raise l2d.SyncError(f'Spine 3.8 runtime could not read the {"layers" if name.endswith("layers") else "skeleton"}: {message.strip()}')
     return json.loads(result.stdout)
 
 
-def write_layers(staging: Path, exported) -> dict:
+def write_layers(staging: Path, exported, mode: str = 'layers') -> dict:
     """layers.json and layer<N>.webp (lossless, straight alpha as shipped: every layer shader samples its
     texture straight), framed by the Spine runtime, and layerParticles.json when the export has particles
     (written first: layers.json's `particles` records its bytes and sha256). Returns model.json's `layers`
-    record."""
+    record. `mode` 'entrance-layers': the same files in the folder's entrance/."""
+    model_folder = staging
+    if mode == 'entrance-layers':
+        staging = staging / ENTRANCE_FOLDER
+        staging.mkdir()
     document = exported.document
     particles = exported.particles
     records = document['textures'] + document['effectTextures'] + (particles['textures'] if particles else [])
@@ -221,11 +236,11 @@ def write_layers(staging: Path, exported) -> dict:
         write_json(staging / particle_export.FILE, particles, compact=True)
         document['particles'] = {**file_record(staging, particle_export.FILE), 'version': particle_export.VERSION}
     write_json(staging / 'layers.json', document, compact=True)
-    framed = inspect(staging, 'layers')
+    framed = inspect(model_folder, mode)
     document['bounds'] = framed['bounds']
     document['effectBounds'] = framed['effectBounds']
     write_json(staging / 'layers.json', document, compact=True)
-    return file_record(staging, 'layers.json')
+    return file_record(model_folder, (staging / 'layers.json').relative_to(model_folder).as_posix())
 
 
 def record_coverage() -> tuple[int, list[str]]:
@@ -281,6 +296,7 @@ def build_model(planned: l2d.Planned, bundle: bytes, res_version: str, staging: 
         'playbackVersion': playback.VERSION,
         'dynEntranceId': planned.dyn_entrance_id,
         'entrance': build_entrance(staging, decoded.entrance, declared) if planned.dyn_entrance_id else None,
+        **({'entranceVersion': ENTRANCE_VERSION} if planned.dyn_entrance_id else {}),
         'layers': write_layers(staging, exported) if exported is not None else None,
         'layersVersion': layers.LAYERS_VERSION,
         'source': {'server': planned.server, 'bundle': planned.bundle, 'md5': planned.md5, 'resVersion': res_version},
@@ -321,29 +337,40 @@ LAYER_FILE_PREFIX = 'layer'  # layers.json and layer<N>.webp: what a layers re-e
 
 
 def relayer_model(planned: l2d.Planned, bundle: bytes, staging: Path, shaders: dict, shared, *, particles: bool) -> tuple[dict, dict | None]:
-    """Exports the layers of an existing folder again (its layersVersion is older than LAYERS_VERSION)
-    into `staging`: a copy of the folder whose layers.json, layerParticles.json and layer<N>.webp are
-    replaced and whose model.json gains the new `layers` record and layersVersion. Everything else is
-    copied byte for byte. Returns the new model.json and the layers' counts."""
+    """Exports the layers of an existing folder again into `staging`: a copy of the folder whose layers.json,
+    layerParticles.json and layer<N>.webp are replaced and whose model.json gains the new `layers` record and
+    layersVersion (when its layersVersion is older than LAYERS_VERSION), and whose entrance/ is, with what
+    `entrance` says besides its skeleton and soundtrack (when that, or its entranceVersion, is older).
+    Everything else is copied byte for byte. Returns the new model.json and the layers' counts (the
+    entrance's, when only they were exported)."""
     final = ROOT / planned.folder
     model = json.loads((final / 'model.json').read_text('utf-8'))
+    old_layers = int(model.get('layersVersion') or 1) < layers.LAYERS_VERSION
     for path in final.iterdir():
-        if path.is_file() and not path.name.startswith(LAYER_FILE_PREFIX) and path.name != 'model.json':
+        if path.is_file() and not (old_layers and path.name.startswith(LAYER_FILE_PREFIX)) and path.name != 'model.json':
             shutil.copy2(path, staging / path.name)
     decoded = l2d.decode_bundle(bundle, planned.dyn_illust_id, planned.dyn_entrance_id, shaders, shared, particles=particles)
-    exported = decoded.layers(inspect(staging, 'skeleton')['slots']) if decoded.layers is not None else None
+    exported = decoded.layers(inspect(staging, 'skeleton')['slots']) if old_layers and decoded.layers is not None else None
+    report = None
     rebuilt = {}
     for key, value in model.items():
-        if key == 'layersVersion':
+        if key == 'entranceVersion' or (old_layers and key == 'layersVersion'):
             continue
         rebuilt[key] = value
-        if key == 'layers':
+        if key == 'entrance' and value is not None:
+            if decoded.entrance is None:
+                raise l2d.SyncError('The folder has an entrance but none was decoded')
+            # The entrance's layers are in the folder's layersVersion too, so either version redoes them.
+            played, report = entrance_details(staging, decoded.entrance, inspect(staging, 'entrance'))
+            rebuilt['entrance'] = {**value, **played}
+            rebuilt['entranceVersion'] = ENTRANCE_VERSION
+        if key == 'layers' and old_layers:
             rebuilt['layers'] = write_layers(staging, exported) if exported is not None else None
             rebuilt['layersVersion'] = layers.LAYERS_VERSION
     rebuilt['playback'] = playback.playable(getattr(decoded, 'playback', None), model.get('animations'), planned.skin_id)
     rebuilt['playbackVersion'] = playback.VERSION
     write_json(staging / 'model.json', rebuilt)
-    return rebuilt, report_layers(exported)
+    return rebuilt, report_layers(exported) if old_layers else report
 
 
 def load_shared_textures(asset_base: str, res_version: str, hot_update_list: dict, bundles: Path | None, report: dict, pause: float):
@@ -424,8 +451,7 @@ def build_entrance(staging: Path, entrance: l2d.DecodedEntrance | None, version:
         raise l2d.SyncError(f'Entrance skeleton is Spine {declared}, the illustration {version}')
     if 'Start' not in found['animations']:
         raise l2d.SyncError(f'{entrance.skeleton_name} has no Start animation (it has {sorted(found["animations"])})')
-    # The camera the game plays the entrance through, over the entrance animation's own length.
-    camera = entrance.camera(found['animations']['Start'])
+    details, _ = entrance_details(staging, entrance, found)
     audio = None
     if entrance.audio_wav is not None:
         mp3, duration = l2d.wav_to_mp3(entrance.audio_wav)
@@ -437,9 +463,32 @@ def build_entrance(staging: Path, entrance: l2d.DecodedEntrance | None, version:
         'textures': textures,
         'animations': found['animations'],
         'bounds': found['bounds'],
-        'camera': camera,
+        'camera': details.pop('camera'),
         'audio': audio,
+        **details,
     }
+
+
+def entrance_details(staging: Path, entrance: l2d.DecodedEntrance, found: dict) -> tuple[dict, dict | None]:
+    """What model.json's `entrance` says besides its skeleton and soundtrack (`found`: the skeleton's
+    inspection): the camera, when the game ends it, what its camera clears to, and the prefab's own layers,
+    written into the folder's entrance/. With the layers' counts."""
+    facts = entrance.controller
+    start = found['animations']['Start']
+    # To whichever comes later: the game ends most entrances before Start does, some after it.
+    camera = entrance.camera(max(start, facts.end or 0.0))
+    exported = entrance.layers(found['slots'], camera)
+    log('  entrance ' + (f'ends at {facts.end}s (Start is {start}s)' if facts.end else f'has no end of its own (Start is {start}s)'))
+    # An entrance that draws nothing but its skeleton has no layers file.
+    drawn = any('part' not in entry for entry in exported.document['draw'])
+    return {
+        'camera': camera,
+        'end': facts.end,
+        'voiceAt': facts.voice_at,
+        'background': facts.background,
+        'maxAspect': facts.max_aspect,
+        'layers': write_layers(staging, exported, 'entrance-layers') if drawn else None,
+    }, report_layers(exported)
 
 
 def describe_page(info: dict) -> str:
@@ -576,7 +625,8 @@ def main(argv: list[str] | None = None) -> int:
         except l2d.SyncError as error:
             report['failed'].append({'skinId': planned.skin_id, 'error': str(error)})
             continue
-        stale = model is not None and int(model.get('layersVersion') or 1) < layers.LAYERS_VERSION
+        stale = model is not None and (int(model.get('layersVersion') or 1) < layers.LAYERS_VERSION
+                                       or (model.get('entrance') is not None and int(model.get('entranceVersion') or 0) < ENTRANCE_VERSION))
         stale_playback = model is not None and model.get('playbackVersion', 0) < playback.VERSION
         if model is None or stale or stale_playback:
             known = l2d.known_failure(failures, planned, code)
@@ -604,7 +654,7 @@ def main(argv: list[str] | None = None) -> int:
         pending = pending[:args.limit]
     need = sum(p.total_size for p in pending)
     log(f'{report["current"]} current, {len(pending)} to download ({need / 1e6:.1f} MB; {len(relayer & {p.skin_id for p in pending})} of them only to '
-        f'export their layers again for layersVersion {layers.LAYERS_VERSION}), {len(report["deferred"])} deferred by --limit, '
+        f'export their layers again for layersVersion {layers.LAYERS_VERSION}, entranceVersion {ENTRANCE_VERSION}), {len(report["deferred"])} deferred by --limit, '
         f'{len(report["knownFailures"])} skipped as failed before (same bundle, same code)')
 
     if args.dry_run:
@@ -680,7 +730,7 @@ def main(argv: list[str] | None = None) -> int:
                 if layer_report is not None:
                     report['layers'][planned.skin_id] = layer_report
                 failures.pop(planned.skin_id, None)
-                log(f'  exported the layers of {planned.folder} again (layersVersion {layers.LAYERS_VERSION})')
+                log(f'  exported the layers of {planned.folder} again (layersVersion {layers.LAYERS_VERSION}, entranceVersion {ENTRANCE_VERSION})')
                 continue
             _, page_info, layer_report = build_model(planned, bundle, source.res_version, staging, source.shaders, source.shared, particles=args.particles)
             final.parent.mkdir(parents=True, exist_ok=True)

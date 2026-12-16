@@ -18,19 +18,21 @@ const root = path.resolve(args.find((a) => !a.startsWith('--')) ?? repo);
 const baselinePath = path.join(repo, COVERAGE_FILE);
 const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : { models: {} };
 
-/** { folder: counts } for every folder under root/models whose layers.json lists its particles (an export with them). */
+/** { folder: counts } for every folder under root/models whose layers.json lists its particles (an export with
+ *  them), and { `<folder>/entrance`: counts } for its entrance's. */
 export function coverageOf(base) {
   const out = {};
   const models = path.join(base, 'models');
   for (const slug of existsSync(models) ? readdirSync(models).sort() : []) {
     for (const version of readdirSync(path.join(models, slug)).sort()) {
-      const folder = `models/${slug}/${version}`;
-      const layersPath = path.join(base, folder, 'layers.json');
-      if (!existsSync(layersPath)) continue;
-      const layers = JSON.parse(readFileSync(layersPath, 'utf8'));
-      if (!Object.hasOwn(layers, 'particles')) continue;
-      const particles = layers.particles ? JSON.parse(readFileSync(path.join(base, folder, PARTICLES_FILE), 'utf8')) : null;
-      out[folder] = particleCoverage(layers, particles);
+      for (const folder of [`models/${slug}/${version}`, `models/${slug}/${version}/entrance`]) {
+        const layersPath = path.join(base, folder, 'layers.json');
+        if (!existsSync(layersPath)) continue;
+        const layers = JSON.parse(readFileSync(layersPath, 'utf8'));
+        if (!Object.hasOwn(layers, 'particles')) continue;
+        const particles = layers.particles ? JSON.parse(readFileSync(path.join(base, folder, PARTICLES_FILE), 'utf8')) : null;
+        out[folder] = particleCoverage(layers, particles);
+      }
     }
   }
   return out;

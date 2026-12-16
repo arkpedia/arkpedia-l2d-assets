@@ -39,9 +39,9 @@ export function readAtlas(atlasText) {
   return new spine.TextureAtlas(atlasText, () => new spine.FakeTexture({ width: 1, height: 1 }));
 }
 
-/** The skeleton read with the 3.8 runtime, in the setup pose with Idle applied at time 0 (setup
- *  pose alone when there is no Idle), and the bounds of that pose (rounded, skeleton units). */
-function poseSkeleton(skeletonBytes, atlasText) {
+/** The skeleton read with the 3.8 runtime, in the setup pose with `animation` applied at time 0 (setup
+ *  pose alone when it has none of that name), and the bounds of that pose (rounded, skeleton units). */
+function poseSkeleton(skeletonBytes, atlasText, animation = 'Idle') {
   const spine = loadSpine();
   const atlas = readAtlas(atlasText);
   const loader = new spine.AtlasAttachmentLoader(atlas);
@@ -53,9 +53,9 @@ function poseSkeleton(skeletonBytes, atlasText) {
   const skeleton = new spine.Skeleton(data);
   skeleton.setToSetupPose();
   skeleton.updateWorldTransform();
-  if (data.findAnimation('Idle')) {
+  if (data.findAnimation(animation)) {
     const state = new spine.AnimationState(new spine.AnimationStateData(data));
-    state.setAnimation(0, 'Idle', true);
+    state.setAnimation(0, animation, animation === 'Idle');
     state.update(0);
     state.apply(skeleton);
     skeleton.updateWorldTransform();
@@ -96,9 +96,10 @@ export function inspectSkeleton(skeletonBytes, atlasText) {
  * joined with the layers drawn at Idle's first frame (scripts/layers.mjs layerBounds), which also
  * checks every slot and bone the layers name exists in the skeleton. { bounds, effectBounds }:
  * effectBounds (null for a file without effects, layersVersion 1) with the effect entries drawn too.
+ * An entrance's layers (`animation` 'Start') are framed with its skeleton at Start's first frame.
  */
-export function inspectLayers(skeletonBytes, atlasText, layersDoc, label) {
-  const { skeleton, bounds } = poseSkeleton(skeletonBytes, atlasText);
+export function inspectLayers(skeletonBytes, atlasText, layersDoc, label, animation = 'Idle') {
+  const { skeleton, bounds } = poseSkeleton(skeletonBytes, atlasText, animation);
   return {
     bounds: layerBounds(layersDoc, skeleton, bounds, label),
     effectBounds: Object.hasOwn(layersDoc, 'effectTextures') ? layerBounds(layersDoc, skeleton, bounds, label, { effects: true }) : null,

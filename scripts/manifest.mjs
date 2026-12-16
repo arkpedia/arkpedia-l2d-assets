@@ -127,6 +127,7 @@ export function isMp3(bytes) {
  *  [{color: [r, g, b], keys: [[t, alpha]]}] within the entrance animation, and the hand-over
  *  colour ([r, g, b] or null). */
 function cameraShape(camera, label, duration) {
+  // `duration`: the entrance animation's, or the entrance's own end when that is later (the prefab plays on).
   if (camera === null) return;
   if (!isObject(camera) || !Array.isArray(camera.frames) || !camera.frames.length || !Array.isArray(camera.fades) || !Object.hasOwn(camera, 'handover')) {
     throw new Error(`${label}: camera must be null or { frames, fades, handover }`);
@@ -209,11 +210,6 @@ function checkSkeleton(part, label, contents, spineVersion, deep) {
   }
 }
 
-/**
- * Checks one model folder: required fields, the folder name, every file's bytes and sha256,
- * the atlas pages, the WebP sizes, the declared Spine version and (with `deep`) that the
- * Spine 3.8 runtime reads the skeleton to the recorded animations and bounds.
- */
 let baseline = null;
 /** The checked-in coverage baseline (this repository's COVERAGE_FILE, whichever root is validated), by folder. */
 export async function coverageBaseline() {
@@ -224,6 +220,86 @@ export async function coverageBaseline() {
   return baseline;
 }
 
+/** The folder of a model's entrance layers: its own layers.json, layer<N>.webp and layerParticles.json. */
+const ENTRANCE_FOLDER = 'entrance';
+/** model.json's `entranceVersion` this validator knows (sync.py ENTRANCE_VERSION). Absent: 0. */
+export const ENTRANCE_VERSION = 1;
+const rgb = (value) => Array.isArray(value) && value.length === 3 && value.every((v) => Number.isFinite(v) && v >= 0 && v <= 1);
+
+/** What an entrance says from entranceVersion 1 on: when the game ends it, when the operator's line starts,
+ *  the colour behind it, the widest view it shows (each null when the prefab does not say) and the record of
+ *  its layers.json (null: it draws nothing but its skeleton). An older one says none of it. */
+function entranceShape(model, label) {
+  const { entrance } = model;
+  const version = model.entranceVersion ?? 0;
+  if (!Number.isSafeInteger(version) || version < 0 || version > ENTRANCE_VERSION) throw new Error(`${label}: entranceVersion must be 0-${ENTRANCE_VERSION}`);
+  for (const key of ['end', 'voiceAt', 'background', 'maxAspect', 'layers']) {
+    if (Object.hasOwn(entrance, key) !== (version >= 1)) {
+      throw new Error(`${label}: ${key} ${version >= 1 ? 'missing' : 'given'}, but model.json says entranceVersion ${version}`);
+    }
+  }
+  if (version < 1) return;
+  if (entrance.end !== null && !(Number.isFinite(entrance.end) && entrance.end > 0)) throw new Error(`${label}: end must be null or seconds > 0`);
+  if (entrance.voiceAt !== null && !(Number.isFinite(entrance.voiceAt) && entrance.voiceAt >= 0)) throw new Error(`${label}: voiceAt must be null or seconds`);
+  if (entrance.background !== null && !rgb(entrance.background)) throw new Error(`${label}: background must be null or [r, g, b] in 0-1`);
+  if (entrance.maxAspect !== null && !(Number.isFinite(entrance.maxAspect) && entrance.maxAspect > 0)) throw new Error(`${label}: maxAspect must be null or a ratio > 0`);
+}
+
+/** A folder's layers.json (the illustration's, or its entrance's), checked in shape, with the records of
+ *  every file it names. */
+async function readLayers(root, folder, label, layersVersion) {
+  const files = [];
+  const layersPath = path.join(root, folder, 'layers.json');
+  if (!existsSync(layersPath)) throw new Error(`${label}: missing file layers.json`);
+  const layersDoc = JSON.parse(await readFile(layersPath, 'utf8'));
+  // From PARTICLES_FROM on the export carries the particle systems: a layers.json without its `particles`
+  // member was exported with them turned off (sync.py --no-particles), and must not be published as that
+  // version (no later run would export it again, its version being current).
+  if (layersVersion >= PARTICLES_FROM && !Object.hasOwn(layersDoc, 'particles')) {
+    throw new Error(`${label}: layers.json of layersVersion ${layersVersion} must have particles (null or the pointer to ${PARTICLES_FILE}); was it exported with --no-particles?`);
+  }
+  // layerParticles.json, when layers.json points at it (its bytes and sha256 are checked with the rest).
+  let particlesDoc = null;
+  if (isObject(layersDoc.particles)) {
+    fileShape(layersDoc.particles, `${label}: layers particles`, PARTICLES_FILE);
+    const particlesPath = path.join(root, folder, PARTICLES_FILE);
+    if (!existsSync(particlesPath)) throw new Error(`${label}: missing file ${PARTICLES_FILE}`);
+    particlesDoc = JSON.parse(await readFile(particlesPath, 'utf8'));
+    files.push(layersDoc.particles);
+  }
+  const textures = layersShape(layersDoc, label, layersVersion, particlesDoc);
+  files.push(...textures);
+  // An export with particles carries at least what the checked-in baseline records for this folder, which
+  // has an entry (the sync adds one for a folder it writes: scripts/particle_coverage.mjs --add).
+  if (Object.hasOwn(layersDoc, 'particles')) {
+    const entry = (await coverageBaseline())[folder];
+    if (!entry) throw new Error(`${label}: ${COVERAGE_FILE} has no entry for this folder (node scripts/particle_coverage.mjs --add records one)`);
+    checkCoverage(particleCoverage(layersDoc, particlesDoc), entry, label);
+  }
+  return { doc: layersDoc, files };
+}
+
+/** The read files of a layers.json (under `prefix` in the model folder): its textures' sizes and, with `deep`,
+ *  its bounds framed again with its skeleton (`part`) at the first frame of `animation`. */
+function checkLayers(doc, part, prefix, animation, label, contents, layersVersion, deep) {
+  const particles = doc.particles ? JSON.parse(contents[`${prefix}${PARTICLES_FILE}`].toString('utf8')) : null;
+  for (const texture of [...doc.textures, ...(doc.effectTextures ?? []), ...(particles?.textures ?? [])]) {
+    const size = webpSize(contents[`${prefix}${texture.file}`]);
+    if (size.width !== texture.width || size.height !== texture.height) throw new Error(`${label}: ${texture.file} is ${size.width}x${size.height}, layers.json says ${texture.width}x${texture.height}`);
+  }
+  if (!deep) return;
+  const found = inspectLayers(contents[part.skeleton.file], contents[part.atlas.file].toString('utf8'), doc, label, animation);
+  if (JSON.stringify(found.bounds) !== JSON.stringify(doc.bounds)) throw new Error(`${label} bounds differ from the skeleton and layers: ${JSON.stringify(found.bounds)}`);
+  if (layersVersion >= 2 && JSON.stringify(found.effectBounds) !== JSON.stringify(doc.effectBounds)) {
+    throw new Error(`${label} effectBounds differ from the skeleton, layers and effects: ${JSON.stringify(found.effectBounds)}`);
+  }
+}
+
+/**
+ * Checks one model folder: required fields, the folder name, every file's bytes and sha256,
+ * the atlas pages, the WebP sizes, the declared Spine version and (with `deep`) that the
+ * Spine 3.8 runtime reads the skeleton to the recorded animations and bounds.
+ */
 export async function validateModel(root, folder, { deep = true } = {}) {
   const label = folder;
   const model = JSON.parse(await readFile(path.join(root, folder, 'model.json'), 'utf8'));
@@ -266,7 +342,8 @@ export async function validateModel(root, folder, { deep = true } = {}) {
     // The sync writes the camera the game plays the entrance through, or null when the prefab
     // names none; a camera it cannot decode fails the model, so the field is always there.
     if (!Object.hasOwn(entrance, 'camera')) throw new Error(`${label}: entrance.camera must be present (null when the prefab names no camera)`);
-    cameraShape(entrance.camera, `${label}: entrance`, entrance.animations.Start);
+    entranceShape(model, `${label}: entrance`);
+    cameraShape(entrance.camera, `${label}: entrance`, Math.max(entrance.animations.Start, entrance.end ?? 0));
     if (entrance.audio !== null) {
       fileShape(entrance.audio, `${label}: entrance.audio`, 'entrance.mp3');
       if (!(Number.isFinite(entrance.audio.duration) && entrance.audio.duration > 0)) throw new Error(`${label}: entrance.audio duration missing`);
@@ -286,39 +363,27 @@ export async function validateModel(root, folder, { deep = true } = {}) {
   let layersDoc = null;
   if (model.layers !== null) {
     fileShape(model.layers, `${label}: layers`, 'layers.json');
-    const layersPath = path.join(root, folder, 'layers.json');
-    if (!existsSync(layersPath)) throw new Error(`${label}: missing file layers.json`);
-    layersDoc = JSON.parse(await readFile(layersPath, 'utf8'));
-    // From PARTICLES_FROM on the export carries the particle systems: a layers.json without its `particles`
-    // member was exported with them turned off (sync.py --no-particles), and must not be published as that
-    // version (no later run would export it again, its version being current).
-    if (layersVersion >= PARTICLES_FROM && !Object.hasOwn(layersDoc, 'particles')) {
-      throw new Error(`${label}: layers.json of layersVersion ${layersVersion} must have particles (null or the pointer to ${PARTICLES_FILE}); was it exported with --no-particles?`);
-    }
-    // layerParticles.json, when layers.json points at it (its bytes and sha256 are checked with the rest).
-    let particlesDoc = null;
-    if (isObject(layersDoc.particles)) {
-      fileShape(layersDoc.particles, `${label}: layers particles`, PARTICLES_FILE);
-      const particlesPath = path.join(root, folder, PARTICLES_FILE);
-      if (!existsSync(particlesPath)) throw new Error(`${label}: missing file ${PARTICLES_FILE}`);
-      particlesDoc = JSON.parse(await readFile(particlesPath, 'utf8'));
-      files.push(layersDoc.particles);
-    }
-    const textures = layersShape(layersDoc, label, layersVersion, particlesDoc);
-    files.push(model.layers, ...textures);
-    // An export with particles carries at least what the checked-in baseline records for this folder, which
-    // has an entry (the sync adds one for a folder it writes: scripts/particle_coverage.mjs --add).
-    if (Object.hasOwn(layersDoc, 'particles')) {
-      const entry = (await coverageBaseline())[folder];
-      if (!entry) throw new Error(`${label}: ${COVERAGE_FILE} has no entry for this folder (node scripts/particle_coverage.mjs --add records one)`);
-      checkCoverage(particleCoverage(layersDoc, particlesDoc), entry, label);
-    }
+    const read = await readLayers(root, folder, label, layersVersion);
+    layersDoc = read.doc;
+    files.push(model.layers, ...read.files);
+  }
+  let entranceDoc = null;
+  if (entrance?.layers) {
+    fileShape(entrance.layers, `${label}: entrance layers`, `${ENTRANCE_FOLDER}/layers.json`);
+    const read = await readLayers(root, `${folder}/${ENTRANCE_FOLDER}`, `${label}: entrance`, layersVersion);
+    entranceDoc = read.doc;
+    files.push(entrance.layers, ...read.files.map((file) => ({ ...file, file: `${ENTRANCE_FOLDER}/${file.file}` })));
   }
 
-  const expectedNames = new Set(['model.json', ...files.map((file) => file.file)]);
+  const expectedNames = new Set(['model.json', ...files.map((file) => file.file.split('/')[0])]);
   const present = await readdir(path.join(root, folder));
   const stray = present.filter((name) => !expectedNames.has(name));
   if (stray.length) throw new Error(`${label}: unexpected files ${stray.join(', ')}`);
+  if (entranceDoc !== null) {
+    const folderPath = path.join(root, folder, ENTRANCE_FOLDER);
+    const extra = (await readdir(folderPath)).filter((name) => !files.some((file) => file.file === `${ENTRANCE_FOLDER}/${name}`));
+    if (extra.length) throw new Error(`${label}: unexpected files in ${ENTRANCE_FOLDER}: ${extra.join(', ')}`);
+  }
   const contents = {};
   for (const file of files) {
     const filePath = path.join(root, folder, file.file);
@@ -329,21 +394,10 @@ export async function validateModel(root, folder, { deep = true } = {}) {
     contents[file.file] = bytes;
   }
   checkSkeleton(model, label, contents, model.spineVersion, deep);
-  if (layersDoc !== null) {
-    for (const texture of files.filter((file) => /^layer\d+\.webp$/.test(file.file))) {
-      const size = webpSize(contents[texture.file]);
-      if (size.width !== texture.width || size.height !== texture.height) throw new Error(`${label}: ${texture.file} is ${size.width}x${size.height}, layers.json says ${texture.width}x${texture.height}`);
-    }
-    if (deep) {
-      const found = inspectLayers(contents[model.skeleton.file], contents[model.atlas.file].toString('utf8'), layersDoc, `${label}: layers`);
-      if (JSON.stringify(found.bounds) !== JSON.stringify(layersDoc.bounds)) throw new Error(`${label}: layers bounds differ from the skeleton and layers: ${JSON.stringify(found.bounds)}`);
-      if (layersVersion >= 2 && JSON.stringify(found.effectBounds) !== JSON.stringify(layersDoc.effectBounds)) {
-        throw new Error(`${label}: layers effectBounds differ from the skeleton, layers and effects: ${JSON.stringify(found.effectBounds)}`);
-      }
-    }
-  }
+  if (layersDoc !== null) checkLayers(layersDoc, model, '', 'Idle', `${label}: layers`, contents, layersVersion, deep);
   if (entrance !== null) {
     checkSkeleton(entrance, `${label}: entrance`, contents, model.spineVersion, deep);
+    if (entranceDoc !== null) checkLayers(entranceDoc, entrance, `${ENTRANCE_FOLDER}/`, 'Start', `${label}: entrance layers`, contents, layersVersion, deep);
     if (entrance.audio !== null && !isMp3(contents['entrance.mp3'])) throw new Error(`${label}: entrance.mp3 is not an MP3`);
   }
   return model;

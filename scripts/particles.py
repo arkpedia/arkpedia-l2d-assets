@@ -547,6 +547,8 @@ class Particles:
         if child and len(self.parents_of[tr]) > 1:
             raise Omit('a sub-emitter of several systems')
         only, _ = ex.group(tr)
+        if ex.off_plane(tr):
+            raise Omit("off the skeleton's plane under a perspective camera")
         scroll_script, delay, map_scrolls = ex.scripts(tr, ignore=IGNORED_SCRIPTS)
         record = {'name': name, 'requires': [], 'only': only, 'delay': num(delay), 'active': True, 'follow': None, 'child': child}
         try:
@@ -1364,6 +1366,8 @@ class Particles:
             raise Omit(f'sorting layer {renderer.get("m_SortingLayerID")}')
         if any(ex.scene.go_of[link] in self.disabled_by_script for link in ex.chain(tr)):
             raise Omit('listed by a _disableAllOnEnable script')
+        if ex.off_plane(tr):
+            raise Omit("off the skeleton's plane under a perspective camera")
         follower = ex.follower_on_chain(tr)
         only, _ = ex.group(tr)
         scroll_script, delay, map_scrolls = ex.scripts(tr, ignore=IGNORED_SCRIPTS)
@@ -1655,9 +1659,10 @@ class Particles:
                 system['render']['meshes'] = [mesh_remap[m] for m in system['render']['meshes']]
             if 'mesh' in (system.get('shape') or {}):
                 system['shape']['mesh'] = mesh_remap[system['shape']['mesh']]
-        camera_size = float(ex.controller.get('_cameraSize') or 0.0)
         root = ex.scene.world(ex.root, 0.0)
         root_height = math.sqrt(sum(root[r][1] ** 2 for r in range(3)))
+        # An entrance's camera zooms: `camera` is the tallest view it shows.
+        camera_size = ex.entrance.view_height * ex.unit * root_height / 2 if ex.entrance is not None else float(ex.controller.get('_cameraSize') or 0.0)
         out = {'version': VERSION, 'unit': num(ex.unit),
                'camera': {'size': num(camera_size), 'height': num(2 * camera_size / (ex.unit * root_height))},
                'controller': {'fixFxDelay': int(ex.controller.get('_fixFxDelay') or 0), 'animTimeFixed': int(ex.controller.get('_animTimeFixed') or 0)},
