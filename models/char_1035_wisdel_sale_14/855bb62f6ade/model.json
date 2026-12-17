@@ -542,8 +542,22 @@
           -29.6
         ],
         [
-          12.333,
-          50.2,
+          12.4,
+          54.9,
+          959.8,
+          344.0,
+          -29.6
+        ],
+        [
+          12.533,
+          62.0,
+          959.8,
+          344.0,
+          -29.6
+        ],
+        [
+          12.55,
+          62.6,
           959.8,
           344.0,
           -29.6
@@ -561,14 +575,28 @@
       "duration": 15.598,
       "bytes": 312947,
       "sha256": "22d91eb01c6af69c624f3f1d352d35331f08d60d435c1a144f2aeee358716961"
+    },
+    "end": 12.55,
+    "voiceAt": 0.0,
+    "background": [
+      0.963,
+      0.963,
+      0.963
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 46958,
+      "sha256": "d337bb6ac338e2e3d67ad7c413b5a8d4f931d86aea2056fa8730711250f4cb73"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
     "bytes": 155056,
     "sha256": "7d395f61d8e0aa077568e5f5ce8050cf17dcf53fe4b1e99a13290d556d1505f6"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_1035_wisdel_sale#14.ab",

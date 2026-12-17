@@ -626,7 +626,7 @@
           -0.0
         ],
         [
-          17.667,
+          18.0,
           -28.0,
           -2246.5,
           382.0,
@@ -645,14 +645,28 @@
       "duration": 19.355,
       "bytes": 387657,
       "sha256": "251a2d7b0d1a9dfa98bd1181eed29eba9a48b977c6f32d808c44b064e605f688"
+    },
+    "end": 18.0,
+    "voiceAt": 10.3,
+    "background": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 70547,
+      "sha256": "d98fc096770a2e8216e8dd27ca1923d5659818a503ffe8f24c470ee94b1c2c60"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
     "bytes": 248494,
     "sha256": "9d438124e137beb9bfbe55680948280d4d2b0b1770065b2a3fda2fb70d92d097"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_245_cello_sale#12.ab",

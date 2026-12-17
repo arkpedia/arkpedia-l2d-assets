@@ -883,14 +883,28 @@
       "duration": 17.037,
       "bytes": 341280,
       "sha256": "f3fff8c8acfddee89a3fff5d9072db36b2313cc1b25dac08f68a3c3f7edc2409"
+    },
+    "end": 16.8,
+    "voiceAt": 7.0,
+    "background": [
+      0.761,
+      0.552,
+      0.457
+    ],
+    "maxAspect": 1.778,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 8804,
+      "sha256": "5b1cc6ab55e66ad4be4887126c1ef43bf485d8b279cd67cbcec689c6dcbfeba5"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
     "bytes": 28587,
     "sha256": "5d264ae99cf09b1e303d93226129c2745e5398e00879a423f63a60f390a27235"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_2023_ling_nian#12.ab",

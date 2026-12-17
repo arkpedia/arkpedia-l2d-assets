@@ -593,10 +593,31 @@
           -0.0
         ],
         [
-          14.667,
-          53.0,
+          15.067,
+          52.0,
           925.7,
-          1186.8,
+          1194.0,
+          -0.0
+        ],
+        [
+          15.533,
+          51.3,
+          925.7,
+          1198.7,
+          -0.0
+        ],
+        [
+          16.067,
+          51.1,
+          925.7,
+          1200.0,
+          -0.0
+        ],
+        [
+          16.5,
+          51.1,
+          925.7,
+          1200.0,
           -0.0
         ]
       ],
@@ -645,7 +666,7 @@
               1.0
             ],
             [
-              14.667,
+              16.5,
               1.0
             ]
           ]
@@ -662,14 +683,28 @@
       "duration": 16.451,
       "bytes": 329760,
       "sha256": "2cde18a0aedcf1494abcc9e1e5e19540018e875934b76cafb58d0692f2635c88"
+    },
+    "end": 16.5,
+    "voiceAt": 2.0,
+    "background": [
+      0.338,
+      0.338,
+      0.338
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 69233,
+      "sha256": "fe2fe6b6056d04d650680b77260d6e6840e86ebad07554a398c85f9b90de7f0d"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
     "bytes": 170806,
     "sha256": "79199ed52fb8180d65dfa5f706c6fa05e7beda2d01e5b6a78b3a988daad39590"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_4064_mlynar_epoque#28.ab",

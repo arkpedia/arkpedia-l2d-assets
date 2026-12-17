@@ -990,14 +990,28 @@
       "duration": 7.616,
       "bytes": 153078,
       "sha256": "43055758d50a8fc82fe9c1d2b3ba7044780a09150aa9ddb73e037b91633ec8af"
+    },
+    "end": 6.5,
+    "voiceAt": 2.0,
+    "background": [
+      0.338,
+      0.338,
+      0.338
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 129654,
+      "sha256": "4574bf7559cde8b7cd168190dd03423f3ab8134d3247cb165ae04643e08173f2"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
     "bytes": 400357,
     "sha256": "3ab1c8bc265e15d78937bdb0449fa43a4a6a3b01731b135d0ccd173732b051da"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_1032_excu2_sale#12.ab",

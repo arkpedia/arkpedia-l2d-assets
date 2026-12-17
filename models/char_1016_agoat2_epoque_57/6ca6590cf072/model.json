@@ -155,14 +155,28 @@
       "duration": 13.306,
       "bytes": 266880,
       "sha256": "b1a94541c655e9802cf88075b08fd3f63a4a59c18f4ec88212b1ceb7c35e1c77"
+    },
+    "end": 12.4,
+    "voiceAt": 2.0,
+    "background": [
+      0.338,
+      0.338,
+      0.338
+    ],
+    "maxAspect": 2.0,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 27654,
+      "sha256": "8477182f51294b8a4c9b07e3e5d8a9cc3264f75ad221af47fc9f6a3ae7a000e6"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
     "bytes": 33086,
     "sha256": "58cd622b7b43801d7362184a31b251f18838270289d4f199ae0dc7b83e827c21"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "cn",
     "bundle": "arts/dynchars/char_1016_agoat2_epoque#57.ab",

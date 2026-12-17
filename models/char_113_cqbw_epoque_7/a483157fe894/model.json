@@ -549,14 +549,28 @@
       "duration": 10.429,
       "bytes": 209502,
       "sha256": "1d0c1bea6d7e2ba124d72a5656d642a5b84ff6b8bc147d539115fcf69e937170"
+    },
+    "end": 9.767,
+    "voiceAt": 2.0,
+    "background": [
+      0.338,
+      0.338,
+      0.338
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 6373,
+      "sha256": "d47b732c67d162fe7af95ed13bab1e9be244f5fd0961f7352843861819d159f9"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
-    "bytes": 137718,
-    "sha256": "560c2850458fbd35284000a73d5766317ce5f960d6cd0c0b8ce7431fb68544b6"
+    "bytes": 137340,
+    "sha256": "917a4b8d30ee9cf26c4192b0c4b60cf184e2a559d7046bff38f255956823cf9d"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_113_cqbw_epoque#7.ab",

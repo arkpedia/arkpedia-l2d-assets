@@ -498,14 +498,28 @@
       "duration": 21.208,
       "bytes": 424751,
       "sha256": "9f42b934da6c7260dcdb3253eed89d9e722df0a8dadcd7ac43c2142992a60d56"
+    },
+    "end": 20.0,
+    "voiceAt": 2.0,
+    "background": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 232062,
+      "sha256": "fb6c6307d338e887e120aa102ddce8d9ddbe55702f79f145207318a70d87cd54"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
-    "bytes": 358893,
-    "sha256": "96c5cc8a52dd9b856107885a8919bc6fcda7f142743d04f5c634aa1a46ac653e"
+    "bytes": 354324,
+    "sha256": "0f5e68022fceeee69462320558e49fea46bfdd213f2cacb9fb6b5ce0a41ce491"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_249_mlyss_boc#8.ab",

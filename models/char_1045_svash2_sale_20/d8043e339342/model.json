@@ -97,14 +97,28 @@
       "duration": 15.131,
       "bytes": 303360,
       "sha256": "b5fec691335f7533dbed3ef0a4475b1271c4ec1054ee5376266a82b2b8a70051"
+    },
+    "end": 13.167,
+    "voiceAt": 2.0,
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 3718,
+      "sha256": "4d19d7dc452fdc1424160c94506d39028b242e81f33b28ee9728969cc8a808b4"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
-    "bytes": 5869,
-    "sha256": "06194c5bef6e65550b5e807c15904abc2af71b502e5de7d0f87934df775132fe"
+    "bytes": 3122,
+    "sha256": "95cb4cc1a392d761386fae47ad5ce1f9873a1bdece69eac4db97a32ccd4fb653"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "cn",
     "bundle": "arts/dynchars/char_1045_svash2_sale#20.ab",

@@ -972,14 +972,28 @@
       "duration": 22.772,
       "bytes": 456098,
       "sha256": "98c961b478ece33774c1ed4b9f9baeacfaf8eab8148735c3d73c9e98d92decca"
+    },
+    "end": 22.333,
+    "voiceAt": 2.0,
+    "background": [
+      0.338,
+      0.338,
+      0.338
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 57072,
+      "sha256": "dbd0cb7a13e2bb16b552ca851232f63cd3739451534b3183db4858ed9efc8fe8"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
-    "bytes": 160136,
-    "sha256": "53da82ab62982976055c2977e168ca0c753b8446fd82231232ad982729230af6"
+    "bytes": 159407,
+    "sha256": "5fa89ba6297c30edf2fa08a99f3426f814cab015530b793a81189af410bfd777"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_1012_skadi2_iteration#2.ab",

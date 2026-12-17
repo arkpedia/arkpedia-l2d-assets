@@ -115,14 +115,28 @@
       "duration": 21.151,
       "bytes": 423840,
       "sha256": "1242ea66dad3a278f7079bc1feb4287e026b01404d5596a07c7125087e8d3661"
+    },
+    "end": 19.0,
+    "voiceAt": 2.0,
+    "background": [
+      0.338,
+      0.338,
+      0.338
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 45764,
+      "sha256": "bf6cc0b0281c09c2252ca8ac7dd4048194d8bc9eaacf046189f8a9e3f6c8cae5"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
     "bytes": 203189,
     "sha256": "9ab5b3a4b70542b417770861e6d80627ded6bdad335314eb6802eaf78cc136a6"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_4134_cetsyr_epoque#50.ab",

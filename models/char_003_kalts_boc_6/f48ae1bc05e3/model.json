@@ -428,14 +428,28 @@
       "duration": 16.953,
       "bytes": 339592,
       "sha256": "faa93739fbb22728c221384f1b4b79cd9c81e45c5d96e6efe9f19a328907c4c5"
+    },
+    "end": 14.5,
+    "voiceAt": 0.2,
+    "background": [
+      0.338,
+      0.338,
+      0.338
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 72397,
+      "sha256": "08d4c51330ee5f13790f09cd2a93d78f0aab478a265e3bbd3d32f15cd49e6feb"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
-    "bytes": 260548,
-    "sha256": "17e2e7b5881c16f2f146869a27fce0d97d3dcb0e3ec2730beb5a0f5b0925fe57"
+    "bytes": 256544,
+    "sha256": "1c118762ad8626dffc993c9cb6826610b2a5456a9c7f1312534d2c756a85770c"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_003_kalts_boc#6.ab",

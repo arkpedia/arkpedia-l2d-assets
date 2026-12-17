@@ -402,14 +402,28 @@
       "duration": 16.632,
       "bytes": 333120,
       "sha256": "8ba55e14d74ffb4f8cca5a00eb7768b0cc3a0fd24ae77c2aba372fdd0e7c6977"
+    },
+    "end": 14.5,
+    "voiceAt": 2.0,
+    "background": [
+      0.337,
+      0.337,
+      0.337
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 93537,
+      "sha256": "baca24f9fce202f996b59edd2061345b0b40541c7d626020c5b179185673aba1"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
     "bytes": 39632,
     "sha256": "efef925797d1e5e27797c3d066b70088720a3e96ccb6e8f7884df7dc1cbbaeab"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_1038_whitw2_sale#15.ab",

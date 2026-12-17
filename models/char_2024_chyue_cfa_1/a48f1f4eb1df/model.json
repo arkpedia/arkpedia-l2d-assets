@@ -990,7 +990,7 @@
           0.0
         ],
         [
-          18.933,
+          20.0,
           -4.2,
           441.9,
           1508.9,
@@ -1009,14 +1009,28 @@
       "duration": 19.238,
       "bytes": 385567,
       "sha256": "0e4ad0a8315251d14cf5bcff0409275328eadad8ef6429509668c69b419082b3"
+    },
+    "end": 20.0,
+    "voiceAt": 0.0,
+    "background": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 17641,
+      "sha256": "38ddd7154f32f859826f47978e11d158edd86127ac67469a5adde6e7d82c2274"
     }
   },
+  "entranceVersion": 1,
   "layers": {
     "file": "layers.json",
-    "bytes": 58076,
-    "sha256": "713bb401fe166900d3455f263dc45517f7130c5de98ec520ef5233801715eb43"
+    "bytes": 57136,
+    "sha256": "5fca408886bda2f1ae098076457b246aa87674bcdee2c906a52b5b6e978cc39f"
   },
-  "layersVersion": 5,
+  "layersVersion": 6,
   "source": {
     "server": "en",
     "bundle": "arts/dynchars/char_2024_chyue_cfa#1.ab",
