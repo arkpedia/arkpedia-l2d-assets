@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "themeCount": 80,
+  "themeCount": 83,
   "themes": {
     "furni_set_Airship": {
       "files": 9,
@@ -56,6 +56,34 @@
       "files": 11,
       "binBytes": 336608,
       "sceneSha256": "eb48724c95b2947490bd9334d471750ac611d53d47b5537ab336f6529f492f65"
+    },
+    "furni_set_aphrissaRoom": {
+      "files": 9,
+      "binBytes": 447676,
+      "sceneSha256": "df5759d6f8737841faf31411e7b9f39b37ecb4fba8ccf3cb4345d6aca71a0aaa",
+      "source": {
+        "server": "cn",
+        "resVersion": "26-12-16-16-43-14-34448931",
+        "buildingDataSha256": "5b855ac5c121e1c0b66947d0b60a2260fe6f598633217e07fc7d296687c20f87",
+        "bundles": [
+          {
+            "name": "building/diy/prefabs/furnitures/furni_aphrissaroom.a39249.ab",
+            "md5": "f59a7a787cb164c59cf736fbe7fba97c"
+          },
+          {
+            "name": "building/diy/materials/furni_aphrissaroom_floor_01.f8fc16.ab",
+            "md5": "a49e2d3d05f5162ad2c8e19dab354e82"
+          },
+          {
+            "name": "building/diy/materials/furni_aphrissaroom_wallpaper_01.230738.ab",
+            "md5": "7a1a1c78d89d3eff5dd1a1bd7b899045"
+          },
+          {
+            "name": "building/diy/arts/models/room/s_room_dormitory_6x2.3c5a23.ab",
+            "md5": "05fb62c6bf3f6d28a34a9c4b1e8fa01f"
+          }
+        ]
+      }
     },
     "furni_set_artmuseum": {
       "files": 10,
@@ -157,6 +185,34 @@
       "binBytes": 256236,
       "sceneSha256": "b1a729269c17310dbe717b22f908c1b8983f2beca052d74dc61691cf39740f82"
     },
+    "furni_set_elite": {
+      "files": 8,
+      "binBytes": 248668,
+      "sceneSha256": "cb40fcbc2d5a7835ae070cdfef1108ca2b2fbd78b4f233fec53f6d25b05ddd65",
+      "source": {
+        "server": "cn",
+        "resVersion": "26-12-16-16-43-14-34448931",
+        "buildingDataSha256": "5b855ac5c121e1c0b66947d0b60a2260fe6f598633217e07fc7d296687c20f87",
+        "bundles": [
+          {
+            "name": "building/diy/prefabs/furnitures/furni_elite.0bf66d.ab",
+            "md5": "8e6baa9679cecadf66efb3cc626ea498"
+          },
+          {
+            "name": "building/diy/materials/furni_elite_floor_01.ef0f96.ab",
+            "md5": "369ed83aaba89f52289f4ee5d48f02e3"
+          },
+          {
+            "name": "building/diy/materials/furni_elite_wallpaper_01.59dc92.ab",
+            "md5": "2fc3bdb2bb6f87c3536215a704cfb974"
+          },
+          {
+            "name": "building/diy/arts/models/room/s_room_dormitory_6x2.3c5a23.ab",
+            "md5": "05fb62c6bf3f6d28a34a9c4b1e8fa01f"
+          }
+        ]
+      }
+    },
     "furni_set_eliteLounge": {
       "files": 9,
       "binBytes": 473610,
@@ -256,6 +312,34 @@
       "files": 8,
       "binBytes": 628328,
       "sceneSha256": "c0277c9f6537207b6313ff88e171df2bb33861fa0f5655dca1661f70d1777e32"
+    },
+    "furni_set_office": {
+      "files": 9,
+      "binBytes": 183708,
+      "sceneSha256": "86cdeb0dfc91d1c9f2e9e543ecaf23f6d218f72c072d0047f477528e1b61989f",
+      "source": {
+        "server": "cn",
+        "resVersion": "26-12-16-16-43-14-34448931",
+        "buildingDataSha256": "5b855ac5c121e1c0b66947d0b60a2260fe6f598633217e07fc7d296687c20f87",
+        "bundles": [
+          {
+            "name": "building/diy/prefabs/furnitures/furni_office.f141d5.ab",
+            "md5": "3b0cc2307741829a53e9938f0adfe016"
+          },
+          {
+            "name": "building/diy/materials/furni_office_floor_01.22ff5e.ab",
+            "md5": "0e99bb252157009e82965015fcd12c9a"
+          },
+          {
+            "name": "building/diy/materials/furni_office_wallpaper_01.e09934.ab",
+            "md5": "9ae007ab26fafb717f0c58591dbe2498"
+          },
+          {
+            "name": "building/diy/arts/models/room/s_room_dormitory_6x2.3c5a23.ab",
+            "md5": "05fb62c6bf3f6d28a34a9c4b1e8fa01f"
+          }
+        ]
+      }
     },
     "furni_set_penguin": {
       "files": 7,
