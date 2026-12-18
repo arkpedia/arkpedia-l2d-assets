@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "skinId": "char_1001_amiya2@sale#16",
+  "dynIllustId": "dyn_illust_char_1001_amiya2_sale#16",
+  "spineVersion": "3.8.99",
+  "skeleton": {
+    "file": "skeleton.skel",
+    "format": "binary",
+    "bytes": 742180,
+    "sha256": "c665257e85833ee90819703d2c5d77de68e347e23c6f5735e1c58c2da126de5b"
+  },
+  "atlas": {
+    "file": "skeleton.atlas",
+    "bytes": 43526,
+    "sha256": "b0a5388b3164a6a3e740b2d13c29ebc8d5db9b09ba74b0483ebe0f5b3fedcb6b"
+  },
+  "textures": [
+    {
+      "file": "page0.webp",
+      "width": 2600,
+      "height": 2600,
+      "bytes": 3843398,
+      "sha256": "e3f00041589413b32a6cc7c96103b399ca806486268dbee459d115fb8cb88cd8"
+    }
+  ],
+  "premultipliedAlpha": true,
+  "animations": {
+    "Idle": 8.267,
+    "Start": 13.6
+  },
+  "bounds": {
+    "x": -1097,
+    "y": 15,
+    "width": 2061,
+    "height": 1683
+  },
+  "mixes": [],
+  "playback": null,
+  "playbackVersion": 1,
+  "dynEntranceId": "dyn_entrance_char_1001_amiya2_sale#16",
+  "entrance": {
+    "skeleton": {
+      "file": "entrance.skel",
+      "format": "binary",
+      "bytes": 603818,
+      "sha256": "d43f03445afb0720b131bd2bfef689ed14a92e1bf7a28b4142b46caf7b44901e"
+    },
+    "atlas": {
+      "file": "entrance.atlas",
+      "bytes": 58106,
+      "sha256": "3ad2a9b3e8153000d191f1690ececde8eac8bc57ead1b98ae5791b1058094a11"
+    },
+    "textures": [
+      {
+        "file": "entrance-page0.webp",
+        "width": 2352,
+        "height": 2352,
+        "bytes": 2963088,
+        "sha256": "0497c7d62c9d8cf6243e3bf406f66eadef8f6ed6e597904256c50f35ec8c24f3"
+      }
+    ],
+    "animations": {
+      "Start": 15.833
+    },
+    "bounds": {
+      "x": -708,
+      "y": 322,
+      "width": 1270,
+      "height": 1188
+    },
+    "camera": {
+      "frames": [
+        [
+          0.0,
+          155.0,
+          1298.0,
+          200.0,
+          -0.0
+        ],
+        [
+          6.267,
+          155.0,
+          1298.0,
+          200.3,
+          -0.0
+        ],
+        [
+          6.367,
+          155.0,
+          1298.0,
+          203.8,
+          -0.0
+        ],
+        [
+          6.467,
+          155.0,
+          1298.0,
+          211.0,
+          -0.0
+        ],
+        [
+          6.6,
+          155.0,
+          1298.0,
+          224.6,
+          -0.0
+        ],
+        [
+          6.833,
+          155.0,
+          1298.0,
+          254.4,
+          -0.0
+        ],
+        [
+          7.0,
+          155.0,
+          1298.0,
+          275.4,
+          -0.0
+        ],
+        [
+          7.133,
+          155.0,
+          1298.0,
+          289.0,
+          -0.0
+        ],
+        [
+          7.233,
+          155.0,
+          1298.0,
+          296.2,
+          -0.0
+        ],
+        [
+          7.333,
+          155.0,
+          1298.0,
+          299.7,
+          -0.0
+        ],
+        [
+          15.833,
+          155.0,
+          1298.0,
+          300.0,
+          -0.0
+        ]
+      ],
+      "fades": [],
+      "handover": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "audio": {
+      "file": "entrance.mp3",
+      "duration": 20.643,
+      "bytes": 413760,
+      "sha256": "7aa1b03aec02738e0abfc013a22f0bd3dadab987adca6dc6bebfe03db7fd461e"
+    },
+    "end": 15.0,
+    "voiceAt": 2.0,
+    "background": [
+      0.338,
+      0.338,
+      0.338
+    ],
+    "maxAspect": null,
+    "layers": {
+      "file": "entrance/layers.json",
+      "bytes": 12867,
+      "sha256": "1239838cd9fc95ae2e654bfa912c42b06cb4d3afc2b6069381f77d17eabe6284"
+    }
+  },
+  "entranceVersion": 1,
+  "layers": {
+    "file": "layers.json",
+    "bytes": 104975,
+    "sha256": "ec10079eacdf09608abe423e3e7f4bfd938407b294a7d1740466fc3434281b4e"
+  },
+  "layersVersion": 6,
+  "source": {
+    "server": "en",
+    "bundle": "arts/dynchars/char_1001_amiya2_sale#16.ab",
+    "md5": "e295f12cf9fc45a1b3c7b77cc759adaa",
+    "resVersion": "26-12-16-05-34-31_3914a8"
+  }
+}

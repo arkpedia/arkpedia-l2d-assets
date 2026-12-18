@@ -1,15 +1,25 @@
 {
  "schemaVersion": 1,
  "totals": {
-  "drawn": 28107,
-  "exported": 25640,
-  "v1": 25267
+  "drawn": 32022,
+  "exported": 29181,
+  "v1": 28782
  },
  "models": {
   "models/char_003_kalts_boc_6/a4834f5119b5": {
    "drawn": 141,
    "exported": 120,
    "v1": 119
+  },
+  "models/char_003_kalts_boc_6/b7b3a0f9a8c1": {
+   "drawn": 141,
+   "exported": 141,
+   "v1": 140
+  },
+  "models/char_003_kalts_boc_6/b7b3a0f9a8c1/entrance": {
+   "drawn": 20,
+   "exported": 20,
+   "v1": 20
   },
   "models/char_003_kalts_boc_6/f48ae1bc05e3": {
    "drawn": 141,
@@ -66,6 +76,16 @@
    "exported": 55,
    "v1": 50
   },
+  "models/char_1001_amiya2_sale_16/e295f12cf9fc": {
+   "drawn": 100,
+   "exported": 100,
+   "v1": 95
+  },
+  "models/char_1001_amiya2_sale_16/e295f12cf9fc/entrance": {
+   "drawn": 71,
+   "exported": 71,
+   "v1": 66
+  },
   "models/char_1001_amiya2_sale_16_sp_dyn/6c0ba4783798": {
    "drawn": 47,
    "exported": 47,
@@ -77,6 +97,11 @@
    "v1": 47
   },
   "models/char_1001_amiya2_sale_16_sp_dyn/d4d5cac18355": {
+   "drawn": 47,
+   "exported": 47,
+   "v1": 47
+  },
+  "models/char_1001_amiya2_sale_16_sp_dyn/e295f12cf9fc": {
    "drawn": 47,
    "exported": 47,
    "v1": 47
@@ -185,6 +210,21 @@
    "drawn": 174,
    "exported": 2,
    "v1": 2
+  },
+  "models/char_1016_agoat2_2/feca236104b8": {
+   "drawn": 174,
+   "exported": 2,
+   "v1": 2
+  },
+  "models/char_1016_agoat2_epoque_34/20e53c1c7805": {
+   "drawn": 73,
+   "exported": 73,
+   "v1": 73
+  },
+  "models/char_1016_agoat2_epoque_34/20e53c1c7805/entrance": {
+   "drawn": 29,
+   "exported": 29,
+   "v1": 29
   },
   "models/char_1016_agoat2_epoque_34/49c486d8b216": {
    "drawn": 73,
@@ -326,6 +366,16 @@
    "exported": 70,
    "v1": 70
   },
+  "models/char_1032_excu2_sale_12/58c22207d3cc": {
+   "drawn": 76,
+   "exported": 70,
+   "v1": 70
+  },
+  "models/char_1032_excu2_sale_12/58c22207d3cc/entrance": {
+   "drawn": 29,
+   "exported": 22,
+   "v1": 22
+  },
   "models/char_1032_excu2_sale_12/5ec6975b24ba": {
    "drawn": 76,
    "exported": 70,
@@ -396,6 +446,21 @@
    "exported": 73,
    "v1": 73
   },
+  "models/char_1038_whitw2_sale_15/890b90ad0552": {
+   "drawn": 254,
+   "exported": 240,
+   "v1": 240
+  },
+  "models/char_1038_whitw2_sale_15/890b90ad0552/entrance": {
+   "drawn": 93,
+   "exported": 73,
+   "v1": 73
+  },
+  "models/char_1039_thorn2_marthe_9/039a26a6b518": {
+   "drawn": 219,
+   "exported": 219,
+   "v1": 218
+  },
   "models/char_1039_thorn2_marthe_9/33ffeaf5b01f": {
    "drawn": 219,
    "exported": 218,
@@ -431,6 +496,11 @@
    "exported": 69,
    "v1": 69
   },
+  "models/char_1041_angel2_iteration_6/5b05c1a4c79b": {
+   "drawn": 74,
+   "exported": 69,
+   "v1": 69
+  },
   "models/char_1041_angel2_iteration_6/773ec69ee2c6": {
    "drawn": 74,
    "exported": 69,
@@ -447,6 +517,11 @@
    "v1": 54
   },
   "models/char_1041_angel2_iteration_6_sp_dyn/1ba83db98bc0": {
+   "drawn": 54,
+   "exported": 54,
+   "v1": 54
+  },
+  "models/char_1041_angel2_iteration_6_sp_dyn/5b05c1a4c79b": {
    "drawn": 54,
    "exported": 54,
    "v1": 54
@@ -471,6 +546,11 @@
     "exported": 179,
     "v1": 179
    }
+  },
+  "models/char_1044_hsgma2_2/89c5a67f4e0c": {
+   "drawn": 272,
+   "exported": 268,
+   "v1": 268
   },
   "models/char_1044_hsgma2_2/987d7514f17f": {
    "drawn": 272,
@@ -538,6 +618,11 @@
     "v1": 53
    }
   },
+  "models/char_1046_sbell2_ambienceSynesthesia_8/1451cef1e9b7": {
+   "drawn": 180,
+   "exported": 154,
+   "v1": 154
+  },
   "models/char_1046_sbell2_ambienceSynesthesia_8/806aef184e3a": {
    "drawn": 180,
    "exported": 154,
@@ -567,6 +652,16 @@
    "drawn": 31,
    "exported": 28,
    "v1": 28
+  },
+  "models/char_113_cqbw_epoque_7/8b571dff923b": {
+   "drawn": 31,
+   "exported": 30,
+   "v1": 30
+  },
+  "models/char_113_cqbw_epoque_7/8b571dff923b/entrance": {
+   "drawn": 9,
+   "exported": 8,
+   "v1": 8
   },
   "models/char_113_cqbw_epoque_7/a483157fe894": {
    "drawn": 31,
@@ -618,6 +713,11 @@
    "exported": 92,
    "v1": 92
   },
+  "models/char_179_cgbird_sightseer_1/faf32189916e": {
+   "drawn": 95,
+   "exported": 92,
+   "v1": 92
+  },
   "models/char_2014_nian_2/780840a7e611": {
    "drawn": 39,
    "exported": 31,
@@ -657,6 +757,11 @@
    "drawn": 44,
    "exported": 37,
    "v1": 37
+  },
+  "models/char_2015_dusk_nian_12/0567d26fda62": {
+   "drawn": 107,
+   "exported": 104,
+   "v1": 100
   },
   "models/char_2015_dusk_nian_12/48f10a065d34": {
    "drawn": 107,
@@ -752,6 +857,16 @@
    "drawn": 165,
    "exported": 152,
    "v1": 152
+  },
+  "models/char_2024_chyue_cfa_1/7bdf8a0295fd": {
+   "drawn": 165,
+   "exported": 158,
+   "v1": 158
+  },
+  "models/char_2024_chyue_cfa_1/7bdf8a0295fd/entrance": {
+   "drawn": 42,
+   "exported": 39,
+   "v1": 39
   },
   "models/char_2024_chyue_cfa_1/a48f1f4eb1df": {
    "drawn": 165,
@@ -869,6 +984,16 @@
    "v1": 113
   },
   "models/char_245_cello_sale_12/07bedb74922d/entrance": {
+   "drawn": 39,
+   "exported": 36,
+   "v1": 36
+  },
+  "models/char_245_cello_sale_12/1432595fe8bc": {
+   "drawn": 126,
+   "exported": 113,
+   "v1": 113
+  },
+  "models/char_245_cello_sale_12/1432595fe8bc/entrance": {
    "drawn": 39,
    "exported": 36,
    "v1": 36
@@ -1049,6 +1174,16 @@
    "exported": 126,
    "v1": 126
   },
+  "models/char_4064_mlynar_epoque_28/663c155c73d9": {
+   "drawn": 50,
+   "exported": 50,
+   "v1": 50
+  },
+  "models/char_4064_mlynar_epoque_28/663c155c73d9/entrance": {
+   "drawn": 47,
+   "exported": 46,
+   "v1": 44
+  },
   "models/char_4064_mlynar_epoque_28/9ae339e3a31b": {
    "drawn": 50,
    "exported": 50,
@@ -1064,6 +1199,11 @@
    "exported": 50,
    "v1": 50
   },
+  "models/char_4080_lin_nian_10/28db76d73420": {
+   "drawn": 81,
+   "exported": 81,
+   "v1": 81
+  },
   "models/char_4080_lin_nian_10/a430e495a506": {
    "drawn": 81,
    "exported": 81,
@@ -1073,6 +1213,11 @@
    "drawn": 81,
    "exported": 81,
    "v1": 81
+  },
+  "models/char_4080_lin_summer_19/00f950ed3a68": {
+   "drawn": 273,
+   "exported": 231,
+   "v1": 231
   },
   "models/char_4080_lin_summer_19/0ef43d3d4e1b": {
    "drawn": 273,
@@ -1090,6 +1235,11 @@
    "v1": 159
   },
   "models/char_4087_ines_ambienceSynesthesia_5/a935958e472c": {
+   "drawn": 170,
+   "exported": 159,
+   "v1": 159
+  },
+  "models/char_4087_ines_ambienceSynesthesia_5/e73776fd4e2e": {
    "drawn": 170,
    "exported": 159,
    "v1": 159
@@ -1144,6 +1294,11 @@
    "exported": 208,
    "v1": 207
   },
+  "models/char_4133_logos_ambienceSynesthesia_6/76bf598de543": {
+   "drawn": 210,
+   "exported": 208,
+   "v1": 207
+  },
   "models/char_4133_logos_ambienceSynesthesia_6/ae949877a607": {
    "drawn": 210,
    "exported": 208,
@@ -1153,6 +1308,16 @@
    "drawn": 214,
    "exported": 204,
    "v1": 203
+  },
+  "models/char_4134_cetsyr_epoque_50/3f37dd9db503": {
+   "drawn": 214,
+   "exported": 204,
+   "v1": 203
+  },
+  "models/char_4134_cetsyr_epoque_50/3f37dd9db503/entrance": {
+   "drawn": 41,
+   "exported": 41,
+   "v1": 39
   },
   "models/char_4134_cetsyr_epoque_50/a5a39b360277": {
    "drawn": 214,
@@ -1184,6 +1349,11 @@
    "exported": 89,
    "v1": 89
   },
+  "models/char_4179_monstr_boc_11/c1ab5352cfc0": {
+   "drawn": 104,
+   "exported": 89,
+   "v1": 89
+  },
   "models/char_4179_monstr_boc_11/f0bcee5cd385": {
    "drawn": 104,
    "exported": 89,
@@ -1204,6 +1374,11 @@
    "exported": 197,
    "v1": 197
   },
+  "models/char_437_mizuki_sale_7/6bb5fa926046": {
+   "drawn": 53,
+   "exported": 53,
+   "v1": 53
+  },
   "models/char_437_mizuki_sale_7/749c45406233": {
    "drawn": 53,
    "exported": 53,
@@ -1223,6 +1398,16 @@
    "drawn": 125,
    "exported": 124,
    "v1": 121
+  },
+  "models/char_472_pasngr_epoque_17/2ba9553034bf": {
+   "drawn": 106,
+   "exported": 105,
+   "v1": 101
+  },
+  "models/char_472_pasngr_epoque_17/2ba9553034bf/entrance": {
+   "drawn": 46,
+   "exported": 42,
+   "v1": 42
   },
   "models/char_472_pasngr_epoque_17/5322f95e9a35": {
    "drawn": 106,

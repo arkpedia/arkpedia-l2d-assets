@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "skinId": "char_1001_amiya2@sale#16^sp_dyn",
+  "dynIllustId": "sp_dyn_illust_char_1001_amiya2_sale#16",
+  "spineVersion": "3.8.99",
+  "skeleton": {
+    "file": "skeleton.json",
+    "format": "json",
+    "bytes": 8433644,
+    "sha256": "701f0da708f0047bc4f4e8b504d0f35dae0deacb93111a900fde616ca070cd0a"
+  },
+  "atlas": {
+    "file": "skeleton.atlas",
+    "bytes": 45666,
+    "sha256": "3c4e30a48b4152d4a62c6af4e235d9be32c09412cab714526c6ea10b3127e6d3"
+  },
+  "textures": [
+    {
+      "file": "page0.webp",
+      "width": 2312,
+      "height": 2312,
+      "bytes": 3713634,
+      "sha256": "39b4ea921fd61a8c0b259c2c38abd25b3786615fe763eb975fe49c47654315d5"
+    }
+  ],
+  "premultipliedAlpha": true,
+  "animations": {
+    "Idle": 8,
+    "Idle_2": 8,
+    "Idle_3": 8,
+    "Interact_1": 10.333,
+    "Interact_2": 9.1,
+    "Interact_2a": 9.1,
+    "Interact_3": 10,
+    "Interact_4": 8.833,
+    "Interact_5": 10.333,
+    "Interact_6": 9.1,
+    "Interact_7": 10,
+    "Special": 18.267,
+    "Talk_1": 0.333,
+    "Talk_2": 0.367,
+    "Talk_3": 0.3,
+    "Talk_4": 0.3,
+    "Talk_5": 0.333,
+    "Talk_6": 0.367
+  },
+  "bounds": {
+    "x": -882,
+    "y": 1,
+    "width": 1814,
+    "height": 1661
+  },
+  "mixes": [
+    {
+      "from": "Idle",
+      "to": "Special",
+      "duration": 0.2
+    },
+    {
+      "from": "Idle",
+      "to": "Interact_1",
+      "duration": 0.2
+    },
+    {
+      "from": "Idle",
+      "to": "Interact_2",
+      "duration": 0.2
+    },
+    {
+      "from": "Idle",
+      "to": "Interact_3",
+      "duration": 0.2
+    },
+    {
+      "from": "Idle",
+      "to": "Interact_4",
+      "duration": 0.2
+    },
+    {
+      "from": "Special",
+      "to": "Interact_1",
+      "duration": 0.2
+    },
+    {
+      "from": "Special",
+      "to": "Interact_2",
+      "duration": 0.2
+    },
+    {
+      "from": "Special",
+      "to": "Interact_3",
+      "duration": 0.2
+    },
+    {
+      "from": "Special",
+      "to": "Interact_4",
+      "duration": 0.2
+    },
+    {
+      "from": "Special",
+      "to": "Interact_5",
+      "duration": 0.2
+    },
+    {
+      "from": "Idle",
+      "to": "Interact_5",
+      "duration": 0.2
+    },
+    {
+      "from": "Idle",
+      "to": "Idle_3",
+      "duration": 0.2
+    },
+    {
+      "from": "Special",
+      "to": "Idle_3",
+      "duration": 0.5
+    },
+    {
+      "from": "Idle",
+      "to": "Interact_6",
+      "duration": 0.2
+    },
+    {
+      "from": "Special",
+      "to": "Interact_6",
+      "duration": 0.2
+    }
+  ],
+  "playback": {
+    "extraTracks": [],
+    "voiceActions": [
+      {
+        "id": "CN_002",
+        "body": [
+          {
+            "name": "Interact_2",
+            "time": 0.0,
+            "mix": 0.0
+          },
+          {
+            "name": "Idle_2",
+            "time": 9.100000381469728,
+            "mix": 0.0
+          },
+          {
+            "name": "Interact_4",
+            "time": 12.866666666666667,
+            "mix": 0.8499999999999996
+          }
+        ],
+        "mouth": [
+          {
+            "name": "Talk_1",
+            "time": 0.0
+          },
+          {
+            "name": "Talk_2",
+            "time": 3.95
+          },
+          {
+            "name": "Talk_3",
+            "time": 9.483333333333333
+          },
+          {
+            "name": "Talk_1",
+            "time": 15.666666666666666
+          }
+        ]
+      },
+      {
+        "id": "CN_003",
+        "body": [
+          {
+            "name": "Interact_5",
+            "time": 0.0,
+            "mix": 0.0
+          },
+          {
+            "name": "Idle_3",
+            "time": 8.9,
+            "mix": 1.4352169943973383
+          },
+          {
+            "name": "Interact_3",
+            "time": 12.5,
+            "mix": 1.666666666666668
+          }
+        ],
+        "mouth": [
+          {
+            "name": "Talk_6",
+            "time": 0.0
+          },
+          {
+            "name": "Talk_5",
+            "time": 2.7666666666666666
+          },
+          {
+            "name": "Talk_6",
+            "time": 9.166666666666666
+          },
+          {
+            "name": "Talk_1",
+            "time": 14.166666666666666
+          },
+          {
+            "name": "Talk_2",
+            "time": 18.05
+          }
+        ]
+      },
+      {
+        "id": "CN_004",
+        "body": [
+          {
+            "name": "Interact_6",
+            "time": 0.0,
+            "mix": 0.0
+          },
+          {
+            "name": "Idle_3",
+            "time": 7.833333333333333,
+            "mix": 1.2666670481363935
+          },
+          {
+            "name": "Interact_5",
+            "time": 10.566666984558104,
+            "mix": 1.5666663487752288
+          }
+        ],
+        "mouth": [
+          {
+            "name": "Talk_5",
+            "time": 0.0
+          },
+          {
+            "name": "Talk_6",
+            "time": 5.95
+          },
+          {
+            "name": "Talk_5",
+            "time": 10.15
+          },
+          {
+            "name": "Talk_6",
+            "time": 13.783333333333333
+          }
+        ]
+      },
+      {
+        "id": "CN_005",
+        "body": [
+          {
+            "name": "Interact_1",
+            "time": 0.0,
+            "mix": 0.0
+          },
+          {
+            "name": "Idle_2",
+            "time": 9.05,
+            "mix": 1.283333015441894
+          },
+          {
+            "name": "Interact_2a",
+            "time": 14.75,
+            "mix": 1.1333333333333329
+          }
+        ],
+        "mouth": [
+          {
+            "name": "Talk_2",
+            "time": 0.0
+          },
+          {
+            "name": "Talk_2",
+            "time": 3.283333333333333
+          },
+          {
+            "name": "Talk_3",
+            "time": 6.45
+          },
+          {
+            "name": "Talk_1",
+            "time": 12.183333333333334
+          },
+          {
+            "name": "Talk_3",
+            "time": 17.833333333333332
+          },
+          {
+            "name": "Talk_2",
+            "time": 19.683333333333337
+          }
+        ]
+      },
+      {
+        "id": "CN_006",
+        "body": [
+          {
+            "name": "Interact_6",
+            "time": 0.0,
+            "mix": 0.0
+          },
+          {
+            "name": "Idle_3",
+            "time": 8.133332951863608,
+            "mix": 1.300000381469726
+          },
+          {
+            "name": "Interact_3",
+            "time": 13.649999618530273,
+            "mix": 1.250000381469727
+          }
+        ],
+        "mouth": [
+          {
+            "name": "Talk_5",
+            "time": 0.0
+          },
+          {
+            "name": "Talk_6",
+            "time": 2.466666666666667
+          },
+          {
+            "name": "Talk_5",
+            "time": 9.85
+          },
+          {
+            "name": "Talk_2",
+            "time": 14.9
+          },
+          {
+            "name": "Talk_2",
+            "time": 17.133333333333333
+          },
+          {
+            "name": "Talk_3",
+            "time": 19.716666666666665
+          }
+        ]
+      },
+      {
+        "id": "CN_007",
+        "body": [
+          {
+            "name": "Interact_2",
+            "time": 0.0,
+            "mix": 0.0
+          },
+          {
+            "name": "Interact_1",
+            "time": 8.506159117569524,
+            "mix": 1.110507549097143
+          },
+          {
+            "name": "Idle_2",
+            "time": 18.83949213301142,
+            "mix": 0.0
+          }
+        ],
+        "mouth": [
+          {
+            "name": "Talk_2",
+            "time": 0.0
+          },
+          {
+            "name": "Talk_3",
+            "time": 2.916666666666667
+          },
+          {
+            "name": "Talk_2",
+            "time": 7.85
+          },
+          {
+            "name": "Talk_3",
+            "time": 12.783333333333333
+          },
+          {
+            "name": "Talk_2",
+            "time": 21.583333333333332
+          }
+        ]
+      },
+      {
+        "id": "CN_008",
+        "body": [
+          {
+            "name": "Interact_4",
+            "time": 0.0,
+            "mix": 0.0
+          },
+          {
+            "name": "Idle_2",
+            "time": 8.833333015441895,
+            "mix": 0.0
+          },
+          {
+            "name": "Interact_2a",
+            "time": 13.633333333333333,
+            "mix": 0.8166666666666664
+          }
+        ],
+        "mouth": [
+          {
+            "name": "Talk_1",
+            "time": 0.0
+          },
+          {
+            "name": "Talk_2",
+            "time": 2.0166666666666666
+          },
+          {
+            "name": "Talk_5",
+            "time": 12.633333333333333
+          },
+          {
+            "name": "Talk_2",
+            "time": 16.75
+          }
+        ]
+      },
+      {
+        "id": "CN_009",
+        "body": [
+          {
+            "name": "Idle_2",
+            "time": 0.0,
+            "mix": 0.0
+          },
+          {
+            "name": "Interact_3",
+            "time": 2.3,
+            "mix": 1.166666666666667
+          },
+          {
+            "name": "Idle_2",
+            "time": 11.533333333333333,
+            "mix": 0.7666666666666675
+          },
+          {
+            "name": "Interact_2a",
+            "time": 14.683333333333334,
+            "mix": 1.5166666666666657
+          }
+        ],
+        "mouth": [
+          {
+            "name": "Talk_1",
+            "time": 0.0
+          },
+          {
+            "name": "Talk_2",
+            "time": 3.966666666666667
+          },
+          {
+            "name": "Talk_3",
+            "time": 7.133333333333334
+          },
+          {
+            "name": "Talk_2",
+            "time": 11.066666666666668
+          },
+          {
+            "name": "Talk_1",
+            "time": 18.566666666666666
+          },
+          {
+            "name": "Talk_2",
+            "time": 20.6
+          }
+        ]
+      }
+    ]
+  },
+  "playbackVersion": 1,
+  "dynEntranceId": null,
+  "entrance": null,
+  "layers": {
+    "file": "layers.json",
+    "bytes": 946,
+    "sha256": "1de845e4392ec86ce6f72c322ba029f56d4a0487db8408098cafaa8d89bea324"
+  },
+  "layersVersion": 6,
+  "source": {
+    "server": "en",
+    "bundle": "arts/dynchars/char_1001_amiya2_sale#16.ab",
+    "md5": "e295f12cf9fc45a1b3c7b77cc759adaa",
+    "resVersion": "26-12-16-05-34-31_3914a8"
+  }
+}
